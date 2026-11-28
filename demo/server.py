@@ -4,7 +4,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from flask import Flask, jsonify, redirect, request, send_from_directory
+from flask import Flask, jsonify, make_response, redirect, request, send_from_directory
 
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT))
@@ -37,13 +37,16 @@ def token():
 @app.before_request
 def gate():
     if request.path == '/health' or request.path == '/login':  # la sonde de santé Nerdit doit passer sans mot de passe
-        return None    if not PASSWORD:
+        return None
+    if not PASSWORD:
         return None if not ON_NERDIT else ('Mot de passe pas encore configuré (secret APP_PASSWORD).', 503)
     if hmac.compare_digest(request.cookies.get(COOKIE, ''), token()):
         return None
     if request.path.startswith('/api/'):
         return jsonify(error='auth'), 401
-    return LOGIN % ('', html.escape(request.full_path.rstrip('?'), quote=True)), 401
+    resp = make_response(LOGIN % ('', html.escape(request.full_path.rstrip('?'), quote=True)), 401)
+    resp.set_cookie('echo_probe', '1', max_age=600, samesite='Lax')  # sonde sans valeur : vérifie que le proxy laisse passer Set-Cookie
+    return resp
 
 
 @app.post('/login')
