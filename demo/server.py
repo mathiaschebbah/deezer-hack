@@ -38,6 +38,8 @@ def token():
 def gate():
     if request.path == '/health' or request.path == '/login':  # la sonde de santé Nerdit doit passer sans mot de passe
         return None
+    if request.path == '/debug/cookie':  # diagnostic : le proxy transmet-il les cookies ? (ne révèle aucun secret)
+        return jsonify(cookie_recu=COOKIE in request.cookies, noms=sorted(request.cookies), proto=request.headers.get('X-Forwarded-Proto'))
     if not PASSWORD:
         return None if not ON_NERDIT else ('Mot de passe pas encore configuré (secret APP_PASSWORD).', 503)
     if hmac.compare_digest(request.cookies.get(COOKIE, ''), token()):
