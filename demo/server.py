@@ -89,6 +89,11 @@ def health():
     return 'ok'
 
 
+@app.get('/version')
+def version():
+    return 'autodeploy-test-1'  # marqueur pour vérifier que le push sur main redéploie la box
+
+
 @app.get('/')
 @app.get('/<path:path>')
 def static_files(path='index.html'):
