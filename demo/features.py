@@ -42,6 +42,7 @@ def features(me, audio):
     ctx_lufs = [c['lufs'] for c in ctx.values() if c['lufs'] is not None]
     return {
         'prenom': me['user']['name'],
+        'age': me.get('age'),
         'contextes': ctx,
         'son': {'lufs_moyen': mean(x['lufs'] for x in a), 'tempo_median_bpm': round(st.median(x['tempo_bpm'] for x in a)),
                 'ecart_lufs_contextes': round(max(ctx_lufs) - min(ctx_lufs), 1) if ctx_lufs else None,

@@ -1397,14 +1397,15 @@
        "rankInFanbase": 12647
       }
      }
-    }
+    },
+    "age": 25
    }
   },
   "synth-sami": {
    "me": {
     "user": {
      "id": "synth-sami",
-     "name": "Sami"
+     "name": "Selim"
     },
     "favorites": {
      "estimatedArtistsCount": 6,
@@ -2866,7 +2867,8 @@
        "rankInFanbase": 10856
       }
      }
-    }
+    },
+    "age": 24
    }
   }
  },

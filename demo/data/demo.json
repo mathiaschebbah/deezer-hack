@@ -3,6 +3,7 @@
  "a": {
   "features": {
    "prenom": "Léa",
+   "age": 25,
    "contextes": {
     "trajet": {
      "playlist": "métro matin",
@@ -113,140 +114,12 @@
    "albums_favoris": [
     "Discovery"
    ]
-  },
-  "labels": [
-   {
-    "situation": "matin",
-    "etiquette": "réveil énergique",
-    "preuves": [
-     "periodes.MORNING_pct",
-     "contextes.reveil.tempo_bpm",
-     "contextes.reveil.lufs"
-    ],
-    "confiance": "moyenne"
-   },
-   {
-    "situation": "trajet",
-    "etiquette": "son fort dans les transports",
-    "preuves": [
-     "contextes.trajet.lufs",
-     "contextes.trajet.tempo_bpm"
-    ],
-    "confiance": "haute"
-   },
-   {
-    "situation": "sport",
-    "etiquette": "son fort et énergique au sport",
-    "preuves": [
-     "contextes.sport.lufs",
-     "moods.motivation_pct"
-    ],
-    "confiance": "haute"
-   },
-   {
-    "situation": "soir",
-    "etiquette": "écoute surtout le soir",
-    "preuves": [
-     "periodes.EVENING_pct",
-     "periodes.NIGHT_pct",
-     "contextes.soiree.lufs"
-    ],
-    "confiance": "moyenne"
-   },
-   {
-    "situation": "dormir",
-    "etiquette": "s'endort avec des sons ASMR ou ambiants",
-    "preuves": [
-     "contextes.sommeil.lufs",
-     "contextes.sommeil.tempo_bpm",
-     "periodes.NIGHT_pct"
-    ],
-    "confiance": "haute"
-   },
-   {
-    "situation": "fete",
-    "etiquette": "ambianceur ou ambianceuse",
-    "preuves": [
-     "contextes.soiree.lufs",
-     "moods.party_pct"
-    ],
-    "confiance": "moyenne"
-   },
-   {
-    "situation": "fidelite",
-    "etiquette": "réécoute beaucoup les mêmes titres",
-    "preuves": [
-     "habitudes.reecoute_ratio",
-     "habitudes.artistes_decouverts_mois"
-    ],
-    "confiance": "haute"
-   },
-   {
-    "situation": "intensite",
-    "etiquette": "les deux selon le moment",
-    "preuves": [
-     "son.lufs_moyen",
-     "son.ecart_lufs_contextes"
-    ],
-    "confiance": "haute"
-   },
-   {
-    "situation": "epoque",
-    "etiquette": "mélange les époques",
-    "preuves": [
-     "son.annee_mediane",
-     "son.part_avant_2015_pct",
-     "contextes.nostalgie.playlist"
-    ],
-    "confiance": "moyenne"
-   },
-   {
-    "situation": "humeur",
-    "etiquette": "musique pour se motiver",
-    "preuves": [
-     "moods.motivation_pct",
-     "moods.party_pct",
-     "moods.chill_pct"
-    ],
-    "confiance": "moyenne"
-   },
-   {
-    "situation": "fan",
-    "etiquette": "fan engagé d'un artiste",
-    "preuves": [
-     "habitudes.fandom_rang",
-     "habitudes.fandom_artiste",
-     "top_artistes"
-    ],
-    "confiance": "haute"
-   },
-   {
-    "situation": "temps",
-    "etiquette": "écoute beaucoup plus que la moyenne",
-    "preuves": [
-     "habitudes.minutes_vs_moyenne"
-    ],
-    "confiance": "haute"
-   }
-  ],
-  "rejets": [
-   {
-    "situation": "voiture",
-    "etiquette": "inconnu",
-    "preuves": [],
-    "confiance": "basse"
-   },
-   {
-    "situation": "travail",
-    "etiquette": "inconnu",
-    "preuves": [],
-    "confiance": "basse"
-   }
-  ]
+  }
  },
  "b": {
   "features": {
-   "prenom": "Sami",
+   "prenom": "Selim",
+   "age": 24,
    "contextes": {
     "travail": {
      "playlist": "taf focus",
@@ -404,7 +277,7 @@
     "preuves": [
      "periodes.NIGHT_pct"
     ],
-    "confiance": "basse"
+    "confiance": "moyenne"
    },
    {
     "situation": "fete",
@@ -412,14 +285,15 @@
     "preuves": [
      "moods.party_pct"
     ],
-    "confiance": "basse"
+    "confiance": "moyenne"
    },
    {
     "situation": "fidelite",
-    "etiquette": "réécoute beaucoup les mêmes titres",
+    "etiquette": "équilibre entre les deux",
     "preuves": [
      "habitudes.reecoute_ratio",
-     "habitudes.artistes_decouverts_mois"
+     "habitudes.artistes_decouverts_mois",
+     "contextes.decouverte"
     ],
     "confiance": "moyenne"
    },
@@ -438,7 +312,7 @@
     "preuves": [
      "son.annee_mediane",
      "son.part_avant_2015_pct",
-     "contextes.nostalgie.lufs"
+     "contextes.nostalgie"
     ],
     "confiance": "moyenne"
    },
@@ -581,142 +455,83 @@
   ]
  },
  "texte": {
-  "cards_a": [
-   {
-    "titre": "Léa, la vibe sportive",
-    "texte": "elle écoute fort au sport, du son qui pousse. ça fait une énergie que tu sens tout de suite.",
-    "base": [
-     "sport",
-     "son fort et énergique au sport"
-    ]
-   },
-   {
-    "titre": "Léa, l'ambianceuse",
-    "texte": "ambianceuse en fête, fan engagée et qui écoute beaucoup plus que la moyenne. green flag.",
-    "base": [
-     "fete",
-     "fan engagé d'un artiste",
-     "temps"
-    ]
-   },
-   {
-    "titre": "tu peux découvrir le R&B avec Léa",
-    "texte": "elle peut t'introduire au R&B, en commençant par Aya Nakamura.",
-    "base": [
-     "R&B",
-     "Aya Nakamura"
-    ]
-   },
-   {
-    "titre": "Léa t'ouvre une porte",
-    "texte": "son univers R&B passe par Aya Nakamura, un bon point d'entrée si tu veux changer d'air.",
-    "base": [
-     "R&B",
-     "Aya Nakamura"
-    ]
-   }
-  ],
   "cards_b": [
    {
-    "titre": "Sami, le calme concentré",
-    "texte": "musique calme pour bosser, réveil en douceur. il sait poser une ambiance.",
+    "titre": "nuit contre matin",
+    "texte": "toi tu montes le son la nuit, il le baisse dès le réveil.",
+    "type": "contraste",
     "base": [
-     "travail",
-     "matin",
-     "musique calme pour se concentrer"
+     "stat « stats.periodes_pct.NIGHT »",
+     "stat « stats.periodes_pct.MORNING »",
+     "titre « Flower In A Hurricane »"
     ]
    },
    {
-    "titre": "Sami, fan de son",
-    "texte": "fan engagé qui aime le son fort et compressé. lowkey un goût très précis.",
+    "titre": "deux portes différentes",
+    "texte": "toi tu montes dans le métro avec Tiakola, il ouvre ses favoris sur Nujabes.",
+    "type": "ouverture",
     "base": [
-     "fan engagé d'un artiste",
-     "aime le son fort et compressé"
+     "artiste « Tiakola »",
+     "artiste « Nujabes »"
     ]
    },
    {
-    "titre": "tu peux découvrir l'Alternative avec Sami",
-    "texte": "il peut t'introduire à l'Alternative, en commençant par Parcels.",
+    "titre": "lofi de noël au taf",
+    "texte": "il bosse sur silent night en lofi, toi tu l'écoutes en plein décembre.",
+    "type": "singularite",
     "base": [
-     "Alternative",
-     "Parcels"
+     "playlist « taf focus »",
+     "titre « Silent Night »"
     ]
    },
    {
-    "titre": "Sami t'ouvre sur les films et jeux vidéo",
-    "texte": "il peut te faire découvrir l'univers films et jeux vidéo, en commençant par Nujabes.",
+    "titre": "lanternes en focus",
+    "texte": "il bosse avec dancing under the lanterns, toi tu danses dessus en soirée.",
+    "type": "detail",
     "base": [
-     "Films/Jeux vidéo",
-     "Nujabes"
+     "titre « Dancing Under The Lanterns »",
+     "artiste « Kainbeats »"
     ]
    }
   ],
   "icebreakers": [
    {
-    "id": 0,
-    "de": "a",
-    "situation": "album",
-    "moi": "préfère Discovery de Daft Punk",
-    "toi": "préfère Homework de Daft Punk",
-    "question": "moi je préfère Discovery de Daft Punk, et toi, tu tiens quoi de Homework ?"
+    "question": "tu préfères qu'on baisse la musique ou qu'on la pousse à fond au réveil ?",
+    "situation": "contraste"
    },
    {
-    "id": 1,
-    "de": "a",
-    "situation": "ouverture",
-    "moi": "je connais peu Alternative",
-    "toi": "tu peux me faire découvrir Alternative, en commençant par Parcels",
-    "question": "moi je connais peu l'Alternative, tu veux me faire découvrir Parcels ?"
+    "question": "si je te mets battlecry de Nujabes dans le métro, ça passe ou ça casse ?",
+    "situation": "ouverture"
    },
    {
-    "id": 2,
-    "de": "a",
-    "situation": "matin",
-    "moi": "réveil énergique",
-    "toi": "réveil en douceur",
-    "question": "moi je me réveille plutôt énergique, et toi tu prends ton réveil en douceur ?"
+    "question": "O Holy Night en lofi, tu la mettrais dans ta playlist dodo ou au taf ?",
+    "situation": "singularite"
    },
    {
-    "id": 3,
-    "de": "a",
-    "situation": "soir",
-    "moi": "écoute surtout le soir",
-    "toi": "écoute peu le soir",
-    "question": "moi j'écoute surtout le soir, et toi tu écoutes peu le soir, ça tient ?"
+    "question": "tu serais partante pour danser sur Dancing Under The Lanterns en soirée ?",
+    "situation": "detail"
    },
    {
-    "id": 4,
-    "de": "a",
-    "situation": "intensite",
-    "moi": "les deux selon le moment",
-    "toi": "aime le son fort et compressé",
-    "question": "moi je varie selon le moment, et toi tu aimes le son fort et compressé, ça valide ?"
+    "question": "Torrential Knowledge pour dormir ou pour bosser, tu la mets où ?",
+    "situation": "pont"
+   },
+   {
+    "question": "si je te fais écouter Mood de Ninho, tu tiens combien de morceaux ?",
+    "situation": "contraste"
    }
   ],
   "cta": [
    {
-    "type": "mix",
-    "texte": "on fait un mix à deux sur Deezer ? lowkey ça peut être une bonne idée.",
-    "base": [
-     "pont_sonore",
-     "Daft Punk"
-    ]
+    "type": "concert",
+    "texte": "Justice au zénith paris le 16 décembre, à deux c'est green flag."
    },
    {
-    "type": "concert",
-    "texte": "Justice au Zénith Paris le 16 décembre, on en parle ?",
-    "base": [
-     "Justice",
-     "Zénith Paris"
-    ]
+    "type": "mix",
+    "texte": "un mix Nujabes et Mac Miller pour lancer la conversation."
    },
    {
     "type": "album",
-    "texte": "écoute Discovery de Daft Punk, le vibe est là.",
-    "base": [
-     "Discovery",
-     "Daft Punk"
-    ]
+    "texte": "l'album Discovery de Daft Punk, la base commune de vos soirées."
    }
   ]
  },
@@ -1562,19 +1377,229 @@
    "tempo_bpm": 94
   }
  ],
+ "exploration": {
+  "insights": [
+   {
+    "type": "contraste",
+    "sujet": "duo",
+    "constat": "Léa écoute surtout la nuit à fort volume, Selim surtout le matin à volume très bas.",
+    "titre": "nuit contre matin",
+    "card": "toi tu montes le son la nuit, il le baisse dès le réveil.",
+    "question": "tu préfères qu'on baisse la musique ou qu'on la pousse à fond au réveil ?",
+    "surprise": 4,
+    "preuves": [
+     {
+      "kind": "stat",
+      "personne": "a",
+      "ref": "stats.periodes_pct.NIGHT",
+      "valeur": 45
+     },
+     {
+      "kind": "stat",
+      "personne": "b",
+      "ref": "stats.periodes_pct.MORNING",
+      "valeur": 45
+     },
+     {
+      "kind": "titre",
+      "personne": "b",
+      "ref": "4343840832",
+      "valeur": null
+     }
+    ],
+    "preuves_rejetees": []
+   },
+   {
+    "type": "ouverture",
+    "sujet": "duo",
+    "constat": "Léa a Tiakola dans sa playlist métro et Selim a Nujabes en favori.",
+    "titre": "deux portes différentes",
+    "card": "toi tu montes dans le métro avec Tiakola, il ouvre ses favoris sur Nujabes.",
+    "question": "si je te mets battlecry de Nujabes dans le métro, ça passe ou ça casse ?",
+    "surprise": 4,
+    "preuves": [
+     {
+      "kind": "artiste",
+      "personne": "a",
+      "ref": "Tiakola",
+      "valeur": null
+     },
+     {
+      "kind": "artiste",
+      "personne": "b",
+      "ref": "Nujabes",
+      "valeur": null
+     }
+    ],
+    "preuves_rejetees": []
+   },
+   {
+    "type": "singularite",
+    "sujet": "b",
+    "constat": "Selim a une playlist focus pour le taf avec des versions lofi de chansons de Noël.",
+    "titre": "lofi de noël au taf",
+    "card": "il bosse sur silent night en lofi, toi tu l'écoutes en plein décembre.",
+    "question": "O Holy Night en lofi, tu la mettrais dans ta playlist dodo ou au taf ?",
+    "surprise": 5,
+    "preuves": [
+     {
+      "kind": "playlist",
+      "personne": "b",
+      "ref": "taf focus",
+      "valeur": null
+     },
+     {
+      "kind": "titre",
+      "personne": "b",
+      "ref": "4029770991",
+      "valeur": null
+     }
+    ],
+    "preuves_rejetees": []
+   },
+   {
+    "type": "detail",
+    "sujet": "b",
+    "constat": "Selim écoute Kainbeats en taf focus, le titre Dancing Under The Lanterns.",
+    "titre": "lanternes en focus",
+    "card": "il bosse avec dancing under the lanterns, toi tu danses dessus en soirée.",
+    "question": "tu serais partante pour danser sur Dancing Under The Lanterns en soirée ?",
+    "surprise": 3,
+    "preuves": [
+     {
+      "kind": "titre",
+      "personne": "b",
+      "ref": "3823408481",
+      "valeur": null
+     },
+     {
+      "kind": "artiste",
+      "personne": "b",
+      "ref": "Kainbeats",
+      "valeur": null
+     }
+    ],
+    "preuves_rejetees": []
+   },
+   {
+    "type": "pont",
+    "sujet": "duo",
+    "constat": "Léa a une playlist ASMR de sons de pluie, Selim a des titres chill pour le taf.",
+    "titre": "la pluie et le focus",
+    "card": "toi tu dors avec la pluie, lui il bosse avec du lo-fi tout doux.",
+    "question": "Torrential Knowledge pour dormir ou pour bosser, tu la mets où ?",
+    "surprise": 4,
+    "preuves": [
+     {
+      "kind": "playlist",
+      "personne": "a",
+      "ref": "asmr dodo",
+      "valeur": null
+     },
+     {
+      "kind": "playlist",
+      "personne": "b",
+      "ref": "taf focus",
+      "valeur": null
+     },
+     {
+      "kind": "titre",
+      "personne": "a",
+      "ref": "2280944697",
+      "valeur": null
+     }
+    ],
+    "preuves_rejetees": []
+   },
+   {
+    "type": "contraste",
+    "sujet": "duo",
+    "constat": "Léa écoute beaucoup de rap français, Selim presque pas.",
+    "titre": "rap français, pas pour lui",
+    "card": "toi tu lances Ninho en sport, il reste sur de l'électro et de l'alternatif.",
+    "question": "si je te fais écouter Mood de Ninho, tu tiens combien de morceaux ?",
+    "surprise": 3,
+    "preuves": [
+     {
+      "kind": "artiste",
+      "personne": "a",
+      "ref": "Ninho",
+      "valeur": null
+     },
+     {
+      "kind": "stat",
+      "personne": "b",
+      "ref": "stats.genres_minutes.Rap/Hip Hop",
+      "valeur": 420
+     }
+    ],
+    "preuves_rejetees": []
+   }
+  ],
+  "rejetes": [
+   {
+    "type": "detail",
+    "sujet": "b",
+    "constat": "Selim a un fandom sur Mac Miller avec un rang de 10856.",
+    "titre": "fan de mac miller",
+    "card": "il fait partie des fans de mac miller, toi tu es sur daft punk avec 12647.",
+    "question": "tu aurais pensé qu'on se retrouve sur des fandoms aussi différents ?",
+    "surprise": 3,
+    "preuves": [
+     {
+      "kind": "stat",
+      "personne": "b",
+      "ref": "stats.fandom",
+      "valeur": 10856
+     },
+     {
+      "kind": "stat",
+      "personne": "a",
+      "ref": "stats.fandom",
+      "valeur": 12647
+     }
+    ],
+    "preuves_rejetees": [
+     {
+      "kind": "stat",
+      "personne": "b",
+      "ref": "stats.fandom",
+      "valeur": 10856
+     },
+     {
+      "kind": "stat",
+      "personne": "a",
+      "ref": "stats.fandom",
+      "valeur": 12647
+     }
+    ]
+   }
+  ],
+  "cta": [
+   {
+    "type": "concert",
+    "texte": "Justice au zénith paris le 16 décembre, à deux c'est green flag."
+   },
+   {
+    "type": "mix",
+    "texte": "un mix Nujabes et Mac Miller pour lancer la conversation."
+   },
+   {
+    "type": "album",
+    "texte": "l'album Discovery de Daft Punk, la base commune de vos soirées."
+   }
+  ],
+  "nb_proposes": 15
+ },
  "metriques": {
   "modele": "anthropic/claude-haiku-5.5",
-  "qualif_a": {
-   "secondes": 3.5,
-   "cout_usd": 0.0007931
+  "exploration": {
+   "secondes": 14.3,
+   "cout_usd": 0.0027323
   },
-  "qualif_b": {
-   "secondes": 3.3,
-   "cout_usd": 0.0007561
-  },
-  "redaction": {
-   "secondes": 5.4,
-   "cout_usd": 0.000882
+  "infos_profil": {
+   "secondes": 3.6,
+   "cout_usd": 0.0007697
   }
  }
 }

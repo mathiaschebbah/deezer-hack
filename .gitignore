@@ -21,3 +21,11 @@ __pycache__/
 .DS_Store
 *.log
 dist/
+
+
+# Polices Deezer autorisées pour le hackathon uniquement : pas de redistribution publique
+demo/static/fonts/
+demo/static/brand/
+
+# Historique de rotation des insights, réécrit à chaque régénération
+demo/data/history.json

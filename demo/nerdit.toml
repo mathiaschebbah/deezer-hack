@@ -1,0 +1,6 @@
+[deploy]
+name = "echo"
+port = 8000
+start = "python server.py"
+health = "/health"
+auto_deploy = true

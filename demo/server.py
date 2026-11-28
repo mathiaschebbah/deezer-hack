@@ -10,6 +10,8 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT))
 from features import commun, features  # noqa: E402
 import insights  # noqa: E402
+from explore import explore  # noqa: E402
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402
 
 DATA, CACHE = ROOT / 'data' / 'profiles.json', ROOT / 'data' / 'demo.json'
 A, B = 'synth-lea', 'synth-sami'
@@ -21,9 +23,15 @@ def build():
     me_a, me_b = d['profiles'][A]['me'], d['profiles'][B]['me']
     fa, fb = features(me_a, d['audio']), features(me_b, d['audio'])
     common = commun(me_a, me_b, fa, fb, d['concerts'])
-    la, ra, ma = insights.qualify(fa)
-    lb, rb, mb = insights.qualify(fb)
-    text, mw = insights.write(fa, la, fb, lb, common)
+    with ThreadPoolExecutor(2) as ex:  # l'exploration (gros appel) et les infos du profil tournent en parallèle
+        fut_x = ex.submit(explore, me_a, me_b, d['audio'], d['concerts'])
+        fut_q = ex.submit(insights.qualify, fb)
+        (x, mx), (lb, rb, mb) = fut_x.result(), fut_q.result()
+    text = {'cards_b': [{'titre': i['titre'], 'texte': i['card'], 'type': i['type'],
+                         'base': [proof_label(d, p) for p in i['preuves'][:3]]}
+                        for i in x['insights'][:4]],
+            'icebreakers': [{'question': i['question'], 'situation': i['type']} for i in x['insights']],
+            'cta': x['cta']}
     pool = []
     for key, me in (('a', me_a), ('b', me_b)):
         for e in me['playlists']['edges']:
@@ -31,9 +39,32 @@ def build():
                 n = t['node']
                 pool.append({'id': n['id'], 'titre': n['title'], 'artiste': n['contributors']['edges'][0]['node']['name'],
                              'de': key, 'playlist': e['node']['title'], **d['audio'].get(n['id'], {})})
-    return {'note': d['_note'], 'a': {'features': fa, 'labels': la, 'rejets': ra}, 'b': {'features': fb, 'labels': lb, 'rejets': rb},
-            'commun': common, 'texte': text, 'mix': pool,
-            'metriques': {'modele': insights.MODEL, 'qualif_a': ma, 'qualif_b': mb, 'redaction': mw}}
+    return {'note': d['_note'], 'a': {'features': fa}, 'b': {'features': fb, 'labels': lb, 'rejets': rb},
+            'commun': common, 'texte': text, 'mix': pool, 'exploration': x,
+            'metriques': {'modele': insights.MODEL, 'exploration': mx, 'infos_profil': mb}}
+
+
+STAT_WORDS = {'NIGHT': 'écoute la nuit', 'MORNING': 'écoute le matin', 'AFTERNOON': "écoute l'après-midi",
+              'EVENING': 'écoute le soir', 'moods_pct': 'humeurs', 'periodes_pct': "moments d'écoute",
+              'genres_minutes': 'genres', 'decouvertes': 'découvertes', 'fandom': 'fandom'}
+
+
+def proof_label(d, p):
+    if p['kind'] == 'titre':
+        return f"titre « {title_of(d, p['ref'])} »"
+    if p['kind'] == 'stat':  # clé brute type stats.periodes_pct.NIGHT -> mot lisible
+        last = p['ref'].split('.')[-1]
+        return f"stat « {STAT_WORDS.get(last, last.replace('_', ' ').lower())} »"
+    return f"{p['kind']} « {p['ref']} »"
+
+
+def title_of(d, track_id):
+    for p in d['profiles'].values():
+        for e in p['me']['playlists']['edges']:
+            for t in e['node']['tracks']['edges']:
+                if t['node']['id'] == track_id:
+                    return t['node']['title']
+    return track_id
 
 
 @app.get('/api/demo')
@@ -53,6 +84,11 @@ def preview(track_id):
     return redirect(url) if url else (jsonify(error='pas d\'extrait'), 404)
 
 
+@app.get('/health')
+def health():
+    return 'ok'
+
+
 @app.get('/')
 @app.get('/<path:path>')
 def static_files(path='index.html'):
@@ -60,4 +96,6 @@ def static_files(path='index.html'):
 
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=5050, debug=False)
+    import os
+    # Nerdit donne PORT et demande d'écouter sur 0.0.0.0 ; en local on garde 127.0.0.1:5050
+    app.run(host=os.environ.get('HOST', '127.0.0.1'), port=int(os.environ.get('PORT', 5050)), debug=False)

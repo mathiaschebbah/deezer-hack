@@ -5,7 +5,7 @@ avec la même imbrication (connections en edges/node).
 """
 
 TYPES = {
-    'PrivateUser': {'user': 'User', 'favorites': 'Favorites', 'playlists': 'conn:Playlist', 'recentlyPlayed': 'conn:RecentlyPlayedContent',
+    'PrivateUser': {'user': 'User', 'age': None, 'favorites': 'Favorites', 'playlists': 'conn:Playlist', 'recentlyPlayed': 'conn:RecentlyPlayedContent',
                     'usageStats': 'PrivateUserUsageStatistics', 'flowConfigs': None, 'madeForMe': None, 'recommendations': None},
     'User': {'id': None, 'name': None, 'picture': None},
     'Favorites': {'estimatedTracksCount': None, 'estimatedArtistsCount': None, 'estimatedAlbumsCount': None,

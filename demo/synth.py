@@ -21,14 +21,14 @@ OUT = Path(__file__).parent / 'data' / 'profiles.json'
 API = 'https://api.deezer.com'
 
 PERSONAS = [
-    {'id': 'synth-lea', 'name': 'Léa', 'seed': 1,
+    {'id': 'synth-lea', 'name': 'Léa', 'age': 25, 'seed': 1,
      'playlists': [('métro matin', ['Gazo', 'Tiakola', 'Freeze Corleone']), ('sport', ['Ninho', 'Werenoi']),
                    ('asmr dodo', ['ASMR Rain Sounds', 'Sleep Sounds']), ('soirée chez moi', ['Aya Nakamura', 'Tayc']),
                    ('daft punk forever', ['Daft Punk'])],
      'favorite_album': ('Daft Punk', 'Discovery'), 'replay': 3.4, 'discovered': 2, 'minutes': 2900,
      'periods': {'MORNING': 30, 'AFTERNOON': 10, 'EVENING': 15, 'NIGHT': 45},
      'moods': {'motivation': 38, 'party': 22, 'chill': 25, 'melancholy': 15}},
-    {'id': 'synth-sami', 'name': 'Sami', 'seed': 2,
+    {'id': 'synth-sami', 'name': 'Selim', 'age': 24, 'seed': 2,
      'playlists': [('taf focus', ['Lofi Girl', 'Nujabes']), ('voiture été', ['Justice', 'Daft Punk', 'Cassius']),
                    ('réveil doux', ['Parcels', 'L\'Impératrice']), ('pépites du mois', ['Polo & Pan', 'Bon Entendeur']),
                    ('rap des débuts', ['Mac Miller'])],
@@ -118,7 +118,7 @@ def build(p):
         'fandom': {'artist': top[0], 'fanScore': round(rng.uniform(.6, .95), 2), 'totalFans': rng.randint(200000, 3000000),
                    'rankInFanbase': rng.randint(800, 40000)},
     }
-    me = {'user': {'id': p['id'], 'name': p['name']},
+    me = {'user': {'id': p['id'], 'name': p['name']}, 'age': p['age'],
           'favorites': {'estimatedArtistsCount': len(top[:6]), 'estimatedAlbumsCount': 1, 'estimatedTracksCount': 8,
                         'artists': {'edges': [{'node': a, 'favoritedAt': f'2026-0{rng.randint(1, 9)}-15T21:00:00Z'} for a in top[:6]]},
                         'albums': {'edges': [{'node': album, 'favoritedAt': '2025-06-01T08:00:00Z'}]},

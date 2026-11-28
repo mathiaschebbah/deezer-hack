@@ -1,3 +1,8 @@
+/* Polices Deezer (autorisées par le staff pour le hackathon, fichiers hors git) */
+@font-face{font-family:"Deezer Product";src:url("/fonts/DeezerProduct-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Deezer Product";src:url("/fonts/DeezerProduct-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Deezer Product";src:url("/fonts/DeezerProduct-Extrabold.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Deezer Headline";src:url("/fonts/DeezerHeadline-VF.woff2") format("woff2");font-weight:100 900;font-display:swap}
 /* Palette relevée sur les captures d'appli de rencontre fournies par l'équipe.
    Polices : équivalents libres (Source Serif 4, DM Sans) des polices sous licence de la référence. */
 :root{
@@ -33,8 +38,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--plum);outline-o
 .sub{color:var(--mut);font-size:14px;margin:0 2px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .dz{display:inline-flex;align-items:center;gap:5px;color:var(--dz);background:#f4ebff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600}
 .photo{position:relative;height:clamp(380px,62vh,520px);border-radius:10px;margin:10px 0;overflow:hidden}
-.photo.p1{background:linear-gradient(165deg,#a6d4f5 0%,#4b7fd1 55%,#1d2b5c 100%)}
-.photo.p2{background:linear-gradient(200deg,#f3d1a9 0%,#c26b5d 60%,#4e2135 100%)}
+.photo.p1{background:#cfd8e3 url('/photos/selim-1.jpg') center 30%/cover}
+.photo.p2{background:#d9cfc5 url('/photos/selim-2.jpg') center 35%/cover}
+.photo.p3{background:#d9cfc5 url('/photos/selim-3.jpg') center 40%/cover}
+.credit{font-size:11px;color:var(--mut);margin:4px 2px 10px}.credit a{color:inherit}
 .prompt{position:relative;background:var(--card);border-radius:10px;padding:22px 20px 58px;margin:10px 0;border:1px solid var(--line)}
 .prompt .q{font-size:14px;margin-bottom:8px}
 .prompt .a{font:600 26px/1.18 "Source Serif 4",Georgia,serif;letter-spacing:-.005em}
@@ -70,7 +77,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--plum);outline-o
 
 /* chat */
 .chathead{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:10px}
-.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(165deg,#a6d4f5,#4b7fd1);flex:none}
+.av{width:44px;height:44px;border-radius:50%;background:#cfd8e3 url('/photos/selim-3.jpg') center 35%/cover;flex:none}
 .chathead b{font-size:18px}
 .msgs{display:flex;flex-direction:column;gap:8px;padding:6px 0 14px}
 .msg{max-width:80%;padding:10px 14px;border-radius:20px;font-size:15px}
@@ -99,3 +106,89 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--plum);outline-o
 .trk .t{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag{font-size:11px;border-radius:999px;padding:3px 9px;white-space:nowrap}.tag.a{background:#5b1f45;color:#ffc1dd}.tag.b{background:#1d3566;color:#bcd5ff}
 @media(prefers-reduced-motion:no-preference){.sheet .panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+
+/* profil détaillé, d'après les captures de l'équipe */
+.topbar{position:sticky;top:-14px;z-index:3;margin:-14px -16px 0;padding:12px 10px;background:var(--bg);display:grid;grid-template-columns:44px 1fr auto;align-items:center}
+.topbar .tname{text-align:center;font:600 17px "DM Sans",sans-serif;display:flex;justify-content:center;align-items:center;gap:4px}
+.tright{display:flex}
+.ic{width:40px;height:40px;display:grid;place-items:center}
+.ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic svg circle{fill:var(--ink);stroke:none}
+.badge-v{width:18px;height:18px;fill:var(--plum);flex:none}.badge-v .tick{fill:none;stroke:#fff;stroke-width:2}
+.phead{margin:8px 2px 10px}.phead .name{display:flex;align-items:center;gap:6px;margin:0}
+.meta{font-size:13px;color:var(--mut);margin-top:2px}.act{color:var(--plum)}
+.cap{position:absolute;left:14px;bottom:18px;color:#fff;font-weight:600;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.45);max-width:70%}
+.poll{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 16px 14px;margin:10px 0}
+.poll .q{font-size:15px;font-weight:500;margin:0 4px 12px}
+.opt{position:relative;display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:14px 60px 14px 14px;margin:8px 0;font-size:14px;min-height:56px}
+.opt .heart{width:36px;height:36px;right:10px;bottom:auto;top:50%;transform:translateY(-50%);box-shadow:none;border:0}
+.voice .player{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.vplay{width:40px;height:40px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;flex:none}
+.vplay svg{width:18px;height:18px}
+.wave{flex:1;height:36px;fill:var(--plum)}
+.vt{font-size:12px;color:var(--mut)}
+.vit{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:4px 14px}
+.vrow{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
+.vrow span{flex:none;display:flex;align-items:center;gap:8px;padding:14px 14px 14px 0;margin-right:14px;border-right:1px solid var(--line);font-size:14px;white-space:nowrap}
+.vrow span:last-child{border-right:0}
+.vline{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.vline:last-child{border-bottom:0}
+.vit svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* chat, d'après la capture de l'équipe */
+.view.chatview{display:flex;flex-direction:column;padding-bottom:84px;overflow:hidden}
+.ctabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:0 -16px}
+.ctabs button{padding:12px 0;font-size:14px;color:var(--mut);border-bottom:2px solid transparent}
+.ctabs button[aria-current=page]{color:var(--plum);border-bottom-color:var(--plum);font-weight:600}
+.thread{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:16px 0}
+.bub{max-width:72%;padding:11px 14px;font-size:15px;line-height:1.35;position:relative}
+.bub.me{align-self:flex-end;background:var(--plum);color:#fff;border-radius:10px 10px 2px 10px}
+.bub.them{align-self:flex-start;background:#ececec;border-radius:10px 10px 10px 2px;margin-left:38px}
+.bub.them::before{content:"";position:absolute;left:-38px;bottom:0;width:30px;height:30px;border-radius:50%;background:#cfd8e3 url('/photos/selim-3.jpg') center 35%/cover}
+.bub.loved::after{content:"♥";position:absolute;left:-10px;bottom:-8px;background:#fff;color:var(--plum);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:11px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.liked-ref{align-self:flex-end;max-width:72%;background:var(--prompt);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink)}
+.liked-ref span{display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
+.hint{text-align:center;font-size:12px;color:var(--mut);margin:6px 0}
+.dock{flex:none}
+.ideas{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.ideas button{flex:0 0 auto;max-width:78%;background:var(--bubble);color:var(--bubble-ink);border-radius:14px;padding:9px 12px;font-size:13px;text-align:left}
+.ideas .ctab{background:var(--card);border:1px solid var(--plum);color:var(--plum)}
+.send{display:flex;gap:8px;align-items:center}
+.send input{flex:1;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:999px;padding:12px 16px;background:var(--card)}
+.mic{width:44px;height:44px;border-radius:50%;background:#ececec;display:grid;place-items:center;flex:none}
+.mic svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.topbar .tname{opacity:0;transition:opacity .15s}.topbar.scrolled .tname,.chatview .topbar .tname{opacity:1}
+
+/* Data Cards aux couleurs et polices de Deezer, Inter Tight en secours si les fichiers manquent */
+:root{--dz-violet:#a238ff;--dz-ink:#0f0d13;--dz-mut:#b4aec4}
+.prompt.dzc{background:var(--dz-ink);border-color:var(--dz-ink);color:#fff;font-family:"Deezer Product","Inter Tight",sans-serif}
+.dzc .dzh{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;letter-spacing:.01em;margin-bottom:14px}
+.dzc .dzlogo{width:22px;height:22px;border-radius:6px;background:var(--dz-violet);display:grid;place-items:center;font-size:12px}
+.dzc .dzs{font-weight:500;color:var(--dz-mut)}
+.dzc .q{color:var(--dz-violet);font-weight:700;font-size:14px;margin-bottom:6px}
+.dzc .a{font:800 26px/1.1 "Deezer Headline","Deezer Product","Inter Tight",sans-serif;letter-spacing:-.01em;color:#fff}
+.dzc .heart{background:var(--dz-ink);border-color:#3a3448;box-shadow:none}
+.dzc .heart svg{stroke:var(--dz-violet)}.dzc .heart.on svg{fill:var(--dz-violet)}
+
+/* logo Deezer (fichier hors git), teinté par la couleur du texte */
+.dzword{display:inline-block;width:72px;height:9px;background:#fff;-webkit-mask:url("/brand/deezer-wordmark.svg") center/contain no-repeat;mask:url("/brand/deezer-wordmark.svg") center/contain no-repeat}
+.dzc .dzh{gap:10px}
+.dz .dzword{width:44px;height:6px;background:currentColor}
+
+/* icebreaker unique, habillé Deezer */
+.dzice{display:block;width:100%;text-align:left;min-height:96px;background:var(--dz-ink);color:#fff;border-radius:12px;padding:12px 14px;margin:6px 0 8px;font-family:"Deezer Product","Inter Tight",sans-serif}
+.dzice .dzh{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:12px}
+.dzice .dzs{color:var(--dz-mut);font-weight:500}
+.dzice .iq{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.dzice:active{transform:scale(.99)}
+
+/* rangée unique : icebreaker et CTA au même format */
+.ideas{gap:10px;scroll-snap-type:x mandatory;padding:4px 0 10px}
+.ideas .dzice{flex:0 0 82%;width:auto;max-width:none;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between}
+.ideas .dzice[data-cta] .iq{font-weight:500;font-size:15px}
+.ideas .dzice[data-cta] .dzs{color:var(--dz-violet)}
+.ideas .dzice{background:var(--dz-ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:inherit}
+.regen.spin svg{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.regen.spin svg{animation:none;opacity:.4}}
+.dzproof{margin-top:12px;font-size:11px;color:var(--dz-mut);font-family:"Deezer Product","Inter Tight",sans-serif;padding-right:52px}
