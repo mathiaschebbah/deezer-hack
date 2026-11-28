@@ -1,0 +1,23 @@
+# Secrets: team credentials, JFrog token
+.secrets/
+.env
+.env.*
+!.env.example
+.npmrc
+
+# Participant-only material (event slides, kits): not for a public repo
+ressources/
+
+# Private Deezer SDK must not be redistributed
+node_modules/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local tooling
+.claude/
+.DS_Store
+*.log
+dist/
