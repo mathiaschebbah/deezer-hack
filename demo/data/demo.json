@@ -147,8 +147,8 @@
     "situation": "soir",
     "etiquette": "écoute surtout le soir",
     "preuves": [
-     "periodes.NIGHT_pct",
      "periodes.EVENING_pct",
+     "periodes.NIGHT_pct",
      "contextes.soiree.lufs"
     ],
     "confiance": "moyenne"
@@ -158,7 +158,7 @@
     "etiquette": "s'endort avec des sons ASMR ou ambiants",
     "preuves": [
      "contextes.sommeil.lufs",
-     "contextes.sommeil.playlist",
+     "contextes.sommeil.tempo_bpm",
      "periodes.NIGHT_pct"
     ],
     "confiance": "haute"
@@ -384,7 +384,6 @@
     "etiquette": "musique calme pour se concentrer",
     "preuves": [
      "contextes.travail.lufs",
-     "contextes.travail.tempo_bpm",
      "moods.focus_pct"
     ],
     "confiance": "haute"
@@ -408,18 +407,25 @@
     "confiance": "basse"
    },
    {
+    "situation": "fete",
+    "etiquette": "pas de playlist soirée",
+    "preuves": [
+     "moods.party_pct"
+    ],
+    "confiance": "basse"
+   },
+   {
     "situation": "fidelite",
-    "etiquette": "cherche sans arrêt de nouveaux artistes",
+    "etiquette": "réécoute beaucoup les mêmes titres",
     "preuves": [
      "habitudes.reecoute_ratio",
-     "habitudes.artistes_decouverts_mois",
-     "contextes.decouverte"
+     "habitudes.artistes_decouverts_mois"
     ],
     "confiance": "moyenne"
    },
    {
     "situation": "intensite",
-    "etiquette": "aime le son calme et dynamique",
+    "etiquette": "aime le son fort et compressé",
     "preuves": [
      "son.lufs_moyen",
      "son.ecart_lufs_contextes"
@@ -432,7 +438,7 @@
     "preuves": [
      "son.annee_mediane",
      "son.part_avant_2015_pct",
-     "contextes.nostalgie"
+     "contextes.nostalgie.lufs"
     ],
     "confiance": "moyenne"
    },
@@ -452,7 +458,7 @@
      "habitudes.fandom_rang",
      "top_artistes"
     ],
-    "confiance": "moyenne"
+    "confiance": "haute"
    },
    {
     "situation": "temps",
@@ -474,14 +480,6 @@
     "situation": "sport",
     "etiquette": "inconnu",
     "preuves": [],
-    "confiance": "basse"
-   },
-   {
-    "situation": "fete",
-    "etiquette": "inconnu",
-    "preuves": [
-     "moods.party_pct"
-    ],
     "confiance": "basse"
    }
   ]
@@ -585,66 +583,68 @@
  "texte": {
   "cards_a": [
    {
-    "titre": "Léa, la fan qui ne lâche rien",
-    "texte": "elle réécoute les mêmes titres en boucle, et ça se voit. fidélité assumée, green flag.",
+    "titre": "Léa, la vibe sportive",
+    "texte": "elle écoute fort au sport, du son qui pousse. ça fait une énergie que tu sens tout de suite.",
     "base": [
-     "réécoute beaucoup les mêmes titres",
-     "fan engagé d'un artiste"
+     "sport",
+     "son fort et énergique au sport"
     ]
    },
    {
-    "titre": "Léa, son fort dans les transports",
-    "texte": "le métro c'est son studio, elle pousse le son à fond entre deux arrêts.",
+    "titre": "Léa, l'ambianceuse",
+    "texte": "ambianceuse en fête, fan engagée et qui écoute beaucoup plus que la moyenne. green flag.",
     "base": [
-     "son fort dans les transports",
-     "trajet"
+     "fete",
+     "fan engagé d'un artiste",
+     "temps"
     ]
    },
    {
-    "titre": "Léa peut t'ouvrir au R&B",
-    "texte": "elle peut t'introduire au R&B, en commençant par Aya Nakamura. ça valide.",
+    "titre": "tu peux découvrir le R&B avec Léa",
+    "texte": "elle peut t'introduire au R&B, en commençant par Aya Nakamura.",
     "base": [
      "R&B",
      "Aya Nakamura"
     ]
    },
    {
-    "titre": "Léa, endormie au son ambiant",
-    "texte": "elle s'endort avec des sons asmr ou ambiants, lowkey la plus zen du duo.",
+    "titre": "Léa t'ouvre une porte",
+    "texte": "son univers R&B passe par Aya Nakamura, un bon point d'entrée si tu veux changer d'air.",
     "base": [
-     "s'endort avec des sons ASMR ou ambiants",
-     "sommeil"
+     "R&B",
+     "Aya Nakamura"
     ]
    }
   ],
   "cards_b": [
    {
-    "titre": "Sami, toujours en quête de nouveautés",
-    "texte": "il cherche sans arrêt de nouveaux artistes, le genre à dénicher des pépites.",
+    "titre": "Sami, le calme concentré",
+    "texte": "musique calme pour bosser, réveil en douceur. il sait poser une ambiance.",
     "base": [
-     "cherche sans arrêt de nouveaux artistes",
-     "décourverte"
+     "travail",
+     "matin",
+     "musique calme pour se concentrer"
     ]
    },
    {
-    "titre": "Sami, le calme au travail",
-    "texte": "musique calme pour se concentrer, le vibe bureau version zen.",
+    "titre": "Sami, fan de son",
+    "texte": "fan engagé qui aime le son fort et compressé. lowkey un goût très précis.",
     "base": [
-     "musique calme pour se concentrer",
-     "travail"
+     "fan engagé d'un artiste",
+     "aime le son fort et compressé"
     ]
    },
    {
-    "titre": "Sami peut t'ouvrir à l'Alternative",
-    "texte": "il peut t'introduire à l'Alternative, en commençant par Parcels. on en parle ?",
+    "titre": "tu peux découvrir l'Alternative avec Sami",
+    "texte": "il peut t'introduire à l'Alternative, en commençant par Parcels.",
     "base": [
      "Alternative",
      "Parcels"
     ]
    },
    {
-    "titre": "Sami peut t'ouvrir aux films et jeux vidéo",
-    "texte": "il peut te faire découvrir les films et jeux vidéo, en commençant par Nujabes.",
+    "titre": "Sami t'ouvre sur les films et jeux vidéo",
+    "texte": "il peut te faire découvrir l'univers films et jeux vidéo, en commençant par Nujabes.",
     "base": [
      "Films/Jeux vidéo",
      "Nujabes"
@@ -658,7 +658,7 @@
     "situation": "album",
     "moi": "préfère Discovery de Daft Punk",
     "toi": "préfère Homework de Daft Punk",
-    "question": "moi je préfère Discovery de Daft Punk, et toi, tu tiens quoi, Homework ?"
+    "question": "moi je préfère Discovery de Daft Punk, et toi, tu tiens quoi de Homework ?"
    },
    {
     "id": 1,
@@ -666,7 +666,7 @@
     "situation": "ouverture",
     "moi": "je connais peu Alternative",
     "toi": "tu peux me faire découvrir Alternative, en commençant par Parcels",
-    "question": "moi je connais peu l'Alternative, tu me fais découvrir par où commencer, Parcels ?"
+    "question": "moi je connais peu l'Alternative, tu veux me faire découvrir Parcels ?"
    },
    {
     "id": 2,
@@ -674,7 +674,7 @@
     "situation": "matin",
     "moi": "réveil énergique",
     "toi": "réveil en douceur",
-    "question": "moi c'est réveil énergique le matin, et toi, plutôt réveil en douceur ?"
+    "question": "moi je me réveille plutôt énergique, et toi tu prends ton réveil en douceur ?"
    },
    {
     "id": 3,
@@ -682,42 +682,40 @@
     "situation": "soir",
     "moi": "écoute surtout le soir",
     "toi": "écoute peu le soir",
-    "question": "moi j'écoute surtout le soir, et toi, tu écoutes peu le soir ?"
+    "question": "moi j'écoute surtout le soir, et toi tu écoutes peu le soir, ça tient ?"
    },
    {
     "id": 4,
     "de": "a",
-    "situation": "fidelite",
-    "moi": "réécoute beaucoup les mêmes titres",
-    "toi": "cherche sans arrêt de nouveaux artistes",
-    "question": "moi je réécoute beaucoup les mêmes titres, et toi, tu cherches sans arrêt de nouveaux artistes ?"
+    "situation": "intensite",
+    "moi": "les deux selon le moment",
+    "toi": "aime le son fort et compressé",
+    "question": "moi je varie selon le moment, et toi tu aimes le son fort et compressé, ça valide ?"
    }
   ],
   "cta": [
    {
     "type": "mix",
-    "texte": "lancez un mix à deux, le métro et le travail sur la même playlist, ça vibe.",
+    "texte": "on fait un mix à deux sur Deezer ? lowkey ça peut être une bonne idée.",
     "base": [
      "pont_sonore",
-     "métro matin",
-     "pépites du mois"
+     "Daft Punk"
     ]
    },
    {
     "type": "concert",
     "texte": "Justice au Zénith Paris le 16 décembre, on en parle ?",
     "base": [
-     "Justice at Zénith Paris",
-     "Paris"
+     "Justice",
+     "Zénith Paris"
     ]
    },
    {
     "type": "album",
-    "texte": "écoutez Discovery et Homework côte à côte, le duel Daft Punk.",
+    "texte": "écoute Discovery de Daft Punk, le vibe est là.",
     "base": [
-     "Daft Punk",
      "Discovery",
-     "Homework"
+     "Daft Punk"
     ]
    }
   ]
@@ -1567,16 +1565,16 @@
  "metriques": {
   "modele": "anthropic/claude-haiku-5.5",
   "qualif_a": {
-   "secondes": 3.6,
-   "cout_usd": 0.0007911
+   "secondes": 3.5,
+   "cout_usd": 0.0007931
   },
   "qualif_b": {
-   "secondes": 3.8,
-   "cout_usd": 0.0007781
+   "secondes": 3.3,
+   "cout_usd": 0.0007561
   },
   "redaction": {
-   "secondes": 5.3,
-   "cout_usd": 0.0009161
+   "secondes": 5.4,
+   "cout_usd": 0.000882
   }
  }
 }

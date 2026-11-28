@@ -1,114 +1,122 @@
 {
+// Léa utilise l'appli : elle découvre le profil de Sami, le like avec un commentaire, puis écrit et lance le mix.
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-let D = null, view = 'profil-a', mix = [], sent = [], playing = null;
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+let D, view = 'decouvrir', liked = null, sent = [], mix = [], playing = null, why = '';
+const me = () => D.a.features.prenom, them = () => D.b.features.prenom;
 
-const label = (side, sit) => D[side].labels.find(l => l.situation === sit);
-const name = side => D[side].features.prenom;
-
-function labsHtml(side, sits) {
-  const labs = D[side].labels.filter(l => !sits || sits.includes(l.situation));
-  return labs.map(l => `<div class="lab"><span class="e">${esc(l.situation)} : ${esc(l.etiquette)}</span><span class="conf ${esc(l.confiance)}">${esc(l.confiance)}</span>
-    <div class="p">preuves : ${l.preuves.map(p => esc(p) + ' = ' + esc(JSON.stringify(get(D[side].features, p)))).join(' · ')}</div></div>`).join('')
-    + D[side].rejets.map(l => `<div class="lab rej"><span class="e">${esc(l.situation)} : ${esc(l.etiquette)}</span> <span class="conf basse">rejeté</span></div>`).join('');
-}
-const get = (o, path) => path.split('.').reduce((x, k) => x?.[k], o);
-
-function profil(side) {
-  const f = D[side].features, cards = D.texte['cards_' + side];
-  const photos = [`<div class="photo ${side}">${esc(f.prenom)}</div>`, `<div class="photo ${side}" style="height:220px;filter:hue-rotate(40deg)"></div>`];
-  let html = `<div class="pname">${esc(f.prenom)}</div><p class="pmeta">${esc(f.top_artistes.slice(0, 3).join(' · '))} <span class="deezer-chip">♫ Connecté à Deezer</span></p>` + photos[0];
+function decouvrir() {
+  const f = D.b.features, cards = D.texte.cards_b;
+  const vit = D.b.labels.filter(l => l.confiance === 'haute').slice(0, 4);
+  let h = `<div class="name">${esc(f.prenom)}</div>
+    <p class="sub">${esc(f.top_artistes.slice(0, 3).join(' · '))} <span class="dz">♫ Deezer</span></p>
+    <div class="photo p1"><button class="heart" data-like="photo" aria-label="Liker la photo">${HEART}</button></div>`;
   cards.forEach((c, i) => {
-    html += `<div class="prompt"><div class="k">${esc(c.titre)}</div><div class="v">${esc(c.texte)}</div>
-      <div class="src">d'après : ${esc(c.base.join(', '))}</div><button class="like" aria-pressed="false" aria-label="J'aime">♥</button></div>`;
-    if (i === 1) html += photos[1];
+    h += `<div class="prompt"><div class="q">${esc(c.titre)}</div><div class="a">${esc(c.texte)}</div>
+      <button class="heart${liked && liked.i === i ? ' on' : ''}" data-like="${i}" aria-label="Liker">${HEART}</button></div>`;
+    if (i === 0 && vit.length) h += `<div class="vitals">${vit.map(l => `<div><b>${esc(SIT[l.situation] || l.situation)}</b>${esc(l.etiquette)}</div>`).join('')}</div>`;
+    if (i === 1) h += '<div class="photo p2"></div>';
   });
-  $('screen').innerHTML = html;
-  $('backstage').innerHTML = `<p class="muted small">Features de ${esc(f.prenom)} (code), puis étiquettes choisies par le LLM parmi l'index, chacune avec ses preuves. Les rejets n'avaient pas de preuve valide.</p>` + labsHtml(side);
+  $('view').innerHTML = h + '<button class="skip" aria-label="Passer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  $('view').querySelectorAll('[data-like]').forEach(b => b.onclick = () => openLike(b.dataset.like));
+}
+const SIT = {matin: 'le matin', trajet: 'en transport', voiture: 'en voiture', travail: 'au taf', sport: 'au sport', soir: 'le soir',
+  dormir: 'pour dormir', fete: 'en soirée', fidelite: 'découvertes', intensite: 'le son', epoque: 'époque', humeur: 'humeur', fan: 'artistes', temps: 'écoute'};
+
+function openLike(key) {
+  const c = key === 'photo' ? null : D.texte.cards_b[+key];
+  const ice = D.texte.icebreakers.map(q => q.question);
+  $('sheet').innerHTML = `<div class="who">${esc(them())}</div><div class="panel">
+    ${c ? `<div class="prompt"><div class="q">${esc(c.titre)}</div><div class="a">${esc(c.texte)}</div></div>` : '<div class="photo p1" style="height:220px;margin:0 0 6px"></div>'}
+    <div class="chips" aria-label="Idées de commentaire">${ice.slice(0, 2).map(q => `<button type="button">${esc(q)}</button>`).join('')}</div>
+    <input id="comment" placeholder="Ajouter un commentaire" aria-label="Commentaire">
+    <button class="primary" id="send">Matcher avec ${esc(them())}</button>
+    <button class="cancel" id="cancel">Annuler</button></div>`;
+  $('sheet').hidden = false;
+  $('sheet').querySelectorAll('.chips button').forEach(b => b.onclick = () => { $('comment').value = b.textContent; });
+  $('cancel').onclick = () => { $('sheet').hidden = true; };
+  $('send').onclick = () => {
+    liked = {i: c ? +key : -1, card: c, comment: $('comment').value.trim()};
+    if (liked.comment) sent.push(liked.comment);
+    $('sheet').hidden = true; badges(); show('chat');
+  };
 }
 
-function match() {
-  const c = D.commun, pont = c.pont_sonore, alb = c.meme_artiste_album_different[0];
-  const contrasts = D.a.labels.map(la => [la, label('b', la.situation)]).filter(([la, lb]) => lb && la.etiquette !== lb.etiquette).slice(0, 3);
-  $('screen').innerHTML = `<div class="duo"><div class="av a">${esc(name('a')[0])}</div><div class="av b">${esc(name('b')[0])}</div></div>
-    <div class="h">C'est un match</div>
-    ${alb ? `<div class="tile"><b>Même artiste, album différent</b>${esc(alb.artiste)} : ${esc(name('a'))} préfère ${esc(alb.a)}, ${esc(name('b'))} ${esc(alb.b)}.</div>` : ''}
-    ${pont ? `<div class="tile"><b>Ce qui vous rapproche dans le son</b>« ${esc(pont.a.playlist)} » et « ${esc(pont.b.playlist)} » sonnent pareil : même volume, même tempo.</div>` : ''}
-    <div class="tile"><b>Ce que vous pouvez vous apprendre</b>${[['a', 'b'], ['b', 'a']].flatMap(([x, y]) => (c[x + '_peut_ouvrir_' + y] || []).slice(0, 1).map(o =>
-      `<div>${esc(name(x))} peut faire découvrir le style ${esc(o.genre)} à ${esc(name(y))}, via ${esc(o.via[0])}.</div>`)).join('')}</div>
-    <div class="tile"><b>Rien qu'à eux</b><div class="vs"><div>${esc(name('a'))} : ${esc(c.singularites_a.artistes_rien_qu_a_elle_ou_lui.join(', '))}</div><div>${esc(name('b'))} : ${esc(c.singularites_b.artistes_rien_qu_a_elle_ou_lui.join(', '))}</div></div></div>
-    <div class="tile"><b>Ce que vous vivez différemment</b><div class="vs">${contrasts.map(([la, lb]) => `<div>${esc(name('a'))} : ${esc(la.etiquette)}</div><div>${esc(name('b'))} : ${esc(lb.etiquette)}</div>`).join('')}</div></div>
-    ${c.artistes_en_commun.length ? `<div class="tile"><b>Artistes en commun</b>${esc(c.artistes_en_commun.join(', '))}</div>` : ''}`;
-  $('backstage').innerHTML = `<p class="muted small">Calculé par le code, sans LLM : artistes communs, album favori par artiste, paire de playlists la plus proche en volume, basses et tempo.</p><pre>${esc(JSON.stringify(c, null, 1))}</pre>`;
+function likes() {
+  const alb = D.commun.meme_artiste_album_different[0];
+  $('view').innerHTML = `<div class="h1">Tes likes <span class="pill">⚡ Boost</span></div><span class="select">Récents ▾</span>
+    <button class="likecard" id="lk"><span class="bubble">${esc(alb ? `team ${alb.b} ou team ${alb.a} ?` : 'on écoute pareil')}</span>
+      <div class="who">${esc(them())}</div><div class="photo p1 mini"></div></button>
+    <div class="grid2"><div class="likecard"><span class="small">a liké ta playlist</span><div class="who" style="font-size:18px">${esc(them())}</div></div>
+    <div class="likecard"><span class="small">même pont sonore</span><div class="who" style="font-size:18px">${esc(D.commun.pont_sonore?.b.playlist || '')}</div></div></div>`;
+  $('lk').onclick = () => show('decouvrir');
 }
 
 function chat() {
-  const ice = D.texte.icebreakers.filter(q => q.de === 'a');
-  $('screen').innerHTML = `<div class="chathead"><div class="av b">${esc(name('b')[0])}</div><b>${esc(name('b'))}</b></div>
-    <div class="msgs" id="msgs"><div class="sys">Vous avez matché. ${esc(name('a'))}, à toi d'écrire.</div>${sent.map(m => `<div class="msg me">${esc(m)}</div>`).join('')}</div>
-    <div class="sugg"><b>Idées pour lancer la conversation, d'après vos écoutes</b>${ice.map((q, i) => `<button data-q="${i}">${esc(q.question)}</button>`).join('')}</div>
-    <div class="ctas">${D.texte.cta.map(c => `<button class="cta" data-cta="${esc(c.type)}">${esc(c.texte)}</button>`).join('')}</div>`;
-  $('screen').querySelectorAll('[data-q]').forEach(b => b.onclick = () => { sent.push(ice[+b.dataset.q].question); chat(); });
-  $('screen').querySelectorAll('[data-cta]').forEach(b => b.onclick = () => {
-    if (b.dataset.cta === 'mix') return show('mix');
-    if (b.dataset.cta === 'concert' && D.commun.concerts[0]) window.open(D.commun.concerts[0].sources.defaultUrl, '_blank', 'noopener');
+  const ice = D.texte.icebreakers.map(q => q.question);
+  $('view').innerHTML = `<div class="chathead"><div class="av"></div><b>${esc(them())}</b></div>
+    <div class="msgs">${liked ? `<div class="sys">vous avez matché</div>${liked.card ? `<div class="msg ref">${esc(liked.card.texte)}</div>` : ''}` :
+      `<div class="sys">like un élément du profil de ${esc(them())} pour lancer la discussion</div>`}
+      ${sent.map(m => `<div class="msg me">${esc(m)}</div>`).join('')}</div>
+    <div class="sugg-title">idées tirées de vos écoutes</div>
+    <div class="sugg">${ice.map((q, i) => `<button data-q="${i}">${esc(q)}</button>`).join('')}</div>
+    <form class="compose" id="compose"><input id="txt" placeholder="Écris un message" aria-label="Message"><button>Envoyer</button></form>
+    <div class="cta">${D.texte.cta.map(c => `<button data-cta="${esc(c.type)}">${esc(c.texte)}</button>`).join('')}</div>`;
+  $('view').querySelectorAll('[data-q]').forEach(b => b.onclick = () => { $('txt').value = ice[+b.dataset.q]; $('txt').focus(); });
+  $('compose').onsubmit = e => { e.preventDefault(); const t = $('txt').value.trim(); if (t) { sent.push(t); chat(); } };
+  $('view').querySelectorAll('[data-cta]').forEach(b => b.onclick = () => {
+    const t = b.dataset.cta, alb = D.commun.meme_artiste_album_different[0];
+    if (t === 'mix') return show('mix');
+    if (t === 'concert' && D.commun.concerts[0]) window.open(D.commun.concerts[0].sources.defaultUrl, '_blank', 'noopener');
+    if (t === 'album' && alb) window.open('https://www.deezer.com/search/' + encodeURIComponent(alb.artiste + ' ' + alb.b), '_blank', 'noopener');
   });
-  $('backstage').innerHTML = `<p class="muted small">Questions et CTA écrits par le LLM à partir des seules étiquettes vérifiées des deux profils.</p><pre>${esc(JSON.stringify(D.texte.icebreakers.concat(D.texte.cta), null, 1))}</pre>`;
 }
 
-// mix : on alterne les deux profils, en commençant par le pont sonore ; chaque réaction réordonne
 function initMix() {
   const ok = D.mix.filter(t => t.lufs !== undefined && t.playlist !== 'asmr dodo');
-  const a = ok.filter(t => t.de === 'a'), b = ok.filter(t => t.de === 'b');
+  const a = ok.filter(t => t.de === 'a'), b = ok.filter(t => t.de === 'b'), pont = D.commun.pont_sonore;
   mix = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) mix.push(a[i]); if (b[i]) mix.push(b[i]); }
-  const pont = D.commun.pont_sonore;
-  if (pont) mix.sort((x, y) => (y.playlist === pont.a.playlist || y.playlist === pont.b.playlist) - (x.playlist === pont.a.playlist || x.playlist === pont.b.playlist));
+  if (pont) mix.sort((x, y) => [pont.a.playlist, pont.b.playlist].includes(y.playlist) - [pont.a.playlist, pont.b.playlist].includes(x.playlist));
+  why = 'ça commence par vos deux playlists qui sonnent pareil, puis ça alterne vos univers.';
 }
 const REACT = {
-  calme: ['Plus calme', m => m.sort((x, y) => x.lufs - y.lufs), 'Le mix passe aux titres les moins forts de vos deux bibliothèques.'],
-  energie: ['Plus d\'énergie', m => m.sort((x, y) => (y.sub_pct - y.lufs * 3) - (x.sub_pct - x.lufs * 3)), 'Basses et volume en tête.'],
-  a: [null, m => m.sort((x, y) => (y.de === 'a') - (x.de === 'a')), null],
-  b: [null, m => m.sort((x, y) => (y.de === 'b') - (x.de === 'b')), null],
+  calme: m => (m.sort((x, y) => x.lufs - y.lufs), 'on baisse d\'un cran : les titres les plus doux de vos deux biblis.'),
+  energie: m => (m.sort((x, y) => y.lufs - x.lufs), 'on remonte le son.'),
+  a: m => (m.sort((x, y) => (y.de === 'a') - (x.de === 'a')), `plus de ${me()}.`),
+  b: m => (m.sort((x, y) => (y.de === 'b') - (x.de === 'b')), `plus de ${them()}.`),
+  ban: m => `« ${m.shift().titre} » retiré, il reviendra pas.`,
 };
-let why = 'Le mix commence par vos deux playlists qui sonnent pareil, puis alterne vos univers.';
 function mixView() {
-  $('screen').innerHTML = `<div class="dark"><div class="muted small">Mix à deux</div><h3>${esc(name('a'))} × ${esc(name('b'))}</h3><p class="muted small">${mix.length} titres · extraits 30 s Deezer</p>
+  $('view').classList.add('dark');
+  $('view').innerHTML = `<div class="mut">mix à deux · extraits Deezer</div><div class="mixh">${esc(me())} × ${esc(them())}</div>
     <div class="why">${esc(why)}</div>
-    <div class="react"><button data-r="calme">Plus calme</button><button data-r="energie">Plus d'énergie</button><button data-r="a">Plus de ${esc(name('a'))}</button><button data-r="b">Plus de ${esc(name('b'))}</button><button data-r="ban">Pas celui-là</button></div>
-    ${mix.slice(0, 12).map((t, i) => `<div class="trk${playing === t.id ? ' on' : ''}"><button class="play" data-p="${i}" aria-label="Écouter ${esc(t.titre)}">${playing === t.id ? '❚❚' : '▶'}</button>
-      <div><div class="t">${esc(t.titre)}</div><div class="s">${esc(t.artiste)} · ${esc(t.lufs)} LUFS · sub ${esc(t.sub_pct)} %</div></div><span class="tag ${esc(t.de)}">${esc(name(t.de))}</span></div>`).join('')}</div>`;
-  $('screen').querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
-    const r = b.dataset.r;
-    if (r === 'ban') { why = `« ${mix[0].titre} » retiré : il ne reviendra pas.`; mix.shift(); }
-    else { REACT[r][1](mix); why = REACT[r][2] || `Le mix penche vers les titres de ${name(r)}.`; }
-    mixView();
-  });
-  $('screen').querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    <div class="react"><button data-r="calme">plus calme</button><button data-r="energie">plus d'énergie</button><button data-r="a">plus de ${esc(me())}</button><button data-r="b">plus de ${esc(them())}</button><button data-r="ban">pas celui-là</button></div>
+    ${mix.slice(0, 15).map((t, i) => `<div class="trk${playing === t.id ? ' on' : ''}"><button class="play" data-p="${i}" aria-label="Écouter ${esc(t.titre)}">${playing === t.id ? '❚❚' : '▶'}</button>
+      <div><div class="t">${esc(t.titre)}</div><div class="mut">${esc(t.artiste)}</div></div><span class="tag ${esc(t.de)}">${esc(t.de === 'a' ? me() : them())}</span></div>`).join('')}`;
+  $('view').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { why = REACT[b.dataset.r](mix); mixView(); });
+  $('view').querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
     const t = mix[+b.dataset.p], p = $('player');
     if (playing === t.id) { p.pause(); playing = null; } else { p.src = '/api/preview/' + t.id; p.play().catch(() => {}); playing = t.id; }
     mixView();
   });
-  $('backstage').innerHTML = `<p class="muted small">Chaque titre est un vrai titre Deezer, mesuré sur son extrait : volume (LUFS), part de basses, tempo. Les réactions réordonnent le mix à partir de ces mesures. Dans le produit, elles appelleraient artistMix, trackMix, le tuner et les clusters de mood.</p>`;
 }
 
+function badges() {
+  $('badge-likes').hidden = false; $('badge-likes').textContent = '1';
+  $('badge-chat').hidden = !liked; $('badge-chat').textContent = '1';
+}
 function show(v) {
   view = v;
-  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
-  ({'profil-a': () => profil('a'), 'profil-b': () => profil('b'), match, chat, mix: mixView})[v]();
-  $('screen').scrollTop = 0;
+  $('view').classList.remove('dark');
+  document.querySelector('meta[name=theme-color]').content = v === 'mix' ? '#121216' : '#fefcfb';
+  document.querySelectorAll('.tabbar button').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  if (v === 'chat') $('badge-chat').hidden = true;
+  ({decouvrir, likes, chat, mix: mixView})[v]();
+  $('view').scrollTop = 0;
 }
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => show(b.dataset.v));
-$('screen').addEventListener('click', e => { const l = e.target.closest('.like'); if (l) l.setAttribute('aria-pressed', l.getAttribute('aria-pressed') !== 'true'); });
+document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => show(b.dataset.v));
 
-async function load(refresh) {
-  $('screen').innerHTML = '<p class="loading">' + (refresh ? 'Le LLM qualifie les deux profils…' : 'Chargement du duo…') + '</p>';
-  const r = await fetch('/api/demo' + (refresh ? '?refresh=1' : ''));
-  if (!r.ok) { $('screen').innerHTML = '<p class="loading">Erreur du backend. Voir le terminal.</p>'; return; }
-  D = await r.json(); sent = []; initMix();
-  const m = D.metriques, cost = [m.qualif_a, m.qualif_b, m.redaction].reduce((s, x) => s + (x.cout_usd || 0), 0);
-  $('metrics').textContent = `${m.modele} · ${(m.qualif_a.secondes + m.qualif_b.secondes + m.redaction.secondes).toFixed(1)} s · ${cost.toFixed(4)} $ pour ce duo`;
-  show(view);
-}
-$('refresh').onclick = () => load(true);
-load(false);
+fetch('/api/demo').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => { D = d; initMix(); badges(); show(view); })
+  .catch(() => { $('view').innerHTML = '<p class="empty">Le serveur ne répond pas.</p>'; });
 }
