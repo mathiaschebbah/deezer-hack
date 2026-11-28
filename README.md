@@ -1,8 +1,8 @@
-# Deezer Hackathon — Track 1 (Hyper-personnalisation)
+# Deezer Hackathon : track 1, hyper-personnalisation
 
 Équipe 08 · Unaite × Deezer, 28–29 novembre 2026.
 
-Base : le starter Python officiel (MIT) dans [`starter/`](starter/) — OAuth PKCE, relais GraphQL Pipe, lecteur SDK Web.
+Base : le starter Python officiel (MIT) dans [`starter/`](starter/) : OAuth PKCE, relais GraphQL Pipe, lecteur SDK Web.
 
 ## Lancer
 
