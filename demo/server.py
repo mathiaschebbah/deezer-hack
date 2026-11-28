@@ -17,6 +17,47 @@ DATA, CACHE = ROOT / 'data' / 'profiles.json', ROOT / 'data' / 'demo.json'
 A, B = 'synth-lea', 'synth-sami'
 app = Flask(__name__, static_folder=None)
 
+# Mot de passe devant le site : APP_PASSWORD vient des secrets Nerdit, jamais du dépôt.
+# En prod (Nerdit pose NERDIT_DATA_DIR) le site reste fermé tant qu'il n'est pas défini ; en local, pas de mot de passe sauf si on le définit.
+import hashlib, hmac, html, os  # noqa: E402,E401
+PASSWORD, ON_NERDIT = os.environ.get('APP_PASSWORD', ''), bool(os.environ.get('NERDIT_DATA_DIR'))
+COOKIE = 'echo_auth'
+LOGIN = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Écho</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f0d13;color:#fff;font-family:system-ui,sans-serif}
+form{display:grid;gap:12px;width:min(320px,86vw)}h1{margin:0 0 8px;font-size:28px}input,button{font:inherit;padding:14px 16px;border-radius:12px;border:0}
+input{background:#1f1b26;color:#fff}button{background:#a238ff;color:#fff;font-weight:700}p{margin:0;color:#ff8a8a;font-size:14px}</style></head>
+<body><form method="post" action="/login"><h1>Écho</h1>%s<input type="password" name="password" placeholder="Mot de passe" autofocus required>
+<input type="hidden" name="next" value="%s"><button>Entrer</button></form></body></html>"""
+
+
+def token():
+    return hmac.new(PASSWORD.encode(), b'echo-auth-v1', hashlib.sha256).hexdigest()
+
+
+@app.before_request
+def gate():
+    if request.path == '/health' or request.path == '/login':  # la sonde de santé Nerdit doit passer sans mot de passe
+        return None
+    if not PASSWORD:
+        return None if not ON_NERDIT else ('Mot de passe pas encore configuré (secret APP_PASSWORD).', 503)
+    if hmac.compare_digest(request.cookies.get(COOKIE, ''), token()):
+        return None
+    if request.path.startswith('/api/'):
+        return jsonify(error='auth'), 401
+    return LOGIN % ('', html.escape(request.full_path.rstrip('?'), quote=True)), 401
+
+
+@app.post('/login')
+def login():
+    nxt = request.form.get('next', '/')
+    nxt = nxt if nxt.startswith('/') and not nxt.startswith('//') else '/'  # pas de redirection vers un autre site
+    if not PASSWORD or not hmac.compare_digest(request.form.get('password', ''), PASSWORD):
+        return LOGIN % ('<p>Mot de passe incorrect.</p>', html.escape(nxt, quote=True)), 401
+    resp = redirect(nxt)
+    resp.set_cookie(COOKIE, token(), max_age=60 * 60 * 24 * 14, httponly=True, samesite='Lax',
+                    secure=request.headers.get('X-Forwarded-Proto', request.scheme) == 'https')
+    return resp
+
 
 def build():
     d = json.loads(DATA.read_text(encoding='utf-8'))
