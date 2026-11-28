@@ -42,11 +42,11 @@ def build():
     shows = concerts(pa, pb)
     common = commun(pa, pb, fa, fb, shows)
     with ThreadPoolExecutor(2) as ex:  # l'exploration (gros appel) et les infos du profil tournent en parallèle
-        fut_x = ex.submit(explore, pa, pb, shows, common)
+        fut_x = ex.submit(explore, pa, pb, shows)
         fut_q = ex.submit(insights.qualify, fb)
         (x, mx), (lb, rb, mb) = fut_x.result(), fut_q.result()
-    text = {'cards_b': [{'titre': i['prompt'], 'texte': i['card'], 'type': i['type'], 'reaction': i['reaction']} for i in x['insights']],
-            'icebreakers': [{'question': i['reaction'], 'situation': i['type']} for i in x['insights']],
+    text = {'cards_b': [{'titre': i['prompt'], 'texte': i['card'], 'type': i['section'], 'reaction': i['reaction']} for i in x['insights']],
+            'icebreakers': [{'question': i['ouverture'], 'situation': i['section']} for i in x['insights']],
             'cta': x['cta']}
     pool = []
     for key, p in (('a', pa), ('b', pb)):

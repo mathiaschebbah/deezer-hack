@@ -9,6 +9,8 @@ import time
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from prompts import PROFILE_QUALIFY
+
 ROOT = Path(__file__).parent
 SITUATIONS = json.loads((ROOT / 'situations.json').read_text(encoding='utf-8'))
 URL = 'https://openrouter.ai/api/v1/chat/completions'
@@ -34,12 +36,17 @@ def endpoint():
     return URL, api_key(), MODEL
 
 
-def llm(system, user, schema, max_tokens=3000, temperature=0.5):
-    url, key, model = endpoint()
-    body = {'model': model, 'temperature': temperature, 'max_tokens': max_tokens, 'usage': {'include': True},
-            'reasoning': {'enabled': False},  # sinon le modèle épuise les tokens à réfléchir et ne répond rien
+def llm(system, user, schema, max_tokens=3000, temperature=0.5, model=None, effort=None):
+    url, key, default = endpoint()
+    model = model or default
+    effort = effort or os.environ.get('INSIGHTS_EFFORT')
+    body = {'model': model, 'max_tokens': max_tokens, 'usage': {'include': True},
+            # sans effort demandé, pas de réflexion : sinon Haiku épuise les tokens à réfléchir et ne répond rien
+            'reasoning': {'effort': effort} if effort else {'enabled': False},
             'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
             'response_format': {'type': 'json_schema', 'json_schema': {'name': 'out', 'strict': True, 'schema': schema}}}
+    if temperature is not None:  # Haiku 5.5 refuse une température non par défaut : None la laisse au modèle
+        body['temperature'] = temperature
     req = Request(url, data=json.dumps(body).encode(), method='POST',
                   headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
     t = time.time()
@@ -60,17 +67,6 @@ def flat_keys(d, prefix=''):
     return keys
 
 
-QUALIFY_SYSTEM = """Tu qualifies les habitudes d'écoute d'une personne pour une appli de rencontre.
-Tu reçois ses features chiffrées (déjà calculées) et un index de situations de vie.
-Pour chaque situation de l'index :
-- choisis UNE étiquette parmi celles proposées, ou "inconnu" si les features ne permettent pas de trancher ;
-- cite dans "preuves" les clés exactes des features qui la justifient (ex. "contextes.trajet.lufs", "habitudes.reecoute_ratio") ;
-- donne une confiance : haute, moyenne ou basse.
-Repères : LUFS au-dessus de -10 = son fort, en dessous de -16 = très calme. sub_pct au-dessus de 40 = basses lourdes.
-reecoute_ratio au-dessus de 2,5 = réécoute beaucoup. minutes_vs_moyenne au-dessus de 1,3 = écoute beaucoup.
-N'utilise que les features fournies."""
-
-
 def qualify(feat):
     schema = {'type': 'object', 'additionalProperties': False, 'required': ['labels'], 'properties': {'labels': {
         'type': 'array', 'items': {'type': 'object', 'additionalProperties': False,
@@ -79,7 +75,7 @@ def qualify(feat):
                                                   'etiquette': {'type': 'string'}, 'preuves': {'type': 'array', 'items': {'type': 'string'}},
                                                   'confiance': {'type': 'string', 'enum': ['haute', 'moyenne', 'basse']}}}}}}
     user = 'Index :\n' + json.dumps(SITUATIONS, ensure_ascii=False) + '\n\nFeatures :\n' + json.dumps(feat, ensure_ascii=False)
-    out, metrics = llm(QUALIFY_SYSTEM, user, schema)
+    out, metrics = llm(PROFILE_QUALIFY, user, schema)
     allowed = {s['id']: set(s['etiquettes']) | {'inconnu'} for s in SITUATIONS}
     keys = flat_keys(feat)
     kept, rejected = [], []

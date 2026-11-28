@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 // msgs : la conversation avec D.b ({de: 'a'|'b', texte, heure}) ; used : textes d'icebreakers déjà posés dans la saisie
-let D, view = 'explorer', liked = null, msgs = [], used = new Set(), iceOpen = false, duoClosed = false, mix = [], playing = null, why = '', likeables = {};
+let D, view = 'explorer', liked = null, msgs = [], used = new Set(), iceOpen = false, duoClosed = false, mix = [], playing = null, why = '', likeables = {}, ptab = 'mon';
 const me = () => D.a.features.prenom, them = () => D.b.features.prenom;
 const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
@@ -35,7 +35,17 @@ const I = {
   mic: svg('M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21'),
   up: svg('M12 19V5M6 11l6-6 6 6'),
   chevl: svg('M15 5l-7 7 7 7'),
+  selfie: svg(ROSETTE + 'M12 9.2a2.8 2.8 0 1 1 0 5.6a2.8 2.8 0 1 1 0-5.6z'),
+  filtre: svg('M3 12s3.3-6 9-6c1.6 0 3 .5 4.2 1.1M21 12s-3.3 6-9 6c-1.6 0-3-.5-4.2-1.1M4 20L20 4M9.6 14.4a3.4 3.4 0 0 1 4.8-4.8'),
+  main: svg('M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6 7c-2.8 0-4.3-1.5-5.7-3.8L3.8 14.4a1.5 1.5 0 0 1 2.6-1.5L8 15'),
+  liste: svg('M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01'),
+  tick: svg('M7 12.5l3.2 3.2L17 9'),
+  aide: svg('M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18zM9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3M12 17h.01'),
+  cadenas: svg('M6.5 11h11v9.5h-11zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'),
+  infini: svg('M12 12c-2-2.8-3.7-4-5.5-4a4 4 0 0 0 0 8c1.8 0 3.5-1.2 5.5-4zm0 0c2 2.8 3.7 4 5.5 4a4 4 0 0 0 0-8c-1.8 0-3.5 1.2-5.5 4z'),
+  boost: svg('M13.5 3L6 13.5h5.5L10 21l8-11h-5.5z'),
 };
+const TABS_TOP = 128.8, BAR_H = 116;  // onglets du profil collés sous la barre compacte (IMG_6039 : soulignement à 160,67 pt), barre d'Explorer haute de 116 pt (IMG_6032)
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 const HMARK = '<span class="hmark" aria-hidden="true"><img src="/brand/hinge-h.svg" alt=""></span>';
 
@@ -69,7 +79,7 @@ function explorer() {
       <details class="more"><summary aria-label="Plus d'options">${I.dots}</summary>
         <div class="menu"><button id="regen" class="regen">${I.regen}Régénérer les textes</button></div></details></header>
     <p class="pron">${f.pronoms ? `${esc(f.pronoms)} · ` : ''}Actif aujourd'hui</p>
-    ${photo(1)}${answers[0] || ''}${dzc(0)}${photo(2)}${answers[1] || ''}${dzc(1)}${answers[2] || ''}${dzc(2)}${dzc(3)}
+    ${photo(1)}${answers[0] || ''}${dzc(0)}${photo(2)}${answers[1] || ''}${dzc(1)}${answers[2] || ''}${dzc(2)}${dzc(3)}${dzc(4)}
     <div class="float"><button class="fb" id="rewind" aria-label="Revenir">${I.rewind}</button><button class="fb" aria-label="Passer">${I.x}</button></div>`;
   $('regen').onclick = () => load(true);
   $('link-dz').onclick = () => $('view').querySelector('.dzc')?.scrollIntoView({behavior: smooth(), block: 'start'});
@@ -120,13 +130,49 @@ function profil() {
   $('view').innerHTML = `<header class="prhead"><span class="hlogo" role="img" aria-label="Hinge"><img src="/brand/hinge-logo.svg" alt=""></span><span class="prics">${I.sliders}${I.gear}</span></header>
     <div class="avr"><svg class="ring" viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="54"/><circle class="arc" cx="56" cy="56" r="54" pathLength="100" stroke-dasharray="57 100" transform="rotate(90 56 56)"/></svg>
       ${ph('a', 1, `Photo de ${f.prenom}`)}<span class="pen">${I.pen}</span><span class="pct">57&#8239;%</span></div>
-    <h1 class="prname">${esc(f.prenom)}${I.badge}</h1><p class="prsub">Profil incomplet</p>
-    <div class="prtabs"><span>Obtenir plus</span><span>Sécurité</span><span class="on">Mon Hinge<i></i></span></div>
+    <h1 class="prname">${esc(f.prenom)}${I.badge}</h1><p class="prsub">Profil incomplet</p><i class="sent" aria-hidden="true"></i>
+    <nav class="prtabs">${[['plus', 'Obtenir plus'], ['secu', 'Sécurité'], ['mon', 'Mon Hinge<i></i>']].map(([k, l]) =>
+      `<button data-ptab="${k}"${ptab === k ? ' class="on" aria-current="page"' : ''}>${l}</button>`).join('')}</nav><div class="ptc">` + (ptab === 'mon' ? `
     <div class="pc hero"><span class="cic">${HMARK}<i class="bang" aria-hidden="true">!</i></span><h3>Complète ton profil</h3>
       <p>Tu y es presque : encore quelques détails à ajouter pour commencer à matcher.</p><button class="bo">Modifie le profil</button></div>
     <div class="pc row"><span class="cic">${I.note}</span><div><h3 class="dzt"><span class="dzword" role="img" aria-label="Deezer"></span> relié</h3>
       <p>${stats.length ? stats.map(([n, l]) => `${esc(nb(n))} ${l}`).join(' · ') : 'Tes écoutes nourrissent tes Data Cards.'}</p></div></div>
-    <div class="pc row"><span class="cic">?</span><div><h3>Centre d'aide</h3><p>Sûreté, sécurité et plus encore</p></div></div>`;
+    <div class="pc row"><span class="cic">?</span><div><h3>Centre d'aide</h3><p>Sûreté, sécurité et plus encore</p></div></div>` : ptab === 'secu' ? secu() : plus()) + '</div>';
+  $('view').insertAdjacentHTML('afterbegin', `<div class="topbar" aria-hidden="true"><div><h2>${esc(f.prenom)}${I.badge}</h2></div></div>`);
+  $('view').querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => {
+    const top = $('view').scrollTop, stuck = $('view').classList.contains('stuck');
+    ptab = b.dataset.ptab; profil();
+    const v = $('view'), y = v.querySelector('.sent').getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop - TABS_TOP;
+    v.scrollTop = stuck ? Math.max(top, y) : top;  // si les onglets étaient collés en haut, ils y restent
+  });
+}
+
+// Profil, onglet Sécurité (IMG_6038 à 6041) : textes d'interface de Hinge, illustration maison
+const SECU = [['selfie', 'Vérification du selfie', 'Ton selfie n\'a pas encore été vérifié.'],
+  ['filtre', 'Filtre de commentaires', 'Masque les likes qui contiennent des termes irrespectueux.'],
+  ['main', 'Liste Rouge', 'Bloque les personnes que tu connais.'],
+  ['liste', 'Matchs passés', 'Évaluer ou signaler un match passé.']];
+const RESS = [['cadenas', 'Sécurité personnelle', [['Comment signaler quelqu\'un sur Hinge', 'Découvre comment faire un signalement lorsque quelque chose ne va pas'],
+    ['Protège-toi des escrocs', 'Les pièges à éviter en matière d\'escroqueries']]],
+  ['infini', 'Communauté et inclusion', [['Notre guide du consentement', 'Comment aborder la question du consentement, en ligne comme en vrai'],
+    ['Soutenir la diversité des genres', 'Découvre notre vision de la diversité des genres sur Hinge.']]],
+  ['cadenas', 'Compte et confidentialité', [['Demander une copie de tes données', 'Comment télécharger une copie de tes données personnelles'],
+    ['Comment supprimer ton compte Hinge', 'Découvre comment supprimer ou suspendre ton compte']]]];
+function secu() {
+  return `<div class="sec">${SECU.map(([ic, t, s]) => `<div class="pc sl"><span class="cic${ic === 'filtre' ? ' on' : ''}">${I[ic]}${ic === 'filtre' ? `<i class="ok">${I.tick}</i>` : ''}</span><div><h3>${t}</h3><p>${s}</p></div></div>`).join('')}</div>
+    <h2 class="sech">Parcours nos ressources sur la sécurité</h2>
+    <div class="duo2"><div class="rc">${I.phone}<span>Assistance téléphonique d'urgence</span></div><div class="rc">${I.aide}<span>Centre d'aide</span></div></div>
+    <div class="guide"><img src="/illu-securite.svg" alt=""><h3>Conseils pour des rencontres en toute sécurité</h3><p>Notre guide pour rester en sécurité sans perdre ton enthousiasme</p></div>
+    ${RESS.map(([ic, t, cards]) => `<h4 class="rsh">${I[ic]}${t}</h4><div class="rsc">${cards.map(([h, p]) => `<div class="rs"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`).join('')}`;
+}
+
+// Profil, onglet Obtenir plus (IMG_6042 à 6044) : fonds en dégradé à la place des photos de Hinge
+function plus() {
+  const subs = [['X', 'Fais-toi remarquer plus vite et obtiens 3 fois plus de dates'], ['+', 'Envoie et vois autant de Likes que tu veux'], ['One', 'Concentre-toi sur les profils qui t\'intéressent']];
+  return `<div class="subs">${subs.map(([k, t], i) => `<div class="sub s${i}"><p class="slogo" aria-label="Hinge${k}"><span class="hw"></span><span class="sx${k === '+' ? ' plus' : ''}">${k}</span></p>
+      <p class="st">${t}</p><button class="sbt">Passer à la version supérieure</button></div>`).join('')}</div>
+    <div class="pc sl bst"><span class="cic boost">${I.boost}<i class="n">0</i></span><div><h3>Boost</h3><p>Rends ton profil 11 fois plus visible.</p></div></div>
+    <div class="pc sl bst"><span class="cic roses2">${I.rose}<i class="n">0</i></span><div><h3>Roses</h3><p>2 fois plus de chances d'obtenir un date</p></div></div>`;
 }
 
 // la meilleure question : album différent, puis ouverture de style, puis premier contraste de situation
@@ -238,12 +284,17 @@ function show(v) {
   view = v;
   document.querySelector('.app').dataset.v = v;
   $('view').className = 'view ' + v;
-  document.querySelector('meta[name=theme-color]').content = v === 'mix' ? '#121216' : '#fdfbfa';
+  document.querySelector('meta[name=theme-color]').content = v === 'mix' ? '#121216' : '#fffefd';
   document.querySelectorAll('.tabbar button').forEach(b => b.dataset.v === (TAB[v] || v) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   ({explorer, standouts, telike, matches, profil, chat, mix: mixView})[v]();
-  $('view').scrollTop = 0;
+  $('view').scrollTop = 0; $('view').classList.remove('stuck');
 }
 document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => show(b.dataset.v));
+// barre compacte (nom centré) dès que les onglets du profil ou l'en-tête d'Explorer passent sous elle
+$('view').addEventListener('scroll', () => {
+  const s = $('view').querySelector('.sent');
+  $('view').classList.toggle('stuck', !!s && s.getBoundingClientRect().top <= (view === 'profil' ? TABS_TOP : BAR_H));
+}, {passive: true});
 $('view').addEventListener('click', e => {
   const go = e.target.closest('[data-go]'), lk = e.target.closest('[data-like]');
   if (go) show(go.dataset.go); else if (lk) openLike(lk.dataset.like);

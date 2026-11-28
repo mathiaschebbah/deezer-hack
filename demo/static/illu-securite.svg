@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92" fill="none" stroke="#1d1d1d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Illustration originale Écho : une pile de bulles de dialogue, aplats prune et lavande -->
+  <ellipse cx="66" cy="50" rx="44" ry="38" fill="#efedf2" stroke="none"/>
+  <path fill="#d9cbe0" d="M30 22h22v14H40l-4 5v-5h-6z"/>
+  <path fill="#fff" d="M56 10h26v16H69l-5 5v-5h-8z"/>
+  <path fill="#c3aecb" d="M84 18h20v14h-7l-4 4v-4h-9z"/>
+  <path fill="#fff" d="M38 40h24v15H50l-4 5v-5h-8z"/>
+  <path fill="#d9cbe0" d="M66 36h28v16H82l-5 5v-5H66z"/>
+  <path fill="#c3aecb" d="M24 58h20v13h-7l-4 4v-4h-9z"/>
+  <path fill="#fff" d="M48 62h22v14H60l-4 5v-5h-8z"/>
+  <path fill="#d9cbe0" d="M74 60h26v15H88l-4 5v-5H74z"/>
+  <path stroke="#5f2c5c" stroke-width="2" d="M14 86h92"/>
+  <path fill="#5f2c5c" stroke="none" d="M60 84a8 3 0 1 0 0 .1z"/>
+</svg>

@@ -249,8 +249,6 @@ def concerts(pa, pb, today=None):
 
 
 def commun(pa, pb, fa, fb, concerts_list):
-    arts_a, arts_b = artists_by_album(pa), artists_by_album(pb)
-    shared = sorted(set(arts_a) & set(arts_b))
     favs = defaultdict(dict)
     for key, p in (('a', pa), ('b', pb)):
         fav_albums = set(p['favoris']['albums'])
@@ -269,25 +267,4 @@ def commun(pa, pb, fa, fb, concerts_list):
             if best is None or d < best[0]:
                 best = (round(d, 2), xa, xb)
     pont = {'a': best[1], 'b': best[2], 'distance': best[0]} if best else None
-    return {'artistes_en_commun': shared[:40], 'meme_artiste_album_different': same_artist_diff_album[:10], 'pont_sonore': pont,
-            'a_peut_ouvrir_b': ouvertures(fa, fb, arts_b), 'b_peut_ouvrir_a': ouvertures(fb, fa, arts_a),
-            'singularites_a': singularites(fa, fb, arts_a, arts_b), 'singularites_b': singularites(fb, fa, arts_b, arts_a),
-            'concerts': concerts_list}
-
-
-def ouvertures(f_from, f_to, arts_to, min_pct=10, max_pct=5):
-    """Genres forts chez l'un et quasi absents chez l'autre, avec les artistes qui servent de porte d'entrée."""
-    out = []
-    for g, x in f_from['genres'].items():
-        other = f_to['genres'].get(g, {}).get('part_pct', 0)
-        via = [a for a in x['artistes'] if a not in arts_to]
-        if x['part_pct'] >= min_pct and other <= max_pct and via:
-            out.append({'genre': g, 'part_chez_lui_ou_elle_pct': x['part_pct'], 'part_chez_l_autre_pct': other, 'via': via[:2]})
-    return out
-
-
-def singularites(f_self, f_other, arts_self, arts_other):
-    """Ce qui n'appartient qu'à cette personne dans le duo : artistes, contextes d'écoute, époque."""
-    return {'artistes_rien_qu_a_elle_ou_lui': [a for a in f_self['top_artistes'] if a not in arts_other][:3],
-            'contextes_absents_chez_l_autre': [c for c in f_self['contextes'] if c not in f_other['contextes'] and c != 'autre'],
-            'ecart_annee_mediane': (f_self['son']['annee_mediane'] or 0) - (f_other['son']['annee_mediane'] or 0)}
+    return {'meme_artiste_album_different': same_artist_diff_album[:10], 'pont_sonore': pont, 'concerts': concerts_list}

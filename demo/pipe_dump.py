@@ -11,6 +11,7 @@ récupérés (titres, playlists, artistes, utilisateurs...). Tables : calls (jou
 Les paroles sont récupérées dans la passe profonde (autorisation Deezer pour le hackathon) et restent dans cette base
 locale, hors git ; jetons et signatures sont masqués avant stockage.
 """
+import http.client
 import json
 import re
 import sqlite3
@@ -356,8 +357,8 @@ def gql(slot, query, variables=None):
                 return e.code, json.loads(raw)
             except ValueError:
                 return e.code, {'errors': [{'message': raw[:300].decode('utf-8', 'replace')}]}
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
-            time.sleep(2 ** attempt)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException, OSError):
+            time.sleep(2 ** attempt)   # IncompleteRead (réponse coupée) a tué le fil de B le 28/11 : on réessaie comme une erreur réseau
     return 0, {'errors': [{'message': 'réseau'}]}
 
 
@@ -681,7 +682,7 @@ def stage_combos(account, other):
         jobs.append(pool.submit(one, account, 'musicTogetherGroup', gid, {'musicTogetherGroupId': gid}))
         for mid in q("SELECT DISTINCT child_id FROM relations WHERE parent_id=? AND child_type='User'", gid):
             jobs.append(pool.submit(one, account, 'musicTogetherAffinity', f'{gid}/{mid}', {'musicTogetherGroupId': gid, 'memberId': mid}))
-    for qid in q("SELECT DISTINCT id FROM entities WHERE type LIKE 'Queue%' AND type NOT LIKE '%Chunk%'"):
+    for qid in q("SELECT DISTINCT id FROM entities WHERE type IN ('Queue', 'QueueContext')"):  # QueueMedia : ids de médias, pas de files (400 refus le 28/11)
         jobs.append(pool.submit(one, account, 'queueChunkByQueueId', qid, {'queueId': qid}))
     for eid in q("SELECT DISTINCT id FROM entities WHERE type='LiveEvent' LIMIT 60"):
         jobs.append(pool.submit(one, account, 'liveEvent', eid, {'liveEventId': eid}, ladder=[(2, 20, True), (1, 20, False)]))
