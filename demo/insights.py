@@ -26,13 +26,22 @@ def api_key():
     return key
 
 
+def endpoint():
+    """Sur Nerdit, la passerelle IA de la box injecte OPENAI_* (la clé reste sur la machine) ; en local, OpenRouter direct."""
+    if os.environ.get('OPENAI_BASE_URL'):
+        return (os.environ['OPENAI_BASE_URL'].rstrip('/') + '/chat/completions',
+                os.environ['OPENAI_API_KEY'], os.environ.get('OPENAI_MODEL', MODEL))
+    return URL, api_key(), MODEL
+
+
 def llm(system, user, schema, max_tokens=3000, temperature=0.5):
-    body = {'model': MODEL, 'temperature': temperature, 'max_tokens': max_tokens, 'usage': {'include': True},
+    url, key, model = endpoint()
+    body = {'model': model, 'temperature': temperature, 'max_tokens': max_tokens, 'usage': {'include': True},
             'reasoning': {'enabled': False},  # sinon le modèle épuise les tokens à réfléchir et ne répond rien
             'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
             'response_format': {'type': 'json_schema', 'json_schema': {'name': 'out', 'strict': True, 'schema': schema}}}
-    req = Request(URL, data=json.dumps(body).encode(), method='POST',
-                  headers={'Authorization': 'Bearer ' + api_key(), 'Content-Type': 'application/json'})
+    req = Request(url, data=json.dumps(body).encode(), method='POST',
+                  headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
     t = time.time()
     with urlopen(req, timeout=90) as r:
         res = json.load(r)

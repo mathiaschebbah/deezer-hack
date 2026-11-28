@@ -4,3 +4,8 @@ port = 8000
 start = "python server.py"
 health = "/health"
 auto_deploy = true
+
+# Passerelle IA de la box : la clé OpenRouter reste sur la machine, l'app reçoit OPENAI_BASE_URL/KEY/MODEL
+[ai.default]
+provider = "gateway"
+model = "fast"
