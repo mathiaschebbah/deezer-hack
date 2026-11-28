@@ -127,6 +127,43 @@ class SampleTests(unittest.TestCase):
         self.assertNotIn('access_token', current)
         self.assertEqual(self.post('/api/token').get_json(), {'access_token': 'access-a'})
 
+    def test_demo_slots_connect_two_accounts_without_touching_browser_session(self):
+        self.session()
+        csrf = self.session()['csrf']
+        response = self.client.post('/slot-login', base_url=ORIGIN, data={'csrf': csrf, 'slot': 'b'}, headers={'Origin': ORIGIN})
+        self.assertEqual(response.status_code, 303)
+        state = parse_qs(urlparse(response.location).query)['state'][0]
+        self.assertEqual(self.get('/callback?state=' + state + '&code=c').status_code, 303)
+        self.assertFalse(self.session()['authenticated'])  # la session du navigateur reste déconnectée
+        self.assertEqual(self.get('/api/slots').get_json()['b']['connected'], True)
+        self.assertEqual(self.get('/api/slots').get_json()['a']['connected'], False)
+        self.assertNotIn('access-a', self.get('/api/slots').get_data(as_text=True))  # aucun jeton exposé au navigateur
+        env = (self.root / '.env').read_text()
+        self.assertIn('SECRET=private', env)  # le reste du .env est conservé
+        self.assertIn('DEEZER_SLOT_B_REFRESH_TOKEN=refresh-a', env)
+        self.assertEqual(oct((self.root / '.env').stat().st_mode & 0o777), '0o600')
+        self.calls.clear()
+        self.post('/api/slot/b/pipe', {'query': '{ me { id } }'})
+        self.assertEqual(self.calls[-1][2]['Authorization'], 'Bearer access-a')
+        self.assertEqual(self.post('/api/slot/a/pipe', {'query': '{ me { id } }'}).status_code, 401)
+        self.assertEqual(self.post('/api/slot/b/logout').status_code, 200)
+        self.assertFalse(self.get('/api/slots').get_json()['b']['connected'])
+
+    def test_accounts_refresh_expired_token_and_rewrite_env(self):
+        import accounts
+        env = self.root / '.env'
+        accounts.write_env({'DEEZER_CLIENT_ID': 'cid'}, env)
+        accounts.save_slot('a', 'mimi', 'old-access', 'old-refresh', 900, env)
+        sent = []
+        fake = lambda url, payload, headers=None: sent.append(payload) or {'access_token': 'new-access', 'expires_in': 3600}
+        self.assertEqual(accounts.access_token('a', env, now=lambda: 1000, post=fake), 'new-access')
+        self.assertEqual(sent[0], {'grant_type': 'refresh_token', 'client_id': 'cid', 'refresh_token': 'old-refresh'})
+        values = accounts.read_env(env)
+        self.assertEqual((values['DEEZER_SLOT_A_REFRESH_TOKEN'], values['DEEZER_SLOT_A_TOKEN_EXPIRES_AT']), ('old-refresh', '4600'))
+        self.assertEqual(accounts.access_token('a', env, now=lambda: 1000, post=fake), 'new-access')  # encore valide : pas d'appel
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(values['SECRET'], 'private')
+
     def test_callback_requires_own_cookie_and_one_time_state(self):
         params = self.begin()
         callback = '/callback?state=' + params['state'][0] + '&code=x'

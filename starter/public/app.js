@@ -47,10 +47,25 @@ window.fetch = async (input, init) => {
   }
   return originalFetch(input, init);
 };
+// Démo Écho : état des deux comptes A et B (aucun jeton ne passe par le navigateur).
+async function loadSlots() {
+  const response = await originalFetch('/api/slots');
+  if (!response.ok) throw new Error('request_failed');
+  const slots = await response.json();
+  for (const k of ['a', 'b']) {
+    const s = slots[k];
+    $(`slot-${k}-status`).textContent = `${k.toUpperCase()} : ${s.connected ? 'connecté' + (s.name ? ' · ' + s.name : '') : 'pas connecté'}`;
+    $(`slot-${k}-login`).disabled = !session.configured;
+    $(`slot-${k}-logout`).disabled = !s.connected;
+  }
+}
+for (const k of ['a', 'b']) $(`slot-${k}-logout`).onclick = async () => {try {await post(`/api/slot/${k}/logout`); await loadSlots();} catch (error) {fail(error);}};
 async function loadSession() {
   const response = await originalFetch('/api/session');
   if (!response.ok) throw new Error('request_failed');
   session = await response.json(); $('csrf').value = session.csrf;
+  for (const input of document.querySelectorAll('.csrf')) input.value = session.csrf;
+  await loadSlots();
   $('login').disabled = !session.configured;
   for (const id of ['refresh', 'logout', 'search']) $(id).disabled = !session.authenticated;
   $('session-status').textContent = !session.configured ? messages.configure_client_id : session.authenticated ? 'Compte connecté · prêt à explorer.' : 'Connectez votre compte Deezer pour commencer.';

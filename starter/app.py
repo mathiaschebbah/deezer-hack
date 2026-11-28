@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+import accounts
 from media import fetch_media, valid_media
 from flask import Response, Flask, g, jsonify, redirect, request, send_file
 from werkzeug.exceptions import BadRequest, RequestEntityTooLarge
@@ -96,6 +97,35 @@ def create_app(config=None, *, transport=upstream_transport, media_transport=fet
     sessions = {}
     guard = threading.RLock()
     sdk = root / 'node_modules/@deezer/sdk-player/build/umd/index.js'
+    # Démo Écho : deux comptes Deezer connectés en même temps, tenus côté serveur (pas par cookie de navigateur).
+    # Les jetons vivent dans .env (hors git, lisible par soi seul) : accounts.py les relit et les renouvelle hors du starter.
+    slots = {name: Session(expires=math.inf) for name in accounts.SLOTS}
+    slot_names = {name: '' for name in slots}
+    for name, s in slots.items():
+        s.access, s.refresh = settings.get(accounts.key(name, 'ACCESS_TOKEN'), ''), settings.get(accounts.key(name, 'REFRESH_TOKEN'), '')
+        s.token_expires = float(settings.get(accounts.key(name, 'TOKEN_EXPIRES_AT')) or 0)
+        slot_names[name] = settings.get(accounts.key(name, 'NAME'), '')
+
+    def save_slots():
+        for name, s in slots.items():
+            accounts.save_slot(name, slot_names[name], s.access, s.refresh, s.token_expires, root / '.env')
+
+    def slot_token(name):
+        slot = slots[name]
+        with slot.lock:
+            if not slot.refresh:
+                return error('login_required', 401)
+            if slot.token_expires <= now() + 30:
+                try:
+                    set_tokens(slot, call(TOKEN_URL, {'grant_type': 'refresh_token', 'client_id': client_id,
+                                                      'refresh_token': slot.refresh}))
+                except UpstreamError:
+                    slot.access = slot.refresh = ''
+                    slot.token_expires = 0
+                    save_slots()
+                    return error('refresh_failed', 401)
+                save_slots()
+            return None
 
     def error(name, status):
         return jsonify(error=name), status
@@ -287,6 +317,23 @@ def create_app(config=None, *, transport=upstream_transport, media_transport=fet
                 return error('invalid_callback', 400)
             session.pending = None  # Consume before the network call, including on failure.
             generation = session.generation
+            if pending.get('slot') in slots:  # connexion d'un compte de la démo : la session du navigateur ne change pas
+                name, slot = pending['slot'], slots[pending['slot']]
+                try:
+                    data = call(TOKEN_URL, {'grant_type': 'authorization_code', 'client_id': client_id,
+                                           'redirect_uri': CALLBACK, 'code': request.args['code'],
+                                           'code_verifier': pending['verifier']})
+                    with slot.lock:
+                        set_tokens(slot, data)
+                except UpstreamError:
+                    return error('upstream_failed', 502)
+                try:
+                    me = call(PIPE_URL, {'query': '{ me { user { name } } }'}, {'Authorization': 'Bearer ' + slot.access})
+                    slot_names[name] = str(me['data']['me']['user']['name'])[:80]
+                except Exception:
+                    slot_names[name] = ''
+                save_slots()
+                return redirect('/', code=303)
             try:
                 data = call(TOKEN_URL, {'grant_type': 'authorization_code', 'client_id': client_id,
                                        'redirect_uri': CALLBACK, 'code': request.args['code'],
@@ -326,6 +373,53 @@ def create_app(config=None, *, transport=upstream_transport, media_transport=fet
                 return jsonify(call(PIPE_URL, body, {'Authorization': 'Bearer ' + session.access}))
             except UpstreamError:
                 return error('upstream_failed', 502)
+
+    @app.post('/slot-login')
+    def slot_login():
+        name = request.form.get('slot', '')
+        if not client_id or name not in slots:
+            return error('invalid_request', 400)
+        from urllib.parse import urlencode
+        session = g.session
+        with session.lock:
+            verifier, state = secrets.token_urlsafe(64), secrets.token_urlsafe(32)
+            session.pending = {'state': state, 'verifier': verifier, 'expires': now() + 600, 'slot': name}
+            challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b'=').decode()
+            return redirect('https://oauth.deezer.com/authorize?' + urlencode({
+                'response_type': 'code', 'client_id': client_id, 'redirect_uri': CALLBACK, 'scope': 'all',
+                'state': state, 'code_challenge': challenge, 'code_challenge_method': 'S256'}), code=303)
+
+    @app.get('/api/slots')
+    def slots_info():
+        return jsonify({name: {'connected': bool(s.refresh), 'name': slot_names[name]} for name, s in slots.items()})
+
+    @app.post('/api/slot/<name>/pipe')
+    def slot_pipe(name):
+        if name not in slots:
+            return error('invalid_request', 400)
+        failure = slot_token(name)
+        if failure is not None:
+            return failure
+        body = request.get_json(silent=True)
+        if (not isinstance(body, dict) or set(body) - {'query', 'variables'}
+                or not isinstance(body.get('query'), str) or not body['query'].strip()
+                or ('variables' in body and not isinstance(body['variables'], dict))):
+            return error('invalid_request', 400)
+        try:
+            return jsonify(call(PIPE_URL, body, {'Authorization': 'Bearer ' + slots[name].access}))
+        except UpstreamError:
+            return error('upstream_failed', 502)
+
+    @app.post('/api/slot/<name>/logout')
+    def slot_logout(name):
+        if name not in slots:
+            return error('invalid_request', 400)
+        with slots[name].lock:
+            slots[name].access = slots[name].refresh = ''
+            slots[name].token_expires = 0
+            slot_names[name] = ''
+            save_slots()
+        return jsonify(loggedOut=True)
 
     @app.post('/api/media')
     def media():
