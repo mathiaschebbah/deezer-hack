@@ -1,0 +1,7 @@
+.git
+starter/
+ressources/
+.secrets/
+**/.env
+**/__pycache__
+demo/data/history.json
