@@ -1,0 +1,3471 @@
+{
+ "_note": "Profils synthétiques au format Pipe. Catalogue et audio réels, habitudes inventées.",
+ "profiles": {
+  "synth-lea": {
+   "me": {
+    "user": {
+     "id": "synth-lea",
+     "name": "Léa"
+    },
+    "favorites": {
+     "estimatedArtistsCount": 6,
+     "estimatedAlbumsCount": 1,
+     "estimatedTracksCount": 8,
+     "artists": {
+      "edges": [
+       {
+        "node": {
+         "id": "27",
+         "name": "Daft Punk"
+        },
+        "favoritedAt": "2026-02-15T21:00:00Z"
+       },
+       {
+        "node": {
+         "id": "5542343",
+         "name": "Ninho"
+        },
+        "favoritedAt": "2026-09-15T21:00:00Z"
+       },
+       {
+        "node": {
+         "id": "8909272",
+         "name": "Aya Nakamura"
+        },
+        "favoritedAt": "2026-05-15T21:00:00Z"
+       },
+       {
+        "node": {
+         "id": "13918545",
+         "name": "Tiakola"
+        },
+        "favoritedAt": "2026-01-15T21:00:00Z"
+       },
+       {
+        "node": {
+         "id": "121672292",
+         "name": "Werenoi"
+        },
+        "favoritedAt": "2026-02-15T21:00:00Z"
+       },
+       {
+        "node": {
+         "id": "12602761",
+         "name": "ASMR Rain Sounds"
+        },
+        "favoritedAt": "2026-02-15T21:00:00Z"
+       }
+      ]
+     },
+     "albums": {
+      "edges": [
+       {
+        "node": {
+         "id": "302127",
+         "displayTitle": "Discovery",
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "name": "Daft Punk"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2025-06-01T08:00:00Z"
+       }
+      ]
+     },
+     "tracks": {
+      "edges": [
+       {
+        "node": {
+         "id": "1230140212",
+         "title": "HAINE&SEX",
+         "duration": 201,
+         "bpm": 0,
+         "gain": -10.6,
+         "popularity": 0.89,
+         "releaseDate": "2021-02-26",
+         "isExplicit": true,
+         "ISRC": "FR9W12101935",
+         "album": {
+          "id": "204632312",
+          "displayTitle": "DRILL FR"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "8873540",
+             "name": "Gazo"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "2441974865",
+         "title": "Flashback",
+         "duration": 176,
+         "bpm": 0,
+         "gain": -8.3,
+         "popularity": 0.918,
+         "releaseDate": "2023-09-15",
+         "isExplicit": true,
+         "ISRC": "DGA082396900",
+         "album": {
+          "id": "484686715",
+          "displayTitle": "Flashback"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "168275777",
+             "name": "Favé"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "4077099881",
+         "title": "La donneuse",
+         "duration": 171,
+         "bpm": 0,
+         "gain": -9.3,
+         "popularity": 0.961,
+         "releaseDate": "2026-06-19",
+         "isExplicit": true,
+         "ISRC": "FR8FB2609360",
+         "album": {
+          "id": "1002255221",
+          "displayTitle": "En Croix"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "353796462",
+             "name": "Lagui"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "4304492972",
+         "title": "La Nocturne",
+         "duration": 221,
+         "bpm": 0,
+         "gain": -9.5,
+         "popularity": 0.996,
+         "releaseDate": "2026-09-25",
+         "isExplicit": true,
+         "ISRC": "FR9W12630650",
+         "album": {
+          "id": "1103797432",
+          "displayTitle": "WpointM"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "13918545",
+             "name": "Tiakola"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "4304492892",
+         "title": "Cœur De Pirate",
+         "duration": 180,
+         "bpm": 0,
+         "gain": -9.2,
+         "popularity": 0.999,
+         "releaseDate": "2026-09-25",
+         "isExplicit": true,
+         "ISRC": "FR9W12630642",
+         "album": {
+          "id": "1103797432",
+          "displayTitle": "WpointM"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "13918545",
+             "name": "Tiakola"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "4304492902",
+         "title": "Sans toi",
+         "duration": 211,
+         "bpm": 0,
+         "gain": -9.4,
+         "popularity": 0.93,
+         "releaseDate": "2026-09-25",
+         "isExplicit": true,
+         "ISRC": "FR9W12630643",
+         "album": {
+          "id": "1103797432",
+          "displayTitle": "WpointM"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "13918545",
+             "name": "Tiakola"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "4412521371",
+         "title": "OCÉAN DE PROBLÈMES",
+         "duration": 202,
+         "bpm": 0,
+         "gain": -9.6,
+         "popularity": 0.997,
+         "releaseDate": "2026-11-20",
+         "isExplicit": true,
+         "ISRC": "FR9W12644244",
+         "album": {
+          "id": "1146155171",
+          "displayTitle": "M.I.L.S 4 (Deluxe Edition)"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "5542343",
+             "name": "Ninho"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "652380172",
+         "title": "La vie qu'on mène",
+         "duration": 193,
+         "bpm": 170.14,
+         "gain": -9.6,
+         "popularity": 0.97,
+         "releaseDate": "2019-03-22",
+         "isExplicit": false,
+         "ISRC": "FR9W11823251",
+         "album": {
+          "id": "91095382",
+          "displayTitle": "Destin"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "5542343",
+             "name": "Ninho"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       }
+      ]
+     }
+    },
+    "playlists": {
+     "edges": [
+      {
+       "node": {
+        "id": "synth-lea-pl1",
+        "title": "métro matin",
+        "isPrivate": true,
+        "isCollaborative": false,
+        "estimatedTracksCount": 6,
+        "tracks": {
+         "edges": [
+          {
+           "node": {
+            "id": "1230140212",
+            "title": "HAINE&SEX",
+            "duration": 201,
+            "bpm": 0,
+            "gain": -10.6,
+            "popularity": 0.89,
+            "releaseDate": "2021-02-26",
+            "isExplicit": true,
+            "ISRC": "FR9W12101935",
+            "album": {
+             "id": "204632312",
+             "displayTitle": "DRILL FR"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "8873540",
+                "name": "Gazo"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "2441974865",
+            "title": "Flashback",
+            "duration": 176,
+            "bpm": 0,
+            "gain": -8.3,
+            "popularity": 0.918,
+            "releaseDate": "2023-09-15",
+            "isExplicit": true,
+            "ISRC": "DGA082396900",
+            "album": {
+             "id": "484686715",
+             "displayTitle": "Flashback"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "168275777",
+                "name": "Favé"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "4077099881",
+            "title": "La donneuse",
+            "duration": 171,
+            "bpm": 0,
+            "gain": -9.3,
+            "popularity": 0.961,
+            "releaseDate": "2026-06-19",
+            "isExplicit": true,
+            "ISRC": "FR8FB2609360",
+            "album": {
+             "id": "1002255221",
+             "displayTitle": "En Croix"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "353796462",
+                "name": "Lagui"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "4304492972",
+            "title": "La Nocturne",
+            "duration": 221,
+            "bpm": 0,
+            "gain": -9.5,
+            "popularity": 0.996,
+            "releaseDate": "2026-09-25",
+            "isExplicit": true,
+            "ISRC": "FR9W12630650",
+            "album": {
+             "id": "1103797432",
+             "displayTitle": "WpointM"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "13918545",
+                "name": "Tiakola"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "4304492892",
+            "title": "Cœur De Pirate",
+            "duration": 180,
+            "bpm": 0,
+            "gain": -9.2,
+            "popularity": 0.999,
+            "releaseDate": "2026-09-25",
+            "isExplicit": true,
+            "ISRC": "FR9W12630642",
+            "album": {
+             "id": "1103797432",
+             "displayTitle": "WpointM"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "13918545",
+                "name": "Tiakola"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "4304492902",
+            "title": "Sans toi",
+            "duration": 211,
+            "bpm": 0,
+            "gain": -9.4,
+            "popularity": 0.93,
+            "releaseDate": "2026-09-25",
+            "isExplicit": true,
+            "ISRC": "FR9W12630643",
+            "album": {
+             "id": "1103797432",
+             "displayTitle": "WpointM"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "13918545",
+                "name": "Tiakola"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "node": {
+        "id": "synth-lea-pl2",
+        "title": "sport",
+        "isPrivate": true,
+        "isCollaborative": false,
+        "estimatedTracksCount": 6,
+        "tracks": {
+         "edges": [
+          {
+           "node": {
+            "id": "4412521371",
+            "title": "OCÉAN DE PROBLÈMES",
+            "duration": 202,
+            "bpm": 0,
+            "gain": -9.6,
+            "popularity": 0.997,
+            "releaseDate": "2026-11-20",
+            "isExplicit": true,
+            "ISRC": "FR9W12644244",
+            "album": {
+             "id": "1146155171",
+             "displayTitle": "M.I.L.S 4 (Deluxe Edition)"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "5542343",
+                "name": "Ninho"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "652380172",
+            "title": "La vie qu'on mène",
+            "duration": 193,
+            "bpm": 170.14,
+            "gain": -9.6,
+            "popularity": 0.97,
+            "releaseDate": "2019-03-22",
+            "isExplicit": false,
+            "ISRC": "FR9W11823251",
+            "album": {
+             "id": "91095382",
+             "displayTitle": "Destin"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "5542343",
+                "name": "Ninho"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "132929042",
+            "title": "Dis-moi que tu m'aimes",
+            "duration": 198,
+            "bpm": 107.11,
+            "gain": -10.2,
+            "popularity": 0.969,
+            "releaseDate": "2016-10-21",
+            "isExplicit": true,
+            "ISRC": "FRZ111600556",
+            "album": {
+             "id": "14139248",
+             "displayTitle": "M.I.L.S"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "5542343",
+                "name": "Ninho"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "1572268822",
+            "title": "Mood",
+            "duration": 173,
+            "bpm": 0,
+            "gain": -8.9,
+            "popularity": 0.97,
+            "releaseDate": "2021-12-03",
+            "isExplicit": true,
+            "ISRC": "FR9W12136766",
+            "album": {
+             "id": "276753162",
+             "displayTitle": "Jefe"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "5542343",
+                "name": "Ninho"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "3313220951",
+            "title": "Jalouse",
+            "duration": 192,
+            "bpm": 0,
+            "gain": -8.9,
+            "popularity": 0.987,
+            "releaseDate": "2025-04-10",
+            "isExplicit": true,
+            "ISRC": "FR59R2576693",
+            "album": {
+             "id": "738876291",
+             "displayTitle": "Jalouse"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "121672292",
+                "name": "Werenoi"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "1466239552",
+            "title": "Scarface",
+            "duration": 146,
+            "bpm": 0,
+            "gain": -10,
+            "popularity": 0.908,
+            "releaseDate": "2021-08-18",
+            "isExplicit": true,
+            "ISRC": "FR9W12125346",
+            "album": {
+             "id": "252103112",
+             "displayTitle": "Scarface"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "121672292",
+                "name": "Werenoi"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "node": {
+        "id": "synth-lea-pl3",
+        "title": "asmr dodo",
+        "isPrivate": true,
+        "isCollaborative": false,
+        "estimatedTracksCount": 6,
+        "tracks": {
+         "edges": [
+          {
+           "node": {
+            "id": "659775222",
+            "title": "Binaural Beats Rain Music For Sleep",
+            "duration": 120,
+            "bpm": 0,
+            "gain": -25.3,
+            "popularity": 0.026,
+            "releaseDate": "2019-04-06",
+            "isExplicit": false,
+            "ISRC": "QZ5FN1981068",
+            "album": {
+             "id": "92481642",
+             "displayTitle": "Binaural Beats and ASMR Rain Sounds: Ambient Music, Alpha Waves, Delta Waves, Isochronic Tones and Dream Sleep Sounds For Deep Sle"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "13945003",
+                "name": "Alpha Brain Waves"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "3173878091",
+            "title": "Severe Weather Conditions",
+            "duration": 154,
+            "bpm": 0,
+            "gain": -25.8,
+            "popularity": 0.024,
+            "releaseDate": "2025-01-15",
+            "isExplicit": false,
+            "ISRC": "GBKQU2492577",
+            "album": {
+             "id": "694030501",
+             "displayTitle": "Classified Nature"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "12602761",
+                "name": "ASMR Rain Sounds"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "677870662",
+            "title": "Sleep Music With ASMR Rain Sounds For Relaxation",
+            "duration": 117,
+            "bpm": 77.42,
+            "gain": -23.4,
+            "popularity": 0.02,
+            "releaseDate": "2019-05-11",
+            "isExplicit": false,
+            "ISRC": "QZ5FN1905886",
+            "album": {
+             "id": "96449292",
+             "displayTitle": "Rain Sounds Sleep: Soft Piano Music and Asmr Rain Sounds For Deep Sleep, Relaxing Sleep Aid and Soothing Sleeping Music"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "11883771",
+                "name": "Deep Sleep Music Experience"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "2280944697",
+            "title": "Torrential Knowledge",
+            "duration": 145,
+            "bpm": 0,
+            "gain": -27.9,
+            "popularity": 0.027,
+            "releaseDate": "2023-05-19",
+            "isExplicit": false,
+            "ISRC": "GX8FQ0445926",
+            "album": {
+             "id": "440667347",
+             "displayTitle": "26 Focus Study Through A Storm"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "12602761",
+                "name": "ASMR Rain Sounds"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "2757778921",
+            "title": "Ambient Birds Sounds, Pt. 2688 (Ambient Soundscapes with Birds Sounds to Relax)",
+            "duration": 111,
+            "bpm": 0,
+            "gain": -18.1,
+            "popularity": 0.062,
+            "releaseDate": "2024-04-22",
+            "isExplicit": false,
+            "ISRC": "FRX452431610",
+            "album": {
+             "id": "575346481",
+             "displayTitle": "Ambient Birds, Vol. 135"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "72098352",
+                "name": "Sleep Ambience"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "2757778361",
+            "title": "Ambient Birds Sounds, Pt. 2701 (Ambient Soundscapes with Birds Sounds to Relax)",
+            "duration": 108,
+            "bpm": 0,
+            "gain": -19.2,
+            "popularity": 0.031,
+            "releaseDate": "2024-04-20",
+            "isExplicit": false,
+            "ISRC": "FRX452431462",
+            "album": {
+             "id": "575346401",
+             "displayTitle": "Ambient Birds, Vol. 136"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "9083396",
+                "name": "Sleep Sounds"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "node": {
+        "id": "synth-lea-pl4",
+        "title": "soirée chez moi",
+        "isPrivate": true,
+        "isCollaborative": false,
+        "estimatedTracksCount": 6,
+        "tracks": {
+         "edges": [
+          {
+           "node": {
+            "id": "576851212",
+            "title": "La dot",
+            "duration": 201,
+            "bpm": 164.72,
+            "gain": -9.6,
+            "popularity": 0.896,
+            "releaseDate": "2018-11-02",
+            "isExplicit": false,
+            "ISRC": "FRZ041800912",
+            "album": {
+             "id": "77129912",
+             "displayTitle": "NAKAMURA"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "8909272",
+                "name": "Aya Nakamura"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "576851242",
+            "title": "Copines",
+            "duration": 171,
+            "bpm": 179.76,
+            "gain": -7.2,
+            "popularity": 0.963,
+            "releaseDate": "2018-11-02",
+            "isExplicit": false,
+            "ISRC": "FRZ041800793",
+            "album": {
+             "id": "77129912",
+             "displayTitle": "NAKAMURA"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "8909272",
+                "name": "Aya Nakamura"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "3995047821",
+            "title": "Sexy Nana",
+            "duration": 156,
+            "bpm": 0,
+            "gain": -8.4,
+            "popularity": 0.996,
+            "releaseDate": "2026-05-07",
+            "isExplicit": false,
+            "ISRC": "FXR792600001",
+            "album": {
+             "id": "973081821",
+             "displayTitle": "Sexy Nana"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "8909272",
+                "name": "Aya Nakamura"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "397141352",
+            "title": "Réponds",
+            "duration": 169,
+            "bpm": 130.01,
+            "gain": -8.7,
+            "popularity": 0.953,
+            "releaseDate": "2017-08-25",
+            "isExplicit": false,
+            "ISRC": "FRZ041700637",
+            "album": {
+             "id": "46641732",
+             "displayTitle": "Journal intime"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "8909272",
+                "name": "Aya Nakamura"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "3234255541",
+            "title": "J'ai zayé",
+            "duration": 199,
+            "bpm": 0,
+            "gain": -8.8,
+            "popularity": 0.829,
+            "releaseDate": "2025-02-21",
+            "isExplicit": false,
+            "ISRC": "FR8FB2502910",
+            "album": {
+             "id": "713223841",
+             "displayTitle": "HÉRITAGE : DERNIÈRE EMPREINTE"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "4803754",
+                "name": "Dadju"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "1159574062",
+            "title": "Comme toi",
+            "duration": 175,
+            "bpm": 0,
+            "gain": -9.9,
+            "popularity": 0.835,
+            "releaseDate": "2020-12-04",
+            "isExplicit": false,
+            "ISRC": "FR8FB2009640",
+            "album": {
+             "id": "189808962",
+             "displayTitle": "Fleur froide"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "12526056",
+                "name": "Tayc"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "node": {
+        "id": "synth-lea-pl5",
+        "title": "daft punk forever",
+        "isPrivate": true,
+        "isCollaborative": false,
+        "estimatedTracksCount": 6,
+        "tracks": {
+         "edges": [
+          {
+           "node": {
+            "id": "67238735",
+            "title": "Get Lucky (feat. Pharrell Williams and Nile Rodgers)",
+            "duration": 367,
+            "bpm": 116.1,
+            "gain": -11.3,
+            "popularity": 0.878,
+            "releaseDate": "2013-05-20",
+            "isExplicit": false,
+            "ISRC": "USQX91300108",
+            "album": {
+             "id": "6575789",
+             "displayTitle": "Random Access Memories"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "27",
+                "name": "Daft Punk"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "66609426",
+            "title": "Get Lucky (Radio Edit - feat. Pharrell Williams and Nile Rodgers)",
+            "duration": 248,
+            "bpm": 116.13,
+            "gain": -10.9,
+            "popularity": 0.954,
+            "releaseDate": "2013-04-19",
+            "isExplicit": false,
+            "ISRC": "USQX91300809",
+            "album": {
+             "id": "6516139",
+             "displayTitle": "Get Lucky (Radio Edit - feat. Pharrell Williams and Nile Rodgers)"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "27",
+                "name": "Daft Punk"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "67238732",
+            "title": "Instant Crush (feat. Julian Casablancas)",
+            "duration": 337,
+            "bpm": 110,
+            "gain": -10.9,
+            "popularity": 0.973,
+            "releaseDate": "2013-05-20",
+            "isExplicit": false,
+            "ISRC": "USQX91300105",
+            "album": {
+             "id": "6575789",
+             "displayTitle": "Random Access Memories"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "27",
+                "name": "Daft Punk"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "3135555",
+            "title": "Digital Love",
+            "duration": 301,
+            "bpm": 0,
+            "gain": -12.6,
+            "popularity": 0.758,
+            "releaseDate": "2001-03-12",
+            "isExplicit": false,
+            "ISRC": "GBDUW0000058",
+            "album": {
+             "id": "302127",
+             "displayTitle": "Discovery"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "27",
+                "name": "Daft Punk"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "3129772",
+            "title": "Da Funk",
+            "duration": 328,
+            "bpm": 111.1,
+            "gain": -11.1,
+            "popularity": 0.777,
+            "releaseDate": "1997-01-17",
+            "isExplicit": false,
+            "ISRC": "GBDUW0600006",
+            "album": {
+             "id": "301775",
+             "displayTitle": "Homework"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "27",
+                "name": "Daft Punk"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "3135553",
+            "title": "One More Time",
+            "duration": 320,
+            "bpm": 0,
+            "gain": -12.8,
+            "popularity": 0.934,
+            "releaseDate": "2001-03-12",
+            "isExplicit": false,
+            "ISRC": "GBDUW0000053",
+            "album": {
+             "id": "302127",
+             "displayTitle": "Discovery"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "27",
+                "name": "Daft Punk"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "recentlyPlayed": {
+     "edges": [
+      {
+       "node": {
+        "__typename": "Playlist",
+        "id": "synth-lea-pl1",
+        "title": "métro matin"
+       }
+      },
+      {
+       "node": {
+        "__typename": "Playlist",
+        "id": "synth-lea-pl2",
+        "title": "sport"
+       }
+      },
+      {
+       "node": {
+        "__typename": "Playlist",
+        "id": "synth-lea-pl3",
+        "title": "asmr dodo"
+       }
+      }
+     ]
+    },
+    "usageStats": {
+     "lastMonth": {
+      "year": 2026,
+      "month": 10,
+      "listenedMinutes": 2900,
+      "globalAverageListenedMinutes": 1600,
+      "nbStreamedTracks": 270,
+      "nbStreams": 918,
+      "nbStreamedArtists": 45,
+      "nbDiscoveredTracks": 8,
+      "mostStreamedArtists": [
+       {
+        "artist": {
+         "id": "27",
+         "name": "Daft Punk"
+        },
+        "listenedMinutes": 638
+       },
+       {
+        "artist": {
+         "id": "5542343",
+         "name": "Ninho"
+        },
+        "listenedMinutes": 435
+       },
+       {
+        "artist": {
+         "id": "8909272",
+         "name": "Aya Nakamura"
+        },
+        "listenedMinutes": 290
+       },
+       {
+        "artist": {
+         "id": "13918545",
+         "name": "Tiakola"
+        },
+        "listenedMinutes": 203
+       },
+       {
+        "artist": {
+         "id": "121672292",
+         "name": "Werenoi"
+        },
+        "listenedMinutes": 145
+       }
+      ],
+      "mostStreamedGenres": [
+       {
+        "genre": "Rap/Hip Hop",
+        "listenedMinutes": 1353,
+        "artists": [
+         {
+          "id": "8873540",
+          "name": "Gazo"
+         },
+         {
+          "id": "168275777",
+          "name": "Favé"
+         },
+         {
+          "id": "353796462",
+          "name": "Lagui"
+         }
+        ]
+       },
+       {
+        "genre": "Pop",
+        "listenedMinutes": 483,
+        "artists": [
+         {
+          "id": "13945003",
+          "name": "Alpha Brain Waves"
+         },
+         {
+          "id": "12602761",
+          "name": "ASMR Rain Sounds"
+         },
+         {
+          "id": "11883771",
+          "name": "Deep Sleep Music Experience"
+         }
+        ]
+       },
+       {
+        "genre": "R&B",
+        "listenedMinutes": 290,
+        "artists": [
+         {
+          "id": "8909272",
+          "name": "Aya Nakamura"
+         }
+        ]
+       },
+       {
+        "genre": "Dance",
+        "listenedMinutes": 290,
+        "artists": [
+         {
+          "id": "27",
+          "name": "Daft Punk"
+         }
+        ]
+       },
+       {
+        "genre": "Electro",
+        "listenedMinutes": 290,
+        "artists": [
+         {
+          "id": "27",
+          "name": "Daft Punk"
+         }
+        ]
+       }
+      ],
+      "mostStreamedMoods": [
+       {
+        "mood": "motivation",
+        "title": "motivation",
+        "listenedMinutes": 1102,
+        "totalPercentage": 38
+       },
+       {
+        "mood": "party",
+        "title": "party",
+        "listenedMinutes": 638,
+        "totalPercentage": 22
+       },
+       {
+        "mood": "chill",
+        "title": "chill",
+        "listenedMinutes": 725,
+        "totalPercentage": 25
+       },
+       {
+        "mood": "melancholy",
+        "title": "melancholy",
+        "listenedMinutes": 435,
+        "totalPercentage": 15
+       }
+      ],
+      "mostStreamedPeriods": [
+       {
+        "period": "MORNING",
+        "listenedMinutes": 870
+       },
+       {
+        "period": "AFTERNOON",
+        "listenedMinutes": 290
+       },
+       {
+        "period": "EVENING",
+        "listenedMinutes": 435
+       },
+       {
+        "period": "NIGHT",
+        "listenedMinutes": 1305
+       }
+      ],
+      "discoveredArtists": [
+       {
+        "artist": {
+         "id": "168275777",
+         "name": "Favé"
+        },
+        "listenedMinutes": 13,
+        "discoveryDate": "2026-10-26"
+       },
+       {
+        "artist": {
+         "id": "13945003",
+         "name": "Alpha Brain Waves"
+        },
+        "listenedMinutes": 39,
+        "discoveryDate": "2026-10-21"
+       }
+      ],
+      "fandom": {
+       "artist": {
+        "id": "27",
+        "name": "Daft Punk"
+       },
+       "fanScore": 0.66,
+       "totalFans": 2651406,
+       "rankInFanbase": 12647
+      }
+     }
+    }
+   }
+  },
+  "synth-sami": {
+   "me": {
+    "user": {
+     "id": "synth-sami",
+     "name": "Sami"
+    },
+    "favorites": {
+     "estimatedArtistsCount": 6,
+     "estimatedAlbumsCount": 1,
+     "estimatedTracksCount": 8,
+     "artists": {
+      "edges": [
+       {
+        "node": {
+         "id": "632926",
+         "name": "Mac Miller"
+        },
+        "favoritedAt": "2026-08-15T21:00:00Z"
+       },
+       {
+        "node": {
+         "id": "7626764",
+         "name": "Parcels"
+        },
+        "favoritedAt": "2026-04-15T21:00:00Z"
+       },
+       {
+        "node": {
+         "id": "5400149",
+         "name": "Polo & Pan"
+        },
+        "favoritedAt": "2026-02-15T21:00:00Z"
+       },
+       {
+        "node": {
+         "id": "27",
+         "name": "Daft Punk"
+        },
+        "favoritedAt": "2026-06-15T21:00:00Z"
+       },
+       {
+        "node": {
+         "id": "1978",
+         "name": "Nujabes"
+        },
+        "favoritedAt": "2026-02-15T21:00:00Z"
+       },
+       {
+        "node": {
+         "id": "6404",
+         "name": "Justice"
+        },
+        "favoritedAt": "2026-01-15T21:00:00Z"
+       }
+      ]
+     },
+     "albums": {
+      "edges": [
+       {
+        "node": {
+         "id": "301775",
+         "displayTitle": "Homework",
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "name": "Daft Punk"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2025-06-01T08:00:00Z"
+       }
+      ]
+     },
+     "tracks": {
+      "edges": [
+       {
+        "node": {
+         "id": "4029562151",
+         "title": "Master Sorin (Tibeauthetraveler Remix)",
+         "duration": 132,
+         "bpm": 0,
+         "gain": -12.2,
+         "popularity": 0.276,
+         "releaseDate": "2025-03-26",
+         "isExplicit": false,
+         "ISRC": "UKZGC2502572",
+         "album": {
+          "id": "985759351",
+          "displayTitle": "Lofi Girl x Assassin's Creed Shadows - stealthy beats to relax to"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "91699802",
+             "name": "LoFi GiRL"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "4029770991",
+         "title": "Silent Night",
+         "duration": 131,
+         "bpm": 0,
+         "gain": -13.5,
+         "popularity": 0.269,
+         "releaseDate": "2023-12-06",
+         "isExplicit": false,
+         "ISRC": "UKZGC2309323",
+         "album": {
+          "id": "985824981",
+          "displayTitle": "Lofi Girl - Christmas songs (lofi remix)"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "15222935",
+             "name": "Hoogway"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "4029770951",
+         "title": "O Holy Night",
+         "duration": 144,
+         "bpm": 0,
+         "gain": -12.2,
+         "popularity": 0.263,
+         "releaseDate": "2023-12-06",
+         "isExplicit": false,
+         "ISRC": "UKZGC2309319",
+         "album": {
+          "id": "985824981",
+          "displayTitle": "Lofi Girl - Christmas songs (lofi remix)"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "14305331",
+             "name": "Dontcry"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "3823408481",
+         "title": "Dancing Under The Lanterns",
+         "duration": 132,
+         "bpm": 0,
+         "gain": -11.3,
+         "popularity": 0.261,
+         "releaseDate": "2026-02-09",
+         "isExplicit": false,
+         "ISRC": "QM4TX2608176",
+         "album": {
+          "id": "911626931",
+          "displayTitle": "Journey Through Time - Chinese Lofi"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "56513952",
+             "name": "Kainbeats"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "2593430632",
+         "title": "aruarian dance",
+         "duration": 250,
+         "bpm": 0,
+         "gain": -9.6,
+         "popularity": 0.579,
+         "releaseDate": "2004-06-23",
+         "isExplicit": false,
+         "ISRC": "JPVI00424660",
+         "album": {
+          "id": "526029192",
+          "displayTitle": "samurai champloo music record departure"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "1978",
+             "name": "Nujabes"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "2593430612",
+         "title": "battlecry",
+         "duration": 202,
+         "bpm": 0,
+         "gain": -10.9,
+         "popularity": 0.505,
+         "releaseDate": "2004-06-23",
+         "isExplicit": false,
+         "ISRC": "JPVI00423020",
+         "album": {
+          "id": "526029192",
+          "displayTitle": "samurai champloo music record departure"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "1978",
+             "name": "Nujabes"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "2593814542",
+         "title": "One Night/All Night",
+         "duration": 276,
+         "bpm": 0,
+         "gain": -11,
+         "popularity": 0.809,
+         "releaseDate": "2024-04-26",
+         "isExplicit": false,
+         "ISRC": "FR8EU2300040",
+         "album": {
+          "id": "526138472",
+          "displayTitle": "Hyperdrama"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "6404",
+             "name": "Justice"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       },
+       {
+        "node": {
+         "id": "4343840832",
+         "title": "Flower In A Hurricane",
+         "duration": 221,
+         "bpm": 0,
+         "gain": -8.4,
+         "popularity": 0.983,
+         "releaseDate": "2026-11-20",
+         "isExplicit": false,
+         "ISRC": "USAT22606646",
+         "album": {
+          "id": "1119883012",
+          "displayTitle": "Grand Theft Auto VI: The Album"
+         },
+         "contributors": {
+          "edges": [
+           {
+            "node": {
+             "id": "6404",
+             "name": "Justice"
+            }
+           }
+          ]
+         }
+        },
+        "favoritedAt": "2026-10-02T23:10:00Z"
+       }
+      ]
+     }
+    },
+    "playlists": {
+     "edges": [
+      {
+       "node": {
+        "id": "synth-sami-pl1",
+        "title": "taf focus",
+        "isPrivate": true,
+        "isCollaborative": false,
+        "estimatedTracksCount": 6,
+        "tracks": {
+         "edges": [
+          {
+           "node": {
+            "id": "4029562151",
+            "title": "Master Sorin (Tibeauthetraveler Remix)",
+            "duration": 132,
+            "bpm": 0,
+            "gain": -12.2,
+            "popularity": 0.276,
+            "releaseDate": "2025-03-26",
+            "isExplicit": false,
+            "ISRC": "UKZGC2502572",
+            "album": {
+             "id": "985759351",
+             "displayTitle": "Lofi Girl x Assassin's Creed Shadows - stealthy beats to relax to"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "91699802",
+                "name": "LoFi GiRL"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "4029770991",
+            "title": "Silent Night",
+            "duration": 131,
+            "bpm": 0,
+            "gain": -13.5,
+            "popularity": 0.269,
+            "releaseDate": "2023-12-06",
+            "isExplicit": false,
+            "ISRC": "UKZGC2309323",
+            "album": {
+             "id": "985824981",
+             "displayTitle": "Lofi Girl - Christmas songs (lofi remix)"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "15222935",
+                "name": "Hoogway"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "4029770951",
+            "title": "O Holy Night",
+            "duration": 144,
+            "bpm": 0,
+            "gain": -12.2,
+            "popularity": 0.263,
+            "releaseDate": "2023-12-06",
+            "isExplicit": false,
+            "ISRC": "UKZGC2309319",
+            "album": {
+             "id": "985824981",
+             "displayTitle": "Lofi Girl - Christmas songs (lofi remix)"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "14305331",
+                "name": "Dontcry"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "3823408481",
+            "title": "Dancing Under The Lanterns",
+            "duration": 132,
+            "bpm": 0,
+            "gain": -11.3,
+            "popularity": 0.261,
+            "releaseDate": "2026-02-09",
+            "isExplicit": false,
+            "ISRC": "QM4TX2608176",
+            "album": {
+             "id": "911626931",
+             "displayTitle": "Journey Through Time - Chinese Lofi"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "56513952",
+                "name": "Kainbeats"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "2593430632",
+            "title": "aruarian dance",
+            "duration": 250,
+            "bpm": 0,
+            "gain": -9.6,
+            "popularity": 0.579,
+            "releaseDate": "2004-06-23",
+            "isExplicit": false,
+            "ISRC": "JPVI00424660",
+            "album": {
+             "id": "526029192",
+             "displayTitle": "samurai champloo music record departure"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "1978",
+                "name": "Nujabes"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "2593430612",
+            "title": "battlecry",
+            "duration": 202,
+            "bpm": 0,
+            "gain": -10.9,
+            "popularity": 0.505,
+            "releaseDate": "2004-06-23",
+            "isExplicit": false,
+            "ISRC": "JPVI00423020",
+            "album": {
+             "id": "526029192",
+             "displayTitle": "samurai champloo music record departure"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "1978",
+                "name": "Nujabes"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "node": {
+        "id": "synth-sami-pl2",
+        "title": "voiture été",
+        "isPrivate": true,
+        "isCollaborative": false,
+        "estimatedTracksCount": 6,
+        "tracks": {
+         "edges": [
+          {
+           "node": {
+            "id": "2593814542",
+            "title": "One Night/All Night",
+            "duration": 276,
+            "bpm": 0,
+            "gain": -11,
+            "popularity": 0.809,
+            "releaseDate": "2024-04-26",
+            "isExplicit": false,
+            "ISRC": "FR8EU2300040",
+            "album": {
+             "id": "526138472",
+             "displayTitle": "Hyperdrama"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "6404",
+                "name": "Justice"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "4343840832",
+            "title": "Flower In A Hurricane",
+            "duration": 221,
+            "bpm": 0,
+            "gain": -8.4,
+            "popularity": 0.983,
+            "releaseDate": "2026-11-20",
+            "isExplicit": false,
+            "ISRC": "USAT22606646",
+            "album": {
+             "id": "1119883012",
+             "displayTitle": "Grand Theft Auto VI: The Album"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "6404",
+                "name": "Justice"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "3827212511",
+            "title": "What You Want",
+            "duration": 188,
+            "bpm": 0,
+            "gain": -7.6,
+            "popularity": 0.999,
+            "releaseDate": "2026-02-27",
+            "isExplicit": false,
+            "ISRC": "BE8HB2600001",
+            "album": {
+             "id": "912937791",
+             "displayTitle": "What You Want"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "1042268",
+                "name": "Angèle"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "67238732",
+            "title": "Instant Crush (feat. Julian Casablancas)",
+            "duration": 337,
+            "bpm": 110,
+            "gain": -10.9,
+            "popularity": 0.973,
+            "releaseDate": "2013-05-20",
+            "isExplicit": false,
+            "ISRC": "USQX91300105",
+            "album": {
+             "id": "6575789",
+             "displayTitle": "Random Access Memories"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "27",
+                "name": "Daft Punk"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "66609426",
+            "title": "Get Lucky (Radio Edit - feat. Pharrell Williams and Nile Rodgers)",
+            "duration": 248,
+            "bpm": 116.13,
+            "gain": -10.9,
+            "popularity": 0.954,
+            "releaseDate": "2013-04-19",
+            "isExplicit": false,
+            "ISRC": "USQX91300809",
+            "album": {
+             "id": "6516139",
+             "displayTitle": "Get Lucky (Radio Edit - feat. Pharrell Williams and Nile Rodgers)"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "27",
+                "name": "Daft Punk"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "67238734",
+            "title": "Touch (feat. Paul Williams)",
+            "duration": 498,
+            "bpm": 91.1,
+            "gain": -12.1,
+            "popularity": 0.752,
+            "releaseDate": "2013-05-20",
+            "isExplicit": false,
+            "ISRC": "USQX91300107",
+            "album": {
+             "id": "6575789",
+             "displayTitle": "Random Access Memories"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "27",
+                "name": "Daft Punk"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "node": {
+        "id": "synth-sami-pl3",
+        "title": "réveil doux",
+        "isPrivate": true,
+        "isCollaborative": false,
+        "estimatedTracksCount": 6,
+        "tracks": {
+         "edges": [
+          {
+           "node": {
+            "id": "779977442",
+            "title": "Overnight",
+            "duration": 219,
+            "bpm": 0,
+            "gain": -10.2,
+            "popularity": 0.74,
+            "releaseDate": "2017-06-21",
+            "isExplicit": false,
+            "ISRC": "FRU701700028",
+            "album": {
+             "id": "115504962",
+             "displayTitle": "Overnight"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "7626764",
+                "name": "Parcels"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "3337168941",
+            "title": "Summerinlove",
+            "duration": 271,
+            "bpm": 0,
+            "gain": -10.2,
+            "popularity": 0.571,
+            "releaseDate": "2025-09-12",
+            "isExplicit": false,
+            "ISRC": "DE1NZ2500014",
+            "album": {
+             "id": "746735241",
+             "displayTitle": "LOVED"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "7626764",
+                "name": "Parcels"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "565766392",
+            "title": "Lightenup",
+            "duration": 237,
+            "bpm": 123.05,
+            "gain": -12.5,
+            "popularity": 0.644,
+            "releaseDate": "2018-10-12",
+            "isExplicit": false,
+            "ISRC": "FRU701800034",
+            "album": {
+             "id": "75194522",
+             "displayTitle": "Parcels"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "7626764",
+                "name": "Parcels"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "3337168911",
+            "title": "Yougotmefeeling",
+            "duration": 183,
+            "bpm": 0,
+            "gain": -9.9,
+            "popularity": 0.614,
+            "releaseDate": "2025-09-12",
+            "isExplicit": false,
+            "ISRC": "DE1NZ2500002",
+            "album": {
+             "id": "746735241",
+             "displayTitle": "LOVED"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "7626764",
+                "name": "Parcels"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "141639847",
+            "title": "Agitations tropicales",
+            "duration": 248,
+            "bpm": 116.13,
+            "gain": -11.4,
+            "popularity": 0.914,
+            "releaseDate": "2015-10-12",
+            "isExplicit": false,
+            "ISRC": "GBMJG1509536",
+            "album": {
+             "id": "15294827",
+             "displayTitle": "Odyssée - EP"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "4043887",
+                "name": "L'Impératrice"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "1180108692",
+            "title": "Hématome",
+            "duration": 218,
+            "bpm": 0,
+            "gain": -11.4,
+            "popularity": 0.533,
+            "releaseDate": "2021-03-26",
+            "isExplicit": false,
+            "ISRC": "FR9W12022529",
+            "album": {
+             "id": "193737252",
+             "displayTitle": "Tako Tsubo"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "4043887",
+                "name": "L'Impératrice"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "node": {
+        "id": "synth-sami-pl4",
+        "title": "pépites du mois",
+        "isPrivate": true,
+        "isCollaborative": false,
+        "estimatedTracksCount": 6,
+        "tracks": {
+         "edges": [
+          {
+           "node": {
+            "id": "350055621",
+            "title": "Dorothy",
+            "duration": 317,
+            "bpm": 118.12,
+            "gain": -10.3,
+            "popularity": 0.566,
+            "releaseDate": "2017-05-19",
+            "isExplicit": false,
+            "ISRC": "FRPDG1400410",
+            "album": {
+             "id": "39933101",
+             "displayTitle": "Caravelle"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "5400149",
+                "name": "Polo & Pan"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "1386409872",
+            "title": "Tunnel",
+            "duration": 311,
+            "bpm": 0,
+            "gain": -10.9,
+            "popularity": 0.551,
+            "releaseDate": "2021-06-04",
+            "isExplicit": false,
+            "ISRC": "FRPDG2100200",
+            "album": {
+             "id": "233433532",
+             "displayTitle": "Tunnel"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "5400149",
+                "name": "Polo & Pan"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "979832772",
+            "title": "Feel Good",
+            "duration": 238,
+            "bpm": 0,
+            "gain": -9.5,
+            "popularity": 0.58,
+            "releaseDate": "2020-07-03",
+            "isExplicit": false,
+            "ISRC": "FRPDG2000090",
+            "album": {
+             "id": "152410632",
+             "displayTitle": "Feel Good"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "5400149",
+                "name": "Polo & Pan"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "1359861962",
+            "title": "Ani Kuni (Edit)",
+            "duration": 169,
+            "bpm": 0,
+            "gain": -9.9,
+            "popularity": 0.634,
+            "releaseDate": "2021-05-07",
+            "isExplicit": false,
+            "ISRC": "FRPDG2100270",
+            "album": {
+             "id": "226931472",
+             "displayTitle": "Ani Kuni"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "5400149",
+                "name": "Polo & Pan"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "1844727697",
+            "title": "Le coup d'soleil (feat. Emma Peters)",
+            "duration": 207,
+            "bpm": 0,
+            "gain": -9.5,
+            "popularity": 0.723,
+            "releaseDate": "2025-01-11",
+            "isExplicit": false,
+            "ISRC": "FRZ052200312",
+            "album": {
+             "id": "340795687",
+             "displayTitle": "Le coup d'soleil (feat. Emma Peters)"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "13314683",
+                "name": "Bon Entendeur"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "2633491932",
+            "title": "Basta Cazzate",
+            "duration": 161,
+            "bpm": 0,
+            "gain": -9,
+            "popularity": 0.625,
+            "releaseDate": "2024-03-29",
+            "isExplicit": false,
+            "ISRC": "FR9W12365520",
+            "album": {
+             "id": "538961542",
+             "displayTitle": "Rivages"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "13314683",
+                "name": "Bon Entendeur"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "node": {
+        "id": "synth-sami-pl5",
+        "title": "rap des débuts",
+        "isPrivate": true,
+        "isCollaborative": false,
+        "estimatedTracksCount": 6,
+        "tracks": {
+         "edges": [
+          {
+           "node": {
+            "id": "1504133742",
+            "title": "Yeah (bonus)",
+            "duration": 304,
+            "bpm": 0,
+            "gain": -8.5,
+            "popularity": 0.612,
+            "releaseDate": "2021-10-15",
+            "isExplicit": true,
+            "ISRC": "USWB12103329",
+            "album": {
+             "id": "261245152",
+             "displayTitle": "Faces"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "632926",
+                "name": "Mac Miller"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "533801982",
+            "title": "Come Back to Earth",
+            "duration": 161,
+            "bpm": 147.66,
+            "gain": -9.9,
+            "popularity": 0.726,
+            "releaseDate": "2018-08-03",
+            "isExplicit": false,
+            "ISRC": "USWB11801211",
+            "album": {
+             "id": "69352202",
+             "displayTitle": "Swimming"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "632926",
+                "name": "Mac Miller"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "533802052",
+            "title": "Small Worlds",
+            "duration": 271,
+            "bpm": 76,
+            "gain": -9.3,
+            "popularity": 0.658,
+            "releaseDate": "2018-08-03",
+            "isExplicit": true,
+            "ISRC": "USWB11801087",
+            "album": {
+             "id": "69352202",
+             "displayTitle": "Swimming"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "632926",
+                "name": "Mac Miller"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "533802042",
+            "title": "Ladders",
+            "duration": 287,
+            "bpm": 103.88,
+            "gain": -10.7,
+            "popularity": 0.638,
+            "releaseDate": "2018-08-03",
+            "isExplicit": true,
+            "ISRC": "USWB11801217",
+            "album": {
+             "id": "69352202",
+             "displayTitle": "Swimming"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "632926",
+                "name": "Mac Miller"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "846978292",
+            "title": "Good News",
+            "duration": 342,
+            "bpm": 87.04,
+            "gain": -9.6,
+            "popularity": 0.687,
+            "releaseDate": "2020-01-09",
+            "isExplicit": false,
+            "ISRC": "USWB11801008",
+            "album": {
+             "id": "125500082",
+             "displayTitle": "Good News"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "632926",
+                "name": "Mac Miller"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "node": {
+            "id": "533802022",
+            "title": "Self Care",
+            "duration": 345,
+            "bpm": 142.07,
+            "gain": -9.7,
+            "popularity": 0.692,
+            "releaseDate": "2018-08-03",
+            "isExplicit": true,
+            "ISRC": "USWB11801215",
+            "album": {
+             "id": "69352202",
+             "displayTitle": "Swimming"
+            },
+            "contributors": {
+             "edges": [
+              {
+               "node": {
+                "id": "632926",
+                "name": "Mac Miller"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "recentlyPlayed": {
+     "edges": [
+      {
+       "node": {
+        "__typename": "Playlist",
+        "id": "synth-sami-pl1",
+        "title": "taf focus"
+       }
+      },
+      {
+       "node": {
+        "__typename": "Playlist",
+        "id": "synth-sami-pl2",
+        "title": "voiture été"
+       }
+      },
+      {
+       "node": {
+        "__typename": "Playlist",
+        "id": "synth-sami-pl3",
+        "title": "réveil doux"
+       }
+      }
+     ]
+    },
+    "usageStats": {
+     "lastMonth": {
+      "year": 2026,
+      "month": 10,
+      "listenedMinutes": 2100,
+      "globalAverageListenedMinutes": 1600,
+      "nbStreamedTracks": 270,
+      "nbStreams": 351,
+      "nbStreamedArtists": 39,
+      "nbDiscoveredTracks": 36,
+      "mostStreamedArtists": [
+       {
+        "artist": {
+         "id": "632926",
+         "name": "Mac Miller"
+        },
+        "listenedMinutes": 462
+       },
+       {
+        "artist": {
+         "id": "7626764",
+         "name": "Parcels"
+        },
+        "listenedMinutes": 315
+       },
+       {
+        "artist": {
+         "id": "5400149",
+         "name": "Polo & Pan"
+        },
+        "listenedMinutes": 210
+       },
+       {
+        "artist": {
+         "id": "27",
+         "name": "Daft Punk"
+        },
+        "listenedMinutes": 147
+       },
+       {
+        "artist": {
+         "id": "1978",
+         "name": "Nujabes"
+        },
+        "listenedMinutes": 105
+       }
+      ],
+      "mostStreamedGenres": [
+       {
+        "genre": "Electro",
+        "listenedMinutes": 770,
+        "artists": [
+         {
+          "id": "91699802",
+          "name": "LoFi GiRL"
+         },
+         {
+          "id": "15222935",
+          "name": "Hoogway"
+         },
+         {
+          "id": "14305331",
+          "name": "Dontcry"
+         }
+        ]
+       },
+       {
+        "genre": "Alternative",
+        "listenedMinutes": 490,
+        "artists": [
+         {
+          "id": "56513952",
+          "name": "Kainbeats"
+         },
+         {
+          "id": "7626764",
+          "name": "Parcels"
+         },
+         {
+          "id": "4043887",
+          "name": "L'Impératrice"
+         }
+        ]
+       },
+       {
+        "genre": "Rap/Hip Hop",
+        "listenedMinutes": 420,
+        "artists": [
+         {
+          "id": "632926",
+          "name": "Mac Miller"
+         }
+        ]
+       },
+       {
+        "genre": "Films/Jeux vidéo",
+        "listenedMinutes": 210,
+        "artists": [
+         {
+          "id": "1978",
+          "name": "Nujabes"
+         },
+         {
+          "id": "6404",
+          "name": "Justice"
+         }
+        ]
+       },
+       {
+        "genre": "Dance",
+        "listenedMinutes": 140,
+        "artists": [
+         {
+          "id": "27",
+          "name": "Daft Punk"
+         }
+        ]
+       },
+       {
+        "genre": "Pop",
+        "listenedMinutes": 70,
+        "artists": [
+         {
+          "id": "1042268",
+          "name": "Angèle"
+         }
+        ]
+       }
+      ],
+      "mostStreamedMoods": [
+       {
+        "mood": "focus",
+        "title": "focus",
+        "listenedMinutes": 840,
+        "totalPercentage": 40
+       },
+       {
+        "mood": "happy",
+        "title": "happy",
+        "listenedMinutes": 630,
+        "totalPercentage": 30
+       },
+       {
+        "mood": "chill",
+        "title": "chill",
+        "listenedMinutes": 420,
+        "totalPercentage": 20
+       },
+       {
+        "mood": "party",
+        "title": "party",
+        "listenedMinutes": 210,
+        "totalPercentage": 10
+       }
+      ],
+      "mostStreamedPeriods": [
+       {
+        "period": "MORNING",
+        "listenedMinutes": 945
+       },
+       {
+        "period": "AFTERNOON",
+        "listenedMinutes": 630
+       },
+       {
+        "period": "EVENING",
+        "listenedMinutes": 420
+       },
+       {
+        "period": "NIGHT",
+        "listenedMinutes": 105
+       }
+      ],
+      "discoveredArtists": [
+       {
+        "artist": {
+         "id": "5400149",
+         "name": "Polo & Pan"
+        },
+        "listenedMinutes": 29,
+        "discoveryDate": "2026-10-02"
+       },
+       {
+        "artist": {
+         "id": "56513952",
+         "name": "Kainbeats"
+        },
+        "listenedMinutes": 10,
+        "discoveryDate": "2026-10-12"
+       },
+       {
+        "artist": {
+         "id": "1042268",
+         "name": "Angèle"
+        },
+        "listenedMinutes": 88,
+        "discoveryDate": "2026-10-21"
+       },
+       {
+        "artist": {
+         "id": "91699802",
+         "name": "LoFi GiRL"
+        },
+        "listenedMinutes": 24,
+        "discoveryDate": "2026-10-10"
+       },
+       {
+        "artist": {
+         "id": "632926",
+         "name": "Mac Miller"
+        },
+        "listenedMinutes": 53,
+        "discoveryDate": "2026-10-16"
+       },
+       {
+        "artist": {
+         "id": "4043887",
+         "name": "L'Impératrice"
+        },
+        "listenedMinutes": 13,
+        "discoveryDate": "2026-10-10"
+       },
+       {
+        "artist": {
+         "id": "1978",
+         "name": "Nujabes"
+        },
+        "listenedMinutes": 67,
+        "discoveryDate": "2026-10-18"
+       },
+       {
+        "artist": {
+         "id": "15222935",
+         "name": "Hoogway"
+        },
+        "listenedMinutes": 87,
+        "discoveryDate": "2026-10-24"
+       },
+       {
+        "artist": {
+         "id": "7626764",
+         "name": "Parcels"
+        },
+        "listenedMinutes": 15,
+        "discoveryDate": "2026-10-09"
+       }
+      ],
+      "fandom": {
+       "artist": {
+        "id": "632926",
+        "name": "Mac Miller"
+       },
+       "fanScore": 0.86,
+       "totalFans": 2807158,
+       "rankInFanbase": 10856
+      }
+     }
+    }
+   }
+  }
+ },
+ "audio": {
+  "1230140212": {
+   "lufs": -10.2,
+   "lra": 2.4,
+   "sub_pct": 39.8,
+   "mediums_pct": 21.4,
+   "aigus_pct": 3.8,
+   "tenue_808_s": 0.69,
+   "tempo_bpm": 148
+  },
+  "2441974865": {
+   "lufs": -8.0,
+   "lra": 1.5,
+   "sub_pct": 36.3,
+   "mediums_pct": 31.4,
+   "aigus_pct": 3.3,
+   "tenue_808_s": 0.51,
+   "tempo_bpm": 144
+  },
+  "4077099881": {
+   "lufs": -10.0,
+   "lra": 14.0,
+   "sub_pct": 67.2,
+   "mediums_pct": 13.5,
+   "aigus_pct": 1.8,
+   "tenue_808_s": 0.75,
+   "tempo_bpm": 82
+  },
+  "4304492972": {
+   "lufs": -9.6,
+   "lra": 1.2,
+   "sub_pct": 36.0,
+   "mediums_pct": 34.9,
+   "aigus_pct": 2.8,
+   "tenue_808_s": 0.51,
+   "tempo_bpm": 80
+  },
+  "4304492892": {
+   "lufs": -8.7,
+   "lra": 2.4,
+   "sub_pct": 48.9,
+   "mediums_pct": 26.1,
+   "aigus_pct": 1.1,
+   "tenue_808_s": 0.89,
+   "tempo_bpm": 144
+  },
+  "4304492902": {
+   "lufs": -9.1,
+   "lra": 1.9,
+   "sub_pct": 19.1,
+   "mediums_pct": 50.5,
+   "aigus_pct": 4.7,
+   "tenue_808_s": 1.53,
+   "tempo_bpm": 72
+  },
+  "4412521371": {
+   "lufs": -8.8,
+   "lra": 1.3,
+   "sub_pct": 40.0,
+   "mediums_pct": 31.3,
+   "aigus_pct": 3.3,
+   "tenue_808_s": 0.1,
+   "tempo_bpm": 72
+  },
+  "652380172": {
+   "lufs": -8.2,
+   "lra": 1.2,
+   "sub_pct": 34.4,
+   "mediums_pct": 39.6,
+   "aigus_pct": 3.4,
+   "tenue_808_s": 0.97,
+   "tempo_bpm": 115
+  },
+  "132929042": {
+   "lufs": -10.0,
+   "lra": 1.5,
+   "sub_pct": 29.5,
+   "mediums_pct": 51.0,
+   "aigus_pct": 2.2,
+   "tenue_808_s": 0.22,
+   "tempo_bpm": 72
+  },
+  "1572268822": {
+   "lufs": -8.7,
+   "lra": 1.1,
+   "sub_pct": 58.2,
+   "mediums_pct": 21.6,
+   "aigus_pct": 1.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 91
+  },
+  "3313220951": {
+   "lufs": -8.7,
+   "lra": 2.7,
+   "sub_pct": 51.3,
+   "mediums_pct": 19.8,
+   "aigus_pct": 2.4,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 74
+  },
+  "1466239552": {
+   "lufs": -10.2,
+   "lra": 4.4,
+   "sub_pct": 62.6,
+   "mediums_pct": 16.2,
+   "aigus_pct": 2.3,
+   "tenue_808_s": 0.34,
+   "tempo_bpm": 72
+  },
+  "659775222": {
+   "lufs": -24.8,
+   "lra": 8.5,
+   "sub_pct": 11.0,
+   "mediums_pct": 6.7,
+   "aigus_pct": 0.1,
+   "tenue_808_s": 0.7,
+   "tempo_bpm": 88
+  },
+  "3173878091": {
+   "lufs": -25.5,
+   "lra": 2.1,
+   "sub_pct": 0.1,
+   "mediums_pct": 50.8,
+   "aigus_pct": 7.7,
+   "tenue_808_s": 0.09,
+   "tempo_bpm": 73
+  },
+  "677870662": {
+   "lufs": -22.9,
+   "lra": 1.7,
+   "sub_pct": 2.2,
+   "mediums_pct": 36.8,
+   "aigus_pct": 0.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 78
+  },
+  "2280944697": {
+   "lufs": -28.1,
+   "lra": 3.9,
+   "sub_pct": 10.4,
+   "mediums_pct": 67.0,
+   "aigus_pct": 2.4,
+   "tenue_808_s": 1.11,
+   "tempo_bpm": 140
+  },
+  "2757778921": {
+   "lufs": -17.2,
+   "lra": 6.5,
+   "sub_pct": 1.4,
+   "mediums_pct": 24.6,
+   "aigus_pct": 0.0,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 178
+  },
+  "2757778361": {
+   "lufs": -19.6,
+   "lra": 4.4,
+   "sub_pct": 7.7,
+   "mediums_pct": 18.8,
+   "aigus_pct": 0.0,
+   "tenue_808_s": 1.2,
+   "tempo_bpm": 80
+  },
+  "576851212": {
+   "lufs": -9.0,
+   "lra": 3.3,
+   "sub_pct": 38.3,
+   "mediums_pct": 37.4,
+   "aigus_pct": 2.2,
+   "tenue_808_s": 0.21,
+   "tempo_bpm": 110
+  },
+  "576851242": {
+   "lufs": -7.8,
+   "lra": 2.8,
+   "sub_pct": 35.5,
+   "mediums_pct": 40.7,
+   "aigus_pct": 1.9,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 91
+  },
+  "3995047821": {
+   "lufs": -8.3,
+   "lra": 2.0,
+   "sub_pct": 51.4,
+   "mediums_pct": 13.0,
+   "aigus_pct": 4.9,
+   "tenue_808_s": 0.74,
+   "tempo_bpm": 99
+  },
+  "397141352": {
+   "lufs": -8.5,
+   "lra": 1.7,
+   "sub_pct": 53.2,
+   "mediums_pct": 17.8,
+   "aigus_pct": 2.8,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 86
+  },
+  "3234255541": {
+   "lufs": -7.9,
+   "lra": 1.3,
+   "sub_pct": 61.5,
+   "mediums_pct": 22.9,
+   "aigus_pct": 1.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 123
+  },
+  "1159574062": {
+   "lufs": -11.9,
+   "lra": 6.3,
+   "sub_pct": 33.9,
+   "mediums_pct": 37.4,
+   "aigus_pct": 0.8,
+   "tenue_808_s": 0.93,
+   "tempo_bpm": 83
+  },
+  "67238735": {
+   "lufs": -10.4,
+   "lra": 1.5,
+   "sub_pct": 49.6,
+   "mediums_pct": 27.6,
+   "aigus_pct": 1.4,
+   "tenue_808_s": 0.49,
+   "tempo_bpm": 115
+  },
+  "66609426": {
+   "lufs": -11.1,
+   "lra": 1.6,
+   "sub_pct": 55.8,
+   "mediums_pct": 19.1,
+   "aigus_pct": 1.2,
+   "tenue_808_s": 0.22,
+   "tempo_bpm": 115
+  },
+  "67238732": {
+   "lufs": -12.1,
+   "lra": 1.0,
+   "sub_pct": 49.7,
+   "mediums_pct": 17.1,
+   "aigus_pct": 1.4,
+   "tenue_808_s": 0.2,
+   "tempo_bpm": 110
+  },
+  "3135555": {
+   "lufs": -13.4,
+   "lra": 1.2,
+   "sub_pct": 1.6,
+   "mediums_pct": 75.7,
+   "aigus_pct": 2.2,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 126
+  },
+  "3129772": {
+   "lufs": -11.1,
+   "lra": 1.1,
+   "sub_pct": 34.9,
+   "mediums_pct": 13.0,
+   "aigus_pct": 3.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 112
+  },
+  "3135553": {
+   "lufs": -11.8,
+   "lra": 5.0,
+   "sub_pct": 39.9,
+   "mediums_pct": 19.4,
+   "aigus_pct": 4.0,
+   "tenue_808_s": 0.19,
+   "tempo_bpm": 123
+  },
+  "4029562151": {
+   "lufs": -12.9,
+   "lra": 8.3,
+   "sub_pct": 60.7,
+   "mediums_pct": 24.9,
+   "aigus_pct": 0.6,
+   "tenue_808_s": 2.01,
+   "tempo_bpm": 72
+  },
+  "4029770991": {
+   "lufs": -13.4,
+   "lra": 4.9,
+   "sub_pct": 32.0,
+   "mediums_pct": 30.9,
+   "aigus_pct": 0.0,
+   "tenue_808_s": 1.43,
+   "tempo_bpm": 80
+  },
+  "4029770951": {
+   "lufs": -13.3,
+   "lra": 5.7,
+   "sub_pct": 33.9,
+   "mediums_pct": 26.0,
+   "aigus_pct": 0.0,
+   "tenue_808_s": 0.09,
+   "tempo_bpm": 126
+  },
+  "3823408481": {
+   "lufs": -13.7,
+   "lra": 6.9,
+   "sub_pct": 17.7,
+   "mediums_pct": 67.0,
+   "aigus_pct": 0.0,
+   "tenue_808_s": 0.21,
+   "tempo_bpm": 148
+  },
+  "2593430632": {
+   "lufs": -10.0,
+   "lra": 1.2,
+   "sub_pct": 31.0,
+   "mediums_pct": 23.8,
+   "aigus_pct": 0.3,
+   "tenue_808_s": 0.19,
+   "tempo_bpm": 133
+  },
+  "2593430612": {
+   "lufs": -10.5,
+   "lra": 1.0,
+   "sub_pct": 30.4,
+   "mediums_pct": 30.4,
+   "aigus_pct": 0.9,
+   "tenue_808_s": 0.13,
+   "tempo_bpm": 185
+  },
+  "2593814542": {
+   "lufs": -9.1,
+   "lra": 3.1,
+   "sub_pct": 66.6,
+   "mediums_pct": 11.0,
+   "aigus_pct": 2.8,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 117
+  },
+  "4343840832": {
+   "lufs": -7.9,
+   "lra": 1.4,
+   "sub_pct": 61.2,
+   "mediums_pct": 17.4,
+   "aigus_pct": 1.6,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 126
+  },
+  "3827212511": {
+   "lufs": -8.3,
+   "lra": 2.6,
+   "sub_pct": 68.0,
+   "mediums_pct": 16.3,
+   "aigus_pct": 1.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 115
+  },
+  "67238734": {
+   "lufs": -18.7,
+   "lra": 7.9,
+   "sub_pct": 3.9,
+   "mediums_pct": 68.6,
+   "aigus_pct": 0.5,
+   "tenue_808_s": 0.53,
+   "tempo_bpm": 185
+  },
+  "779977442": {
+   "lufs": -9.5,
+   "lra": 0.9,
+   "sub_pct": 54.9,
+   "mediums_pct": 19.9,
+   "aigus_pct": 0.8,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 120
+  },
+  "3337168941": {
+   "lufs": -10.8,
+   "lra": 3.2,
+   "sub_pct": 44.4,
+   "mediums_pct": 26.5,
+   "aigus_pct": 0.5,
+   "tenue_808_s": 0.14,
+   "tempo_bpm": 98
+  },
+  "565766392": {
+   "lufs": -12.6,
+   "lra": 4.1,
+   "sub_pct": 54.7,
+   "mediums_pct": 27.9,
+   "aigus_pct": 0.9,
+   "tenue_808_s": 0.15,
+   "tempo_bpm": 123
+  },
+  "3337168911": {
+   "lufs": -9.4,
+   "lra": 4.4,
+   "sub_pct": 34.2,
+   "mediums_pct": 40.3,
+   "aigus_pct": 1.0,
+   "tenue_808_s": 0.17,
+   "tempo_bpm": 126
+  },
+  "141639847": {
+   "lufs": -10.8,
+   "lra": 2.6,
+   "sub_pct": 45.7,
+   "mediums_pct": 14.0,
+   "aigus_pct": 0.9,
+   "tenue_808_s": 0.1,
+   "tempo_bpm": 115
+  },
+  "1180108692": {
+   "lufs": -12.2,
+   "lra": 5.6,
+   "sub_pct": 41.0,
+   "mediums_pct": 34.4,
+   "aigus_pct": 1.8,
+   "tenue_808_s": 0.24,
+   "tempo_bpm": 105
+  },
+  "350055621": {
+   "lufs": -10.2,
+   "lra": 2.0,
+   "sub_pct": 82.9,
+   "mediums_pct": 4.3,
+   "aigus_pct": 0.9,
+   "tenue_808_s": 0.13,
+   "tempo_bpm": 117
+  },
+  "1386409872": {
+   "lufs": -10.8,
+   "lra": 2.3,
+   "sub_pct": 84.0,
+   "mediums_pct": 4.7,
+   "aigus_pct": 0.6,
+   "tenue_808_s": 0.2,
+   "tempo_bpm": 120
+  },
+  "979832772": {
+   "lufs": -9.4,
+   "lra": 0.8,
+   "sub_pct": 61.3,
+   "mediums_pct": 21.0,
+   "aigus_pct": 1.4,
+   "tenue_808_s": 0.16,
+   "tempo_bpm": 96
+  },
+  "1359861962": {
+   "lufs": -8.9,
+   "lra": 2.5,
+   "sub_pct": 70.5,
+   "mediums_pct": 15.0,
+   "aigus_pct": 1.1,
+   "tenue_808_s": 0.21,
+   "tempo_bpm": 120
+  },
+  "1844727697": {
+   "lufs": -9.0,
+   "lra": 1.1,
+   "sub_pct": 56.7,
+   "mediums_pct": 16.8,
+   "aigus_pct": 1.6,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 101
+  },
+  "2633491932": {
+   "lufs": -10.7,
+   "lra": 5.7,
+   "sub_pct": 28.8,
+   "mediums_pct": 43.9,
+   "aigus_pct": 1.6,
+   "tenue_808_s": 0.28,
+   "tempo_bpm": 117
+  },
+  "1504133742": {
+   "lufs": -5.9,
+   "lra": 1.2,
+   "sub_pct": 38.2,
+   "mediums_pct": 38.1,
+   "aigus_pct": 2.9,
+   "tenue_808_s": 0.1,
+   "tempo_bpm": 99
+  },
+  "533801982": {
+   "lufs": -8.9,
+   "lra": 2.3,
+   "sub_pct": 28.4,
+   "mediums_pct": 32.6,
+   "aigus_pct": 0.2,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 144
+  },
+  "533802052": {
+   "lufs": -8.4,
+   "lra": 1.3,
+   "sub_pct": 26.8,
+   "mediums_pct": 31.0,
+   "aigus_pct": 0.5,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 76
+  },
+  "533802042": {
+   "lufs": -11.5,
+   "lra": 6.6,
+   "sub_pct": 50.1,
+   "mediums_pct": 19.5,
+   "aigus_pct": 1.8,
+   "tenue_808_s": 0.51,
+   "tempo_bpm": 103
+  },
+  "846978292": {
+   "lufs": -9.5,
+   "lra": 2.0,
+   "sub_pct": 50.8,
+   "mediums_pct": 17.8,
+   "aigus_pct": 0.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 88
+  },
+  "533802022": {
+   "lufs": -10.6,
+   "lra": 3.7,
+   "sub_pct": 73.2,
+   "mediums_pct": 14.7,
+   "aigus_pct": 0.9,
+   "tenue_808_s": 2.01,
+   "tempo_bpm": 94
+  }
+ },
+ "previews": {
+  "1230140212": "https://cdnt-preview.dzcdn.net/api/1/1/1/f/0/0/1f0ebd405fd6e1ee02cda89172f37f43.mp3?hdnea=exp=1795876506~acl=/api/1/1/1/f/0/0/1f0ebd405fd6e1ee02cda89172f37f43.mp3*~data=user_id=0,application_id=42~hmac=092f60aa0a5244ec2a0a4a98285989fb837ba05bb4c4d1d2da465c713e534d49",
+  "2441974865": "https://cdnt-preview.dzcdn.net/api/1/1/4/f/9/0/4f90f76188150afb4ea67ccc4d9d5426.mp3?hdnea=exp=1795876506~acl=/api/1/1/4/f/9/0/4f90f76188150afb4ea67ccc4d9d5426.mp3*~data=user_id=0,application_id=42~hmac=7e284a3a91a4eefae405a2e7ee0f2652a55c738c9081f02fdddac5215f099b9b",
+  "4077099881": "https://cdnt-preview.dzcdn.net/api/1/1/7/f/3/0/7f3244a158bf1eaeacd4abe0f976ae31.mp3?hdnea=exp=1795876506~acl=/api/1/1/7/f/3/0/7f3244a158bf1eaeacd4abe0f976ae31.mp3*~data=user_id=0,application_id=42~hmac=a1e6fd5868589de145d75f9169b916d9408bae36ee21febc0b2889a550327b4e",
+  "4304492972": "https://cdnt-preview.dzcdn.net/api/1/1/3/8/1/0/3812110da121f185f1ea9a12ef6bf0af.mp3?hdnea=exp=1795876506~acl=/api/1/1/3/8/1/0/3812110da121f185f1ea9a12ef6bf0af.mp3*~data=user_id=0,application_id=42~hmac=2768eedaf593dddec155d4fef46fe31d31cfb35343e98a959d1c47750da62235",
+  "4304492892": "https://cdnt-preview.dzcdn.net/api/1/1/3/8/3/0/383c8e6380c4be92faeecef8c12c9647.mp3?hdnea=exp=1795876506~acl=/api/1/1/3/8/3/0/383c8e6380c4be92faeecef8c12c9647.mp3*~data=user_id=0,application_id=42~hmac=e15626643a50078d82fa73792fa4231925d9925893ed43d174fad2fdd35952c5",
+  "4304492902": "https://cdnt-preview.dzcdn.net/api/1/1/f/d/c/0/fdc6046959821d1342654723bfd1bf91.mp3?hdnea=exp=1795876506~acl=/api/1/1/f/d/c/0/fdc6046959821d1342654723bfd1bf91.mp3*~data=user_id=0,application_id=42~hmac=ba6bde2d5568ca82696cbc3cf6fd5805fcf4c44d6a76d257539d8f254e30bcff",
+  "4412521371": "https://cdnt-preview.dzcdn.net/api/1/1/b/5/e/0/b5ecfe305a16c5eab0491e7f3a492d01.mp3?hdnea=exp=1795876507~acl=/api/1/1/b/5/e/0/b5ecfe305a16c5eab0491e7f3a492d01.mp3*~data=user_id=0,application_id=42~hmac=a7b4f1be6f181fd0a7f3eb2f7104359093a43bcaca829ca899f1dc626a67646a",
+  "652380172": "https://cdnt-preview.dzcdn.net/api/1/1/2/f/5/0/2f5441ccda40b74779f27f8cbe5cea20.mp3?hdnea=exp=1795876507~acl=/api/1/1/2/f/5/0/2f5441ccda40b74779f27f8cbe5cea20.mp3*~data=user_id=0,application_id=42~hmac=f9f83903b4d88660de37fe561f418901617e7acea3003a59209aadceca349463",
+  "132929042": "https://cdnt-preview.dzcdn.net/api/1/1/5/d/c/0/5dc1b6d6a567c69b1baa4daf66e293fb.mp3?hdnea=exp=1795876507~acl=/api/1/1/5/d/c/0/5dc1b6d6a567c69b1baa4daf66e293fb.mp3*~data=user_id=0,application_id=42~hmac=04efd00fba9f23d5aa7b34d87d51b0a846f6c45a0a7f0c427fe4113d51f8eed3",
+  "1572268822": "https://cdnt-preview.dzcdn.net/api/1/1/5/e/8/0/5e8bb095ce9fd3ffea9242335526c064.mp3?hdnea=exp=1795876507~acl=/api/1/1/5/e/8/0/5e8bb095ce9fd3ffea9242335526c064.mp3*~data=user_id=0,application_id=42~hmac=4f999c58d99d01958984c56d3ae78838b2832ce125412dca1e045db7116137de",
+  "3313220951": "https://cdnt-preview.dzcdn.net/api/1/1/e/5/b/0/e5b9f1f75e88df4a5c177e2200c9a136.mp3?hdnea=exp=1795876507~acl=/api/1/1/e/5/b/0/e5b9f1f75e88df4a5c177e2200c9a136.mp3*~data=user_id=0,application_id=42~hmac=ddb168463f07710bd9242fd8b4c4865074a982e512434f85e374acb4b4ddcd3e",
+  "1466239552": "https://cdnt-preview.dzcdn.net/api/1/1/7/3/6/0/7369fbe1199ffd31ce76908b45d17026.mp3?hdnea=exp=1795876507~acl=/api/1/1/7/3/6/0/7369fbe1199ffd31ce76908b45d17026.mp3*~data=user_id=0,application_id=42~hmac=576f2a6cb3272cce5a62c66c8e5ecf84d75f9561a9181a0a852ad388247f4042",
+  "659775222": "https://cdnt-preview.dzcdn.net/api/1/1/1/c/b/0/1cb659ed725ebf31d9e3fca77ced92fb.mp3?hdnea=exp=1795876508~acl=/api/1/1/1/c/b/0/1cb659ed725ebf31d9e3fca77ced92fb.mp3*~data=user_id=0,application_id=42~hmac=af7e80d6095cc8a4d7f7579d9fef5151577a3e3124d0c591a0cca2371333504e",
+  "3173878091": "https://cdnt-preview.dzcdn.net/api/1/1/e/c/1/0/ec1c0527689849bb39a6a4c2c97214f8.mp3?hdnea=exp=1795876508~acl=/api/1/1/e/c/1/0/ec1c0527689849bb39a6a4c2c97214f8.mp3*~data=user_id=0,application_id=42~hmac=1226688646ce9c73ac3c98440d23465515a5fecd3d0cdec46a0a7f8126eb8c0f",
+  "677870662": "https://cdnt-preview.dzcdn.net/api/1/1/b/9/5/0/b95276ceb300358aeb9f813220393fde.mp3?hdnea=exp=1795876508~acl=/api/1/1/b/9/5/0/b95276ceb300358aeb9f813220393fde.mp3*~data=user_id=0,application_id=42~hmac=8170308994c7545a91bbedc9a35209125509c245926596d456b85cddbf188cfd",
+  "2280944697": "https://cdnt-preview.dzcdn.net/api/1/1/0/2/3/0/02315c682435fe7abe974572a4c0988b.mp3?hdnea=exp=1795876508~acl=/api/1/1/0/2/3/0/02315c682435fe7abe974572a4c0988b.mp3*~data=user_id=0,application_id=42~hmac=4d6fce8dc3193c993df45c07528b7ab6f056f4620fc15a4f6b089c82ff71deb4",
+  "2757778921": "https://cdnt-preview.dzcdn.net/api/1/1/a/3/f/0/a3f3e4b1cb1c0c99a6cd0607fe752679.mp3?hdnea=exp=1795876508~acl=/api/1/1/a/3/f/0/a3f3e4b1cb1c0c99a6cd0607fe752679.mp3*~data=user_id=0,application_id=42~hmac=a8d5bd775b74d8b7e7422773da8653dab7614ec72e8a4b891705f391e7d78e77",
+  "2757778361": "https://cdnt-preview.dzcdn.net/api/1/1/2/7/8/0/278857ba8cf1672a09449eee56a70436.mp3?hdnea=exp=1795876508~acl=/api/1/1/2/7/8/0/278857ba8cf1672a09449eee56a70436.mp3*~data=user_id=0,application_id=42~hmac=756aa3b27f42c328001fe102ea2d01786ad0be0eb9da0bf7d7d00b4c972ab7f1",
+  "576851212": "https://cdnt-preview.dzcdn.net/api/1/1/a/c/f/0/acfa1ee1a0564263cb47b5a5b1f6de90.mp3?hdnea=exp=1795876509~acl=/api/1/1/a/c/f/0/acfa1ee1a0564263cb47b5a5b1f6de90.mp3*~data=user_id=0,application_id=42~hmac=f29dd15303586ed2de3fa030fb08ab3f561a93fdb694ab4f47763efb644ca0ab",
+  "576851242": "https://cdnt-preview.dzcdn.net/api/1/1/e/8/9/0/e8944f971a66617123c96801a3adc7da.mp3?hdnea=exp=1795876509~acl=/api/1/1/e/8/9/0/e8944f971a66617123c96801a3adc7da.mp3*~data=user_id=0,application_id=42~hmac=decb208cae6d8a720dd25249807d279275ff86ec099c286e6b016779db21f086",
+  "3995047821": "https://cdnt-preview.dzcdn.net/api/1/1/4/1/9/0/41922dfdb288d0270e69dee6b133fd00.mp3?hdnea=exp=1795876509~acl=/api/1/1/4/1/9/0/41922dfdb288d0270e69dee6b133fd00.mp3*~data=user_id=0,application_id=42~hmac=c8771ed55e1d3d7029fdd58dc115e301c191da674b4beb9f5ba616002c44cfc8",
+  "397141352": "https://cdnt-preview.dzcdn.net/api/1/1/2/e/6/0/2e69316471dee06eeeae6a190956bfe7.mp3?hdnea=exp=1795876509~acl=/api/1/1/2/e/6/0/2e69316471dee06eeeae6a190956bfe7.mp3*~data=user_id=0,application_id=42~hmac=711562ad2df084e487992e042bf093d0afb9204e7834f354d86a441f599557bd",
+  "3234255541": "https://cdnt-preview.dzcdn.net/api/1/1/6/4/8/0/648e0dcf7b7fa1e93b471a8220cdf0df.mp3?hdnea=exp=1795876509~acl=/api/1/1/6/4/8/0/648e0dcf7b7fa1e93b471a8220cdf0df.mp3*~data=user_id=0,application_id=42~hmac=34128fbce781028d7e743503eef4094aec34ba0ef16b18b0c2c70251d4ce7687",
+  "1159574062": "https://cdnt-preview.dzcdn.net/api/1/1/8/1/2/0/81211da9bee706c806682c096e0a3f0a.mp3?hdnea=exp=1795876509~acl=/api/1/1/8/1/2/0/81211da9bee706c806682c096e0a3f0a.mp3*~data=user_id=0,application_id=42~hmac=6a44194ebd6dc57f1afdecb102e6b75c4c6d40a5651dd1b4336231be2a7dab2a",
+  "67238735": "https://cdnt-preview.dzcdn.net/api/1/1/c/8/a/0/c8a61130657a2cf58e3ac751e7950617.mp3?hdnea=exp=1795876511~acl=/api/1/1/c/8/a/0/c8a61130657a2cf58e3ac751e7950617.mp3*~data=user_id=0,application_id=42~hmac=3cb4236763d628f11631454e656a214fc5bdcdb368b91f2b1b7d53412209868a",
+  "66609426": "https://cdnt-preview.dzcdn.net/api/1/1/1/b/f/0/1bf80a82992903ff685ba1b7275223f8.mp3?hdnea=exp=1795876514~acl=/api/1/1/1/b/f/0/1bf80a82992903ff685ba1b7275223f8.mp3*~data=user_id=0,application_id=42~hmac=e60be16b8ca641e17768be11678d530446bec5e9d288de13064b9787dcd6b328",
+  "67238732": "https://cdnt-preview.dzcdn.net/api/1/1/d/6/b/0/d6bc80aadfa1d7625d59a6620f229371.mp3?hdnea=exp=1795876514~acl=/api/1/1/d/6/b/0/d6bc80aadfa1d7625d59a6620f229371.mp3*~data=user_id=0,application_id=42~hmac=cc8608f76a343545241ef97581f3e2ff425bd9cef33b922493172b3e7cea1869",
+  "3135555": "https://cdnt-preview.dzcdn.net/api/1/1/1/e/c/0/1ec8ff31f93acc81ebb93a45c191e219.mp3?hdnea=exp=1795876509~acl=/api/1/1/1/e/c/0/1ec8ff31f93acc81ebb93a45c191e219.mp3*~data=user_id=0,application_id=42~hmac=b06c147538417e67f8aec8979eef65308c6160904c290bcc77879c13d067aaf3",
+  "3129772": "https://cdnt-preview.dzcdn.net/api/1/1/7/6/8/0/76889b34d1906099d7b365b8573e4ea7.mp3?hdnea=exp=1795876509~acl=/api/1/1/7/6/8/0/76889b34d1906099d7b365b8573e4ea7.mp3*~data=user_id=0,application_id=42~hmac=303d3b5ed4fa1d1693d14be53408486364a3e24538730d72e82f4dc502e679d9",
+  "3135553": "https://cdnt-preview.dzcdn.net/api/1/1/f/8/c/0/f8c5dc3837912dba37c9a1ab3170cc3f.mp3?hdnea=exp=1795876509~acl=/api/1/1/f/8/c/0/f8c5dc3837912dba37c9a1ab3170cc3f.mp3*~data=user_id=0,application_id=42~hmac=9cc549a5bc2f2406e948bb9d19a7aa13b728023acebf510e2d007c62dadd9739",
+  "4029562151": "https://cdnt-preview.dzcdn.net/api/1/1/e/f/d/0/efd2b25173ec945d22eafebf82ac0899.mp3?hdnea=exp=1795876513~acl=/api/1/1/e/f/d/0/efd2b25173ec945d22eafebf82ac0899.mp3*~data=user_id=0,application_id=42~hmac=47c5439e13d2e53bf29d185b497df39b336c53b543280ae9a3f36f65c76e99dd",
+  "4029770991": "https://cdnt-preview.dzcdn.net/api/1/1/f/a/8/0/fa87644edffcd4c4085a871029458524.mp3?hdnea=exp=1795876513~acl=/api/1/1/f/a/8/0/fa87644edffcd4c4085a871029458524.mp3*~data=user_id=0,application_id=42~hmac=00fc01c3c16fe1774daac3037814a204dad9a95534b049f9ebd7e06650441c7a",
+  "4029770951": "https://cdnt-preview.dzcdn.net/api/1/1/9/a/f/0/9af474ecdc582f3f537e5452e27862ba.mp3?hdnea=exp=1795876513~acl=/api/1/1/9/a/f/0/9af474ecdc582f3f537e5452e27862ba.mp3*~data=user_id=0,application_id=42~hmac=dddc9e199fa8ce589abf6bc54d3d888a0661f617bef8c54ca36d64e70fe3b54b",
+  "3823408481": "https://cdnt-preview.dzcdn.net/api/1/1/a/4/2/0/a427e73f57422196fe9856e8498d321b.mp3?hdnea=exp=1795876513~acl=/api/1/1/a/4/2/0/a427e73f57422196fe9856e8498d321b.mp3*~data=user_id=0,application_id=42~hmac=b5906afa72c019e55b75a48185ce14fe38e3aebd2b369b5f4b5dbc265bce7736",
+  "2593430632": "https://cdnt-preview.dzcdn.net/api/1/1/3/5/1/0/351271cca7ae3c691f07c9757a5bf514.mp3?hdnea=exp=1795876513~acl=/api/1/1/3/5/1/0/351271cca7ae3c691f07c9757a5bf514.mp3*~data=user_id=0,application_id=42~hmac=396183cc7bc29d7515d8c24b7cd03006c0857794fb304902f719e10751fb7fbd",
+  "2593430612": "https://cdnt-preview.dzcdn.net/api/1/1/b/3/0/0/b303e7735407506ba9bbe0ee21e584b8.mp3?hdnea=exp=1795876513~acl=/api/1/1/b/3/0/0/b303e7735407506ba9bbe0ee21e584b8.mp3*~data=user_id=0,application_id=42~hmac=b6c51af9f212d65c42480872052fd75d88257c7991e1014e63f61db13b1645be",
+  "2593814542": "https://cdnt-preview.dzcdn.net/api/1/1/9/1/9/0/919fff81f9209beea1a5e57ff973287d.mp3?hdnea=exp=1795876514~acl=/api/1/1/9/1/9/0/919fff81f9209beea1a5e57ff973287d.mp3*~data=user_id=0,application_id=42~hmac=3fcdf1597767543675a65bd9c58ffb1f0bba1bcaca002635b6b8ba01ed1427be",
+  "4343840832": "https://cdnt-preview.dzcdn.net/api/1/1/7/3/f/0/73f56e9cf33cc21ff58b9fd3d2632aa7.mp3?hdnea=exp=1795876514~acl=/api/1/1/7/3/f/0/73f56e9cf33cc21ff58b9fd3d2632aa7.mp3*~data=user_id=0,application_id=42~hmac=cf1f958c3ae4d0ffc3c10feacd6088d39ec5c0f34687f1f6bf6ae6fa553b35c6",
+  "3827212511": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/5/0/2a586d20d5d3809eec5a3971cadd71de.mp3?hdnea=exp=1795876514~acl=/api/1/1/2/a/5/0/2a586d20d5d3809eec5a3971cadd71de.mp3*~data=user_id=0,application_id=42~hmac=d8b8bb07ec8be346450c20b72be09128effc230b6b6329c392d595b6799726cd",
+  "67238734": "https://cdnt-preview.dzcdn.net/api/1/1/9/0/4/0/904b68e3325517e6d8faf07852b9cf8c.mp3?hdnea=exp=1795876514~acl=/api/1/1/9/0/4/0/904b68e3325517e6d8faf07852b9cf8c.mp3*~data=user_id=0,application_id=42~hmac=99652afcc56535257b45222dfcc7524c33f362eccda0c0cbf55d4c08c2b31e63",
+  "779977442": "https://cdnt-preview.dzcdn.net/api/1/1/2/2/9/0/22935c1b5a72f4cc6cfc5fd296ed435c.mp3?hdnea=exp=1795876516~acl=/api/1/1/2/2/9/0/22935c1b5a72f4cc6cfc5fd296ed435c.mp3*~data=user_id=0,application_id=42~hmac=3152bbbe1217b7ebed5b84a6b9a93f6e80033d70a34c67904d3fcbdf3c344262",
+  "3337168941": "https://cdnt-preview.dzcdn.net/api/1/1/3/a/7/0/3a78fdc988a41ffda00c1f8e2165ddc6.mp3?hdnea=exp=1795876516~acl=/api/1/1/3/a/7/0/3a78fdc988a41ffda00c1f8e2165ddc6.mp3*~data=user_id=0,application_id=42~hmac=6434ec8ec60001fb8462ddd44e9edcb89bc9369e3df261b56fe41cd8959a0117",
+  "565766392": "https://cdnt-preview.dzcdn.net/api/1/1/2/5/d/0/25d96ba8e0735a35d48e633e000127c5.mp3?hdnea=exp=1795876516~acl=/api/1/1/2/5/d/0/25d96ba8e0735a35d48e633e000127c5.mp3*~data=user_id=0,application_id=42~hmac=c57927789e7182b20eca7a52b9325d52869668392fe45fb48bdd9c39d286b889",
+  "3337168911": "https://cdnt-preview.dzcdn.net/api/1/1/7/6/1/0/761a518155f43e63a5d1dffb6611d5bb.mp3?hdnea=exp=1795876516~acl=/api/1/1/7/6/1/0/761a518155f43e63a5d1dffb6611d5bb.mp3*~data=user_id=0,application_id=42~hmac=e6d8fb3a7ffe0245abafd6d1748cc758844edb36d31da73223adcd7a02318af3",
+  "141639847": "https://cdnt-preview.dzcdn.net/api/1/1/5/a/5/0/5a5eb71764194ba3872f148b2d9fccda.mp3?hdnea=exp=1795876516~acl=/api/1/1/5/a/5/0/5a5eb71764194ba3872f148b2d9fccda.mp3*~data=user_id=0,application_id=42~hmac=8df82f907e15744e505a33377003625ea98790069675b756d5c00e0ab0a16d6f",
+  "1180108692": "https://cdnt-preview.dzcdn.net/api/1/1/b/d/d/0/bdd40c7842d2624fae365cd59c41f1c5.mp3?hdnea=exp=1795876516~acl=/api/1/1/b/d/d/0/bdd40c7842d2624fae365cd59c41f1c5.mp3*~data=user_id=0,application_id=42~hmac=a4c73e748348aaf6c17ceef5adae541089c5e953506f787f430c6209739a1315",
+  "350055621": "https://cdnt-preview.dzcdn.net/api/1/1/b/f/c/0/bfca757317c4d684fb52f73e1cef411c.mp3?hdnea=exp=1795876517~acl=/api/1/1/b/f/c/0/bfca757317c4d684fb52f73e1cef411c.mp3*~data=user_id=0,application_id=42~hmac=4a6f124fc4081666b7c49eb98112b3009419feace3c38ffa66d0ea5f0cc215f8",
+  "1386409872": "https://cdnt-preview.dzcdn.net/api/1/1/8/4/f/0/84f892e332a252a77c5e125b3dc1f07c.mp3?hdnea=exp=1795876517~acl=/api/1/1/8/4/f/0/84f892e332a252a77c5e125b3dc1f07c.mp3*~data=user_id=0,application_id=42~hmac=5a5bb688fcee6e5aba799f37470a5f64028c98739249eededd1919684e765753",
+  "979832772": "https://cdnt-preview.dzcdn.net/api/1/1/1/a/e/0/1ae0312111749b67c4725c8ee9b2b54c.mp3?hdnea=exp=1795876517~acl=/api/1/1/1/a/e/0/1ae0312111749b67c4725c8ee9b2b54c.mp3*~data=user_id=0,application_id=42~hmac=20d4f0521f77ebbbd729ae31d5fce5ebcee66a703496f721098619d553a733e4",
+  "1359861962": "https://cdnt-preview.dzcdn.net/api/1/1/f/d/6/0/fd614a669267dc3f0a5d05a7d5b43dab.mp3?hdnea=exp=1795876517~acl=/api/1/1/f/d/6/0/fd614a669267dc3f0a5d05a7d5b43dab.mp3*~data=user_id=0,application_id=42~hmac=39fcb63e75cb8571817a09eb46524fc6b99a19d755cef768037daff036bcb87b",
+  "1844727697": "https://cdnt-preview.dzcdn.net/api/1/1/e/f/0/0/ef0ebe7f614359db72347434db4ac6a9.mp3?hdnea=exp=1795876517~acl=/api/1/1/e/f/0/0/ef0ebe7f614359db72347434db4ac6a9.mp3*~data=user_id=0,application_id=42~hmac=9f543e9b44bd60e2209d6ce8c9d51149f8f369bffe384e046874d3516f415134",
+  "2633491932": "https://cdnt-preview.dzcdn.net/api/1/1/1/8/d/0/18d720550d103cfbb5dee588c47177c8.mp3?hdnea=exp=1795876517~acl=/api/1/1/1/8/d/0/18d720550d103cfbb5dee588c47177c8.mp3*~data=user_id=0,application_id=42~hmac=ba6ae59d757b5fbb903fc79437dfd20f989afd66c16ad775289c020a982881ed",
+  "1504133742": "https://cdnt-preview.dzcdn.net/api/1/1/c/d/9/0/cd9d92156370e09ffd91f60373ff85ea.mp3?hdnea=exp=1795876518~acl=/api/1/1/c/d/9/0/cd9d92156370e09ffd91f60373ff85ea.mp3*~data=user_id=0,application_id=42~hmac=b7fa041d859a9496eb8273da20b2427c81b9f3b698debf0ef08fa08fa9339860",
+  "533801982": "https://cdnt-preview.dzcdn.net/api/1/1/a/4/c/0/a4c7145036e7f4d1b88a22ead4ef0fa2.mp3?hdnea=exp=1795876518~acl=/api/1/1/a/4/c/0/a4c7145036e7f4d1b88a22ead4ef0fa2.mp3*~data=user_id=0,application_id=42~hmac=157ac1786556708a82005a3571a598a6bd4add1af469b786e0d63d4fa70cdf35",
+  "533802052": "https://cdnt-preview.dzcdn.net/api/1/1/4/b/4/0/4b47b8385c5f6a11fd2a20c4dd012ca3.mp3?hdnea=exp=1795876518~acl=/api/1/1/4/b/4/0/4b47b8385c5f6a11fd2a20c4dd012ca3.mp3*~data=user_id=0,application_id=42~hmac=5ed1b3bc29457f8b1ab856f8e15365cc10850b1c2dd1d4a3291dd0886e8a0b3a",
+  "533802042": "https://cdnt-preview.dzcdn.net/api/1/1/a/4/3/0/a43a9d7438ae4c6fe30e46ce1e693f48.mp3?hdnea=exp=1795876518~acl=/api/1/1/a/4/3/0/a43a9d7438ae4c6fe30e46ce1e693f48.mp3*~data=user_id=0,application_id=42~hmac=3c45d87b10b1624371556a66ce3f05191cf36833bc3a8fed5767c5c35321b270",
+  "846978292": "https://cdnt-preview.dzcdn.net/api/1/1/8/d/0/0/8d0309c249015c86364a5f2d00aa62d4.mp3?hdnea=exp=1795876518~acl=/api/1/1/8/d/0/0/8d0309c249015c86364a5f2d00aa62d4.mp3*~data=user_id=0,application_id=42~hmac=ea7c72e9c70c375869faadc5c2f72186494eee3f0225e04d3c83c14385d08b6c",
+  "533802022": "https://cdnt-preview.dzcdn.net/api/1/1/c/f/6/0/cf63dbdf46f3193d8860d36b4b5b0dd6.mp3?hdnea=exp=1795876518~acl=/api/1/1/c/f/6/0/cf63dbdf46f3193d8860d36b4b5b0dd6.mp3*~data=user_id=0,application_id=42~hmac=3f3e437ff2f2ff236900cbf0099dafb47cdb140858e46c78529b9cef427e508a"
+ },
+ "concerts": [
+  {
+   "id": "synth-live-1",
+   "name": "Justice at Zénith Paris (December 16, 2026)",
+   "startDate": "2026-12-16T20:00:00Z",
+   "status": "PENDING",
+   "cityName": "Paris",
+   "countryCode": "FR",
+   "venue": "Zénith Paris",
+   "sources": {
+    "defaultUrl": "https://www.songkick.com/"
+   }
+  }
+ ]
+}

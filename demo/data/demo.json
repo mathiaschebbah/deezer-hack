@@ -1,0 +1,1582 @@
+{
+ "note": "Profils synthétiques au format Pipe. Catalogue et audio réels, habitudes inventées.",
+ "a": {
+  "features": {
+   "prenom": "Léa",
+   "contextes": {
+    "trajet": {
+     "playlist": "métro matin",
+     "titres": 6,
+     "lufs": -9.3,
+     "tempo_bpm": 111.7
+    },
+    "reveil": {
+     "playlist": "métro matin",
+     "titres": 6,
+     "lufs": -9.3,
+     "tempo_bpm": 111.7
+    },
+    "sport": {
+     "playlist": "sport",
+     "titres": 6,
+     "lufs": -9.1,
+     "tempo_bpm": 82.7
+    },
+    "sommeil": {
+     "playlist": "asmr dodo",
+     "titres": 6,
+     "lufs": -23.0,
+     "tempo_bpm": 106.2
+    },
+    "soiree": {
+     "playlist": "soirée chez moi",
+     "titres": 6,
+     "lufs": -8.9,
+     "tempo_bpm": 98.7
+    },
+    "nostalgie": {
+     "playlist": "daft punk forever",
+     "titres": 6,
+     "lufs": -11.7,
+     "tempo_bpm": 116.8
+    }
+   },
+   "son": {
+    "lufs_moyen": -12.4,
+    "tempo_median_bpm": 95,
+    "ecart_lufs_contextes": 14.1,
+    "annee_mediane": 2021,
+    "part_avant_2015_pct": 20
+   },
+   "habitudes": {
+    "reecoute_ratio": 3.4,
+    "artistes_decouverts_mois": 2,
+    "minutes_vs_moyenne": 1.81,
+    "fandom_rang": 12647,
+    "fandom_artiste": "Daft Punk"
+   },
+   "periodes": {
+    "MORNING_pct": 30,
+    "AFTERNOON_pct": 10,
+    "EVENING_pct": 15,
+    "NIGHT_pct": 45
+   },
+   "moods": {
+    "motivation_pct": 38,
+    "party_pct": 22,
+    "chill_pct": 25,
+    "melancholy_pct": 15
+   },
+   "top_artistes": [
+    "Daft Punk",
+    "Ninho",
+    "Aya Nakamura",
+    "Tiakola",
+    "Werenoi"
+   ],
+   "genres": {
+    "Rap/Hip Hop": {
+     "part_pct": 47,
+     "artistes": [
+      "Gazo",
+      "Favé",
+      "Lagui"
+     ]
+    },
+    "Pop": {
+     "part_pct": 17,
+     "artistes": [
+      "Alpha Brain Waves",
+      "ASMR Rain Sounds",
+      "Deep Sleep Music Experience"
+     ]
+    },
+    "R&B": {
+     "part_pct": 10,
+     "artistes": [
+      "Aya Nakamura"
+     ]
+    },
+    "Dance": {
+     "part_pct": 10,
+     "artistes": [
+      "Daft Punk"
+     ]
+    },
+    "Electro": {
+     "part_pct": 10,
+     "artistes": [
+      "Daft Punk"
+     ]
+    }
+   },
+   "albums_favoris": [
+    "Discovery"
+   ]
+  },
+  "labels": [
+   {
+    "situation": "matin",
+    "etiquette": "réveil énergique",
+    "preuves": [
+     "periodes.MORNING_pct",
+     "contextes.reveil.tempo_bpm",
+     "contextes.reveil.lufs"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "trajet",
+    "etiquette": "son fort dans les transports",
+    "preuves": [
+     "contextes.trajet.lufs",
+     "contextes.trajet.tempo_bpm"
+    ],
+    "confiance": "haute"
+   },
+   {
+    "situation": "sport",
+    "etiquette": "son fort et énergique au sport",
+    "preuves": [
+     "contextes.sport.lufs",
+     "moods.motivation_pct"
+    ],
+    "confiance": "haute"
+   },
+   {
+    "situation": "soir",
+    "etiquette": "écoute surtout le soir",
+    "preuves": [
+     "periodes.NIGHT_pct",
+     "periodes.EVENING_pct",
+     "contextes.soiree.lufs"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "dormir",
+    "etiquette": "s'endort avec des sons ASMR ou ambiants",
+    "preuves": [
+     "contextes.sommeil.lufs",
+     "contextes.sommeil.playlist",
+     "periodes.NIGHT_pct"
+    ],
+    "confiance": "haute"
+   },
+   {
+    "situation": "fete",
+    "etiquette": "ambianceur ou ambianceuse",
+    "preuves": [
+     "contextes.soiree.lufs",
+     "moods.party_pct"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "fidelite",
+    "etiquette": "réécoute beaucoup les mêmes titres",
+    "preuves": [
+     "habitudes.reecoute_ratio",
+     "habitudes.artistes_decouverts_mois"
+    ],
+    "confiance": "haute"
+   },
+   {
+    "situation": "intensite",
+    "etiquette": "les deux selon le moment",
+    "preuves": [
+     "son.lufs_moyen",
+     "son.ecart_lufs_contextes"
+    ],
+    "confiance": "haute"
+   },
+   {
+    "situation": "epoque",
+    "etiquette": "mélange les époques",
+    "preuves": [
+     "son.annee_mediane",
+     "son.part_avant_2015_pct",
+     "contextes.nostalgie.playlist"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "humeur",
+    "etiquette": "musique pour se motiver",
+    "preuves": [
+     "moods.motivation_pct",
+     "moods.party_pct",
+     "moods.chill_pct"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "fan",
+    "etiquette": "fan engagé d'un artiste",
+    "preuves": [
+     "habitudes.fandom_rang",
+     "habitudes.fandom_artiste",
+     "top_artistes"
+    ],
+    "confiance": "haute"
+   },
+   {
+    "situation": "temps",
+    "etiquette": "écoute beaucoup plus que la moyenne",
+    "preuves": [
+     "habitudes.minutes_vs_moyenne"
+    ],
+    "confiance": "haute"
+   }
+  ],
+  "rejets": [
+   {
+    "situation": "voiture",
+    "etiquette": "inconnu",
+    "preuves": [],
+    "confiance": "basse"
+   },
+   {
+    "situation": "travail",
+    "etiquette": "inconnu",
+    "preuves": [],
+    "confiance": "basse"
+   }
+  ]
+ },
+ "b": {
+  "features": {
+   "prenom": "Sami",
+   "contextes": {
+    "travail": {
+     "playlist": "taf focus",
+     "titres": 6,
+     "lufs": -12.3,
+     "tempo_bpm": 124
+    },
+    "voiture": {
+     "playlist": "voiture été",
+     "titres": 6,
+     "lufs": -11.2,
+     "tempo_bpm": 128
+    },
+    "reveil": {
+     "playlist": "réveil doux",
+     "titres": 6,
+     "lufs": -10.9,
+     "tempo_bpm": 114.5
+    },
+    "decouverte": {
+     "playlist": "pépites du mois",
+     "titres": 6,
+     "lufs": -9.8,
+     "tempo_bpm": 111.8
+    },
+    "nostalgie": {
+     "playlist": "rap des débuts",
+     "titres": 6,
+     "lufs": -9.1,
+     "tempo_bpm": 100.7
+    }
+   },
+   "son": {
+    "lufs_moyen": -10.7,
+    "tempo_median_bpm": 116,
+    "ecart_lufs_contextes": 3.2,
+    "annee_mediane": 2021,
+    "part_avant_2015_pct": 17
+   },
+   "habitudes": {
+    "reecoute_ratio": 1.3,
+    "artistes_decouverts_mois": 9,
+    "minutes_vs_moyenne": 1.31,
+    "fandom_rang": 10856,
+    "fandom_artiste": "Mac Miller"
+   },
+   "periodes": {
+    "MORNING_pct": 45,
+    "AFTERNOON_pct": 30,
+    "EVENING_pct": 20,
+    "NIGHT_pct": 5
+   },
+   "moods": {
+    "focus_pct": 40,
+    "happy_pct": 30,
+    "chill_pct": 20,
+    "party_pct": 10
+   },
+   "top_artistes": [
+    "Mac Miller",
+    "Parcels",
+    "Polo & Pan",
+    "Daft Punk",
+    "Nujabes"
+   ],
+   "genres": {
+    "Electro": {
+     "part_pct": 37,
+     "artistes": [
+      "LoFi GiRL",
+      "Hoogway",
+      "Dontcry"
+     ]
+    },
+    "Alternative": {
+     "part_pct": 23,
+     "artistes": [
+      "Kainbeats",
+      "Parcels",
+      "L'Impératrice"
+     ]
+    },
+    "Rap/Hip Hop": {
+     "part_pct": 20,
+     "artistes": [
+      "Mac Miller"
+     ]
+    },
+    "Films/Jeux vidéo": {
+     "part_pct": 10,
+     "artistes": [
+      "Nujabes",
+      "Justice"
+     ]
+    },
+    "Dance": {
+     "part_pct": 7,
+     "artistes": [
+      "Daft Punk"
+     ]
+    },
+    "Pop": {
+     "part_pct": 3,
+     "artistes": [
+      "Angèle"
+     ]
+    }
+   },
+   "albums_favoris": [
+    "Homework"
+   ]
+  },
+  "labels": [
+   {
+    "situation": "matin",
+    "etiquette": "réveil en douceur",
+    "preuves": [
+     "periodes.MORNING_pct",
+     "contextes.reveil.lufs",
+     "contextes.reveil.tempo_bpm"
+    ],
+    "confiance": "haute"
+   },
+   {
+    "situation": "voiture",
+    "etiquette": "son fort en voiture",
+    "preuves": [
+     "contextes.voiture.lufs",
+     "contextes.voiture.tempo_bpm"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "travail",
+    "etiquette": "musique calme pour se concentrer",
+    "preuves": [
+     "contextes.travail.lufs",
+     "contextes.travail.tempo_bpm",
+     "moods.focus_pct"
+    ],
+    "confiance": "haute"
+   },
+   {
+    "situation": "soir",
+    "etiquette": "écoute peu le soir",
+    "preuves": [
+     "periodes.EVENING_pct",
+     "periodes.NIGHT_pct",
+     "moods.chill_pct"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "dormir",
+    "etiquette": "pas de musique pour dormir",
+    "preuves": [
+     "periodes.NIGHT_pct"
+    ],
+    "confiance": "basse"
+   },
+   {
+    "situation": "fidelite",
+    "etiquette": "cherche sans arrêt de nouveaux artistes",
+    "preuves": [
+     "habitudes.reecoute_ratio",
+     "habitudes.artistes_decouverts_mois",
+     "contextes.decouverte"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "intensite",
+    "etiquette": "aime le son calme et dynamique",
+    "preuves": [
+     "son.lufs_moyen",
+     "son.ecart_lufs_contextes"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "epoque",
+    "etiquette": "mélange les époques",
+    "preuves": [
+     "son.annee_mediane",
+     "son.part_avant_2015_pct",
+     "contextes.nostalgie"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "humeur",
+    "etiquette": "musique pour se motiver",
+    "preuves": [
+     "moods.focus_pct",
+     "moods.happy_pct"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "fan",
+    "etiquette": "fan engagé d'un artiste",
+    "preuves": [
+     "habitudes.fandom_rang",
+     "top_artistes"
+    ],
+    "confiance": "moyenne"
+   },
+   {
+    "situation": "temps",
+    "etiquette": "écoute beaucoup plus que la moyenne",
+    "preuves": [
+     "habitudes.minutes_vs_moyenne"
+    ],
+    "confiance": "haute"
+   }
+  ],
+  "rejets": [
+   {
+    "situation": "trajet",
+    "etiquette": "inconnu",
+    "preuves": [],
+    "confiance": "basse"
+   },
+   {
+    "situation": "sport",
+    "etiquette": "inconnu",
+    "preuves": [],
+    "confiance": "basse"
+   },
+   {
+    "situation": "fete",
+    "etiquette": "inconnu",
+    "preuves": [
+     "moods.party_pct"
+    ],
+    "confiance": "basse"
+   }
+  ]
+ },
+ "commun": {
+  "artistes_en_commun": [
+   "Daft Punk"
+  ],
+  "meme_artiste_album_different": [
+   {
+    "artiste": "Daft Punk",
+    "a": "Discovery",
+    "b": "Homework"
+   }
+  ],
+  "pont_sonore": {
+   "a": {
+    "playlist": "métro matin",
+    "titres": 6,
+    "lufs": -9.3,
+    "tempo_bpm": 111.7
+   },
+   "b": {
+    "playlist": "pépites du mois",
+    "titres": 6,
+    "lufs": -9.8,
+    "tempo_bpm": 111.8
+   },
+   "distance": 0.17
+  },
+  "a_peut_ouvrir_b": [
+   {
+    "genre": "R&B",
+    "part_chez_lui_ou_elle_pct": 10,
+    "part_chez_l_autre_pct": 0,
+    "via": [
+     "Aya Nakamura"
+    ]
+   }
+  ],
+  "b_peut_ouvrir_a": [
+   {
+    "genre": "Alternative",
+    "part_chez_lui_ou_elle_pct": 23,
+    "part_chez_l_autre_pct": 0,
+    "via": [
+     "Parcels"
+    ]
+   },
+   {
+    "genre": "Films/Jeux vidéo",
+    "part_chez_lui_ou_elle_pct": 10,
+    "part_chez_l_autre_pct": 0,
+    "via": [
+     "Nujabes"
+    ]
+   }
+  ],
+  "singularites_a": {
+   "artistes_rien_qu_a_elle_ou_lui": [
+    "Ninho",
+    "Aya Nakamura",
+    "Tiakola"
+   ],
+   "contextes_absents_chez_l_autre": [
+    "trajet",
+    "sport",
+    "sommeil",
+    "soiree"
+   ],
+   "ecart_annee_mediane": 0
+  },
+  "singularites_b": {
+   "artistes_rien_qu_a_elle_ou_lui": [
+    "Mac Miller",
+    "Parcels",
+    "Polo & Pan"
+   ],
+   "contextes_absents_chez_l_autre": [
+    "travail",
+    "voiture",
+    "decouverte"
+   ],
+   "ecart_annee_mediane": 0
+  },
+  "concerts": [
+   {
+    "id": "synth-live-1",
+    "name": "Justice at Zénith Paris (December 16, 2026)",
+    "startDate": "2026-12-16T20:00:00Z",
+    "status": "PENDING",
+    "cityName": "Paris",
+    "countryCode": "FR",
+    "venue": "Zénith Paris",
+    "sources": {
+     "defaultUrl": "https://www.songkick.com/"
+    }
+   }
+  ]
+ },
+ "texte": {
+  "cards_a": [
+   {
+    "titre": "Léa, la fan qui ne lâche rien",
+    "texte": "elle réécoute les mêmes titres en boucle, et ça se voit. fidélité assumée, green flag.",
+    "base": [
+     "réécoute beaucoup les mêmes titres",
+     "fan engagé d'un artiste"
+    ]
+   },
+   {
+    "titre": "Léa, son fort dans les transports",
+    "texte": "le métro c'est son studio, elle pousse le son à fond entre deux arrêts.",
+    "base": [
+     "son fort dans les transports",
+     "trajet"
+    ]
+   },
+   {
+    "titre": "Léa peut t'ouvrir au R&B",
+    "texte": "elle peut t'introduire au R&B, en commençant par Aya Nakamura. ça valide.",
+    "base": [
+     "R&B",
+     "Aya Nakamura"
+    ]
+   },
+   {
+    "titre": "Léa, endormie au son ambiant",
+    "texte": "elle s'endort avec des sons asmr ou ambiants, lowkey la plus zen du duo.",
+    "base": [
+     "s'endort avec des sons ASMR ou ambiants",
+     "sommeil"
+    ]
+   }
+  ],
+  "cards_b": [
+   {
+    "titre": "Sami, toujours en quête de nouveautés",
+    "texte": "il cherche sans arrêt de nouveaux artistes, le genre à dénicher des pépites.",
+    "base": [
+     "cherche sans arrêt de nouveaux artistes",
+     "décourverte"
+    ]
+   },
+   {
+    "titre": "Sami, le calme au travail",
+    "texte": "musique calme pour se concentrer, le vibe bureau version zen.",
+    "base": [
+     "musique calme pour se concentrer",
+     "travail"
+    ]
+   },
+   {
+    "titre": "Sami peut t'ouvrir à l'Alternative",
+    "texte": "il peut t'introduire à l'Alternative, en commençant par Parcels. on en parle ?",
+    "base": [
+     "Alternative",
+     "Parcels"
+    ]
+   },
+   {
+    "titre": "Sami peut t'ouvrir aux films et jeux vidéo",
+    "texte": "il peut te faire découvrir les films et jeux vidéo, en commençant par Nujabes.",
+    "base": [
+     "Films/Jeux vidéo",
+     "Nujabes"
+    ]
+   }
+  ],
+  "icebreakers": [
+   {
+    "id": 0,
+    "de": "a",
+    "situation": "album",
+    "moi": "préfère Discovery de Daft Punk",
+    "toi": "préfère Homework de Daft Punk",
+    "question": "moi je préfère Discovery de Daft Punk, et toi, tu tiens quoi, Homework ?"
+   },
+   {
+    "id": 1,
+    "de": "a",
+    "situation": "ouverture",
+    "moi": "je connais peu Alternative",
+    "toi": "tu peux me faire découvrir Alternative, en commençant par Parcels",
+    "question": "moi je connais peu l'Alternative, tu me fais découvrir par où commencer, Parcels ?"
+   },
+   {
+    "id": 2,
+    "de": "a",
+    "situation": "matin",
+    "moi": "réveil énergique",
+    "toi": "réveil en douceur",
+    "question": "moi c'est réveil énergique le matin, et toi, plutôt réveil en douceur ?"
+   },
+   {
+    "id": 3,
+    "de": "a",
+    "situation": "soir",
+    "moi": "écoute surtout le soir",
+    "toi": "écoute peu le soir",
+    "question": "moi j'écoute surtout le soir, et toi, tu écoutes peu le soir ?"
+   },
+   {
+    "id": 4,
+    "de": "a",
+    "situation": "fidelite",
+    "moi": "réécoute beaucoup les mêmes titres",
+    "toi": "cherche sans arrêt de nouveaux artistes",
+    "question": "moi je réécoute beaucoup les mêmes titres, et toi, tu cherches sans arrêt de nouveaux artistes ?"
+   }
+  ],
+  "cta": [
+   {
+    "type": "mix",
+    "texte": "lancez un mix à deux, le métro et le travail sur la même playlist, ça vibe.",
+    "base": [
+     "pont_sonore",
+     "métro matin",
+     "pépites du mois"
+    ]
+   },
+   {
+    "type": "concert",
+    "texte": "Justice au Zénith Paris le 16 décembre, on en parle ?",
+    "base": [
+     "Justice at Zénith Paris",
+     "Paris"
+    ]
+   },
+   {
+    "type": "album",
+    "texte": "écoutez Discovery et Homework côte à côte, le duel Daft Punk.",
+    "base": [
+     "Daft Punk",
+     "Discovery",
+     "Homework"
+    ]
+   }
+  ]
+ },
+ "mix": [
+  {
+   "id": "1230140212",
+   "titre": "HAINE&SEX",
+   "artiste": "Gazo",
+   "de": "a",
+   "playlist": "métro matin",
+   "lufs": -10.2,
+   "lra": 2.4,
+   "sub_pct": 39.8,
+   "mediums_pct": 21.4,
+   "aigus_pct": 3.8,
+   "tenue_808_s": 0.69,
+   "tempo_bpm": 148
+  },
+  {
+   "id": "2441974865",
+   "titre": "Flashback",
+   "artiste": "Favé",
+   "de": "a",
+   "playlist": "métro matin",
+   "lufs": -8.0,
+   "lra": 1.5,
+   "sub_pct": 36.3,
+   "mediums_pct": 31.4,
+   "aigus_pct": 3.3,
+   "tenue_808_s": 0.51,
+   "tempo_bpm": 144
+  },
+  {
+   "id": "4077099881",
+   "titre": "La donneuse",
+   "artiste": "Lagui",
+   "de": "a",
+   "playlist": "métro matin",
+   "lufs": -10.0,
+   "lra": 14.0,
+   "sub_pct": 67.2,
+   "mediums_pct": 13.5,
+   "aigus_pct": 1.8,
+   "tenue_808_s": 0.75,
+   "tempo_bpm": 82
+  },
+  {
+   "id": "4304492972",
+   "titre": "La Nocturne",
+   "artiste": "Tiakola",
+   "de": "a",
+   "playlist": "métro matin",
+   "lufs": -9.6,
+   "lra": 1.2,
+   "sub_pct": 36.0,
+   "mediums_pct": 34.9,
+   "aigus_pct": 2.8,
+   "tenue_808_s": 0.51,
+   "tempo_bpm": 80
+  },
+  {
+   "id": "4304492892",
+   "titre": "Cœur De Pirate",
+   "artiste": "Tiakola",
+   "de": "a",
+   "playlist": "métro matin",
+   "lufs": -8.7,
+   "lra": 2.4,
+   "sub_pct": 48.9,
+   "mediums_pct": 26.1,
+   "aigus_pct": 1.1,
+   "tenue_808_s": 0.89,
+   "tempo_bpm": 144
+  },
+  {
+   "id": "4304492902",
+   "titre": "Sans toi",
+   "artiste": "Tiakola",
+   "de": "a",
+   "playlist": "métro matin",
+   "lufs": -9.1,
+   "lra": 1.9,
+   "sub_pct": 19.1,
+   "mediums_pct": 50.5,
+   "aigus_pct": 4.7,
+   "tenue_808_s": 1.53,
+   "tempo_bpm": 72
+  },
+  {
+   "id": "4412521371",
+   "titre": "OCÉAN DE PROBLÈMES",
+   "artiste": "Ninho",
+   "de": "a",
+   "playlist": "sport",
+   "lufs": -8.8,
+   "lra": 1.3,
+   "sub_pct": 40.0,
+   "mediums_pct": 31.3,
+   "aigus_pct": 3.3,
+   "tenue_808_s": 0.1,
+   "tempo_bpm": 72
+  },
+  {
+   "id": "652380172",
+   "titre": "La vie qu'on mène",
+   "artiste": "Ninho",
+   "de": "a",
+   "playlist": "sport",
+   "lufs": -8.2,
+   "lra": 1.2,
+   "sub_pct": 34.4,
+   "mediums_pct": 39.6,
+   "aigus_pct": 3.4,
+   "tenue_808_s": 0.97,
+   "tempo_bpm": 115
+  },
+  {
+   "id": "132929042",
+   "titre": "Dis-moi que tu m'aimes",
+   "artiste": "Ninho",
+   "de": "a",
+   "playlist": "sport",
+   "lufs": -10.0,
+   "lra": 1.5,
+   "sub_pct": 29.5,
+   "mediums_pct": 51.0,
+   "aigus_pct": 2.2,
+   "tenue_808_s": 0.22,
+   "tempo_bpm": 72
+  },
+  {
+   "id": "1572268822",
+   "titre": "Mood",
+   "artiste": "Ninho",
+   "de": "a",
+   "playlist": "sport",
+   "lufs": -8.7,
+   "lra": 1.1,
+   "sub_pct": 58.2,
+   "mediums_pct": 21.6,
+   "aigus_pct": 1.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 91
+  },
+  {
+   "id": "3313220951",
+   "titre": "Jalouse",
+   "artiste": "Werenoi",
+   "de": "a",
+   "playlist": "sport",
+   "lufs": -8.7,
+   "lra": 2.7,
+   "sub_pct": 51.3,
+   "mediums_pct": 19.8,
+   "aigus_pct": 2.4,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 74
+  },
+  {
+   "id": "1466239552",
+   "titre": "Scarface",
+   "artiste": "Werenoi",
+   "de": "a",
+   "playlist": "sport",
+   "lufs": -10.2,
+   "lra": 4.4,
+   "sub_pct": 62.6,
+   "mediums_pct": 16.2,
+   "aigus_pct": 2.3,
+   "tenue_808_s": 0.34,
+   "tempo_bpm": 72
+  },
+  {
+   "id": "659775222",
+   "titre": "Binaural Beats Rain Music For Sleep",
+   "artiste": "Alpha Brain Waves",
+   "de": "a",
+   "playlist": "asmr dodo",
+   "lufs": -24.8,
+   "lra": 8.5,
+   "sub_pct": 11.0,
+   "mediums_pct": 6.7,
+   "aigus_pct": 0.1,
+   "tenue_808_s": 0.7,
+   "tempo_bpm": 88
+  },
+  {
+   "id": "3173878091",
+   "titre": "Severe Weather Conditions",
+   "artiste": "ASMR Rain Sounds",
+   "de": "a",
+   "playlist": "asmr dodo",
+   "lufs": -25.5,
+   "lra": 2.1,
+   "sub_pct": 0.1,
+   "mediums_pct": 50.8,
+   "aigus_pct": 7.7,
+   "tenue_808_s": 0.09,
+   "tempo_bpm": 73
+  },
+  {
+   "id": "677870662",
+   "titre": "Sleep Music With ASMR Rain Sounds For Relaxation",
+   "artiste": "Deep Sleep Music Experience",
+   "de": "a",
+   "playlist": "asmr dodo",
+   "lufs": -22.9,
+   "lra": 1.7,
+   "sub_pct": 2.2,
+   "mediums_pct": 36.8,
+   "aigus_pct": 0.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 78
+  },
+  {
+   "id": "2280944697",
+   "titre": "Torrential Knowledge",
+   "artiste": "ASMR Rain Sounds",
+   "de": "a",
+   "playlist": "asmr dodo",
+   "lufs": -28.1,
+   "lra": 3.9,
+   "sub_pct": 10.4,
+   "mediums_pct": 67.0,
+   "aigus_pct": 2.4,
+   "tenue_808_s": 1.11,
+   "tempo_bpm": 140
+  },
+  {
+   "id": "2757778921",
+   "titre": "Ambient Birds Sounds, Pt. 2688 (Ambient Soundscapes with Birds Sounds to Relax)",
+   "artiste": "Sleep Ambience",
+   "de": "a",
+   "playlist": "asmr dodo",
+   "lufs": -17.2,
+   "lra": 6.5,
+   "sub_pct": 1.4,
+   "mediums_pct": 24.6,
+   "aigus_pct": 0.0,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 178
+  },
+  {
+   "id": "2757778361",
+   "titre": "Ambient Birds Sounds, Pt. 2701 (Ambient Soundscapes with Birds Sounds to Relax)",
+   "artiste": "Sleep Sounds",
+   "de": "a",
+   "playlist": "asmr dodo",
+   "lufs": -19.6,
+   "lra": 4.4,
+   "sub_pct": 7.7,
+   "mediums_pct": 18.8,
+   "aigus_pct": 0.0,
+   "tenue_808_s": 1.2,
+   "tempo_bpm": 80
+  },
+  {
+   "id": "576851212",
+   "titre": "La dot",
+   "artiste": "Aya Nakamura",
+   "de": "a",
+   "playlist": "soirée chez moi",
+   "lufs": -9.0,
+   "lra": 3.3,
+   "sub_pct": 38.3,
+   "mediums_pct": 37.4,
+   "aigus_pct": 2.2,
+   "tenue_808_s": 0.21,
+   "tempo_bpm": 110
+  },
+  {
+   "id": "576851242",
+   "titre": "Copines",
+   "artiste": "Aya Nakamura",
+   "de": "a",
+   "playlist": "soirée chez moi",
+   "lufs": -7.8,
+   "lra": 2.8,
+   "sub_pct": 35.5,
+   "mediums_pct": 40.7,
+   "aigus_pct": 1.9,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 91
+  },
+  {
+   "id": "3995047821",
+   "titre": "Sexy Nana",
+   "artiste": "Aya Nakamura",
+   "de": "a",
+   "playlist": "soirée chez moi",
+   "lufs": -8.3,
+   "lra": 2.0,
+   "sub_pct": 51.4,
+   "mediums_pct": 13.0,
+   "aigus_pct": 4.9,
+   "tenue_808_s": 0.74,
+   "tempo_bpm": 99
+  },
+  {
+   "id": "397141352",
+   "titre": "Réponds",
+   "artiste": "Aya Nakamura",
+   "de": "a",
+   "playlist": "soirée chez moi",
+   "lufs": -8.5,
+   "lra": 1.7,
+   "sub_pct": 53.2,
+   "mediums_pct": 17.8,
+   "aigus_pct": 2.8,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 86
+  },
+  {
+   "id": "3234255541",
+   "titre": "J'ai zayé",
+   "artiste": "Dadju",
+   "de": "a",
+   "playlist": "soirée chez moi",
+   "lufs": -7.9,
+   "lra": 1.3,
+   "sub_pct": 61.5,
+   "mediums_pct": 22.9,
+   "aigus_pct": 1.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 123
+  },
+  {
+   "id": "1159574062",
+   "titre": "Comme toi",
+   "artiste": "Tayc",
+   "de": "a",
+   "playlist": "soirée chez moi",
+   "lufs": -11.9,
+   "lra": 6.3,
+   "sub_pct": 33.9,
+   "mediums_pct": 37.4,
+   "aigus_pct": 0.8,
+   "tenue_808_s": 0.93,
+   "tempo_bpm": 83
+  },
+  {
+   "id": "67238735",
+   "titre": "Get Lucky (feat. Pharrell Williams and Nile Rodgers)",
+   "artiste": "Daft Punk",
+   "de": "a",
+   "playlist": "daft punk forever",
+   "lufs": -10.4,
+   "lra": 1.5,
+   "sub_pct": 49.6,
+   "mediums_pct": 27.6,
+   "aigus_pct": 1.4,
+   "tenue_808_s": 0.49,
+   "tempo_bpm": 115
+  },
+  {
+   "id": "66609426",
+   "titre": "Get Lucky (Radio Edit - feat. Pharrell Williams and Nile Rodgers)",
+   "artiste": "Daft Punk",
+   "de": "a",
+   "playlist": "daft punk forever",
+   "lufs": -11.1,
+   "lra": 1.6,
+   "sub_pct": 55.8,
+   "mediums_pct": 19.1,
+   "aigus_pct": 1.2,
+   "tenue_808_s": 0.22,
+   "tempo_bpm": 115
+  },
+  {
+   "id": "67238732",
+   "titre": "Instant Crush (feat. Julian Casablancas)",
+   "artiste": "Daft Punk",
+   "de": "a",
+   "playlist": "daft punk forever",
+   "lufs": -12.1,
+   "lra": 1.0,
+   "sub_pct": 49.7,
+   "mediums_pct": 17.1,
+   "aigus_pct": 1.4,
+   "tenue_808_s": 0.2,
+   "tempo_bpm": 110
+  },
+  {
+   "id": "3135555",
+   "titre": "Digital Love",
+   "artiste": "Daft Punk",
+   "de": "a",
+   "playlist": "daft punk forever",
+   "lufs": -13.4,
+   "lra": 1.2,
+   "sub_pct": 1.6,
+   "mediums_pct": 75.7,
+   "aigus_pct": 2.2,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 126
+  },
+  {
+   "id": "3129772",
+   "titre": "Da Funk",
+   "artiste": "Daft Punk",
+   "de": "a",
+   "playlist": "daft punk forever",
+   "lufs": -11.1,
+   "lra": 1.1,
+   "sub_pct": 34.9,
+   "mediums_pct": 13.0,
+   "aigus_pct": 3.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 112
+  },
+  {
+   "id": "3135553",
+   "titre": "One More Time",
+   "artiste": "Daft Punk",
+   "de": "a",
+   "playlist": "daft punk forever",
+   "lufs": -11.8,
+   "lra": 5.0,
+   "sub_pct": 39.9,
+   "mediums_pct": 19.4,
+   "aigus_pct": 4.0,
+   "tenue_808_s": 0.19,
+   "tempo_bpm": 123
+  },
+  {
+   "id": "4029562151",
+   "titre": "Master Sorin (Tibeauthetraveler Remix)",
+   "artiste": "LoFi GiRL",
+   "de": "b",
+   "playlist": "taf focus",
+   "lufs": -12.9,
+   "lra": 8.3,
+   "sub_pct": 60.7,
+   "mediums_pct": 24.9,
+   "aigus_pct": 0.6,
+   "tenue_808_s": 2.01,
+   "tempo_bpm": 72
+  },
+  {
+   "id": "4029770991",
+   "titre": "Silent Night",
+   "artiste": "Hoogway",
+   "de": "b",
+   "playlist": "taf focus",
+   "lufs": -13.4,
+   "lra": 4.9,
+   "sub_pct": 32.0,
+   "mediums_pct": 30.9,
+   "aigus_pct": 0.0,
+   "tenue_808_s": 1.43,
+   "tempo_bpm": 80
+  },
+  {
+   "id": "4029770951",
+   "titre": "O Holy Night",
+   "artiste": "Dontcry",
+   "de": "b",
+   "playlist": "taf focus",
+   "lufs": -13.3,
+   "lra": 5.7,
+   "sub_pct": 33.9,
+   "mediums_pct": 26.0,
+   "aigus_pct": 0.0,
+   "tenue_808_s": 0.09,
+   "tempo_bpm": 126
+  },
+  {
+   "id": "3823408481",
+   "titre": "Dancing Under The Lanterns",
+   "artiste": "Kainbeats",
+   "de": "b",
+   "playlist": "taf focus",
+   "lufs": -13.7,
+   "lra": 6.9,
+   "sub_pct": 17.7,
+   "mediums_pct": 67.0,
+   "aigus_pct": 0.0,
+   "tenue_808_s": 0.21,
+   "tempo_bpm": 148
+  },
+  {
+   "id": "2593430632",
+   "titre": "aruarian dance",
+   "artiste": "Nujabes",
+   "de": "b",
+   "playlist": "taf focus",
+   "lufs": -10.0,
+   "lra": 1.2,
+   "sub_pct": 31.0,
+   "mediums_pct": 23.8,
+   "aigus_pct": 0.3,
+   "tenue_808_s": 0.19,
+   "tempo_bpm": 133
+  },
+  {
+   "id": "2593430612",
+   "titre": "battlecry",
+   "artiste": "Nujabes",
+   "de": "b",
+   "playlist": "taf focus",
+   "lufs": -10.5,
+   "lra": 1.0,
+   "sub_pct": 30.4,
+   "mediums_pct": 30.4,
+   "aigus_pct": 0.9,
+   "tenue_808_s": 0.13,
+   "tempo_bpm": 185
+  },
+  {
+   "id": "2593814542",
+   "titre": "One Night/All Night",
+   "artiste": "Justice",
+   "de": "b",
+   "playlist": "voiture été",
+   "lufs": -9.1,
+   "lra": 3.1,
+   "sub_pct": 66.6,
+   "mediums_pct": 11.0,
+   "aigus_pct": 2.8,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 117
+  },
+  {
+   "id": "4343840832",
+   "titre": "Flower In A Hurricane",
+   "artiste": "Justice",
+   "de": "b",
+   "playlist": "voiture été",
+   "lufs": -7.9,
+   "lra": 1.4,
+   "sub_pct": 61.2,
+   "mediums_pct": 17.4,
+   "aigus_pct": 1.6,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 126
+  },
+  {
+   "id": "3827212511",
+   "titre": "What You Want",
+   "artiste": "Angèle",
+   "de": "b",
+   "playlist": "voiture été",
+   "lufs": -8.3,
+   "lra": 2.6,
+   "sub_pct": 68.0,
+   "mediums_pct": 16.3,
+   "aigus_pct": 1.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 115
+  },
+  {
+   "id": "67238732",
+   "titre": "Instant Crush (feat. Julian Casablancas)",
+   "artiste": "Daft Punk",
+   "de": "b",
+   "playlist": "voiture été",
+   "lufs": -12.1,
+   "lra": 1.0,
+   "sub_pct": 49.7,
+   "mediums_pct": 17.1,
+   "aigus_pct": 1.4,
+   "tenue_808_s": 0.2,
+   "tempo_bpm": 110
+  },
+  {
+   "id": "66609426",
+   "titre": "Get Lucky (Radio Edit - feat. Pharrell Williams and Nile Rodgers)",
+   "artiste": "Daft Punk",
+   "de": "b",
+   "playlist": "voiture été",
+   "lufs": -11.1,
+   "lra": 1.6,
+   "sub_pct": 55.8,
+   "mediums_pct": 19.1,
+   "aigus_pct": 1.2,
+   "tenue_808_s": 0.22,
+   "tempo_bpm": 115
+  },
+  {
+   "id": "67238734",
+   "titre": "Touch (feat. Paul Williams)",
+   "artiste": "Daft Punk",
+   "de": "b",
+   "playlist": "voiture été",
+   "lufs": -18.7,
+   "lra": 7.9,
+   "sub_pct": 3.9,
+   "mediums_pct": 68.6,
+   "aigus_pct": 0.5,
+   "tenue_808_s": 0.53,
+   "tempo_bpm": 185
+  },
+  {
+   "id": "779977442",
+   "titre": "Overnight",
+   "artiste": "Parcels",
+   "de": "b",
+   "playlist": "réveil doux",
+   "lufs": -9.5,
+   "lra": 0.9,
+   "sub_pct": 54.9,
+   "mediums_pct": 19.9,
+   "aigus_pct": 0.8,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 120
+  },
+  {
+   "id": "3337168941",
+   "titre": "Summerinlove",
+   "artiste": "Parcels",
+   "de": "b",
+   "playlist": "réveil doux",
+   "lufs": -10.8,
+   "lra": 3.2,
+   "sub_pct": 44.4,
+   "mediums_pct": 26.5,
+   "aigus_pct": 0.5,
+   "tenue_808_s": 0.14,
+   "tempo_bpm": 98
+  },
+  {
+   "id": "565766392",
+   "titre": "Lightenup",
+   "artiste": "Parcels",
+   "de": "b",
+   "playlist": "réveil doux",
+   "lufs": -12.6,
+   "lra": 4.1,
+   "sub_pct": 54.7,
+   "mediums_pct": 27.9,
+   "aigus_pct": 0.9,
+   "tenue_808_s": 0.15,
+   "tempo_bpm": 123
+  },
+  {
+   "id": "3337168911",
+   "titre": "Yougotmefeeling",
+   "artiste": "Parcels",
+   "de": "b",
+   "playlist": "réveil doux",
+   "lufs": -9.4,
+   "lra": 4.4,
+   "sub_pct": 34.2,
+   "mediums_pct": 40.3,
+   "aigus_pct": 1.0,
+   "tenue_808_s": 0.17,
+   "tempo_bpm": 126
+  },
+  {
+   "id": "141639847",
+   "titre": "Agitations tropicales",
+   "artiste": "L'Impératrice",
+   "de": "b",
+   "playlist": "réveil doux",
+   "lufs": -10.8,
+   "lra": 2.6,
+   "sub_pct": 45.7,
+   "mediums_pct": 14.0,
+   "aigus_pct": 0.9,
+   "tenue_808_s": 0.1,
+   "tempo_bpm": 115
+  },
+  {
+   "id": "1180108692",
+   "titre": "Hématome",
+   "artiste": "L'Impératrice",
+   "de": "b",
+   "playlist": "réveil doux",
+   "lufs": -12.2,
+   "lra": 5.6,
+   "sub_pct": 41.0,
+   "mediums_pct": 34.4,
+   "aigus_pct": 1.8,
+   "tenue_808_s": 0.24,
+   "tempo_bpm": 105
+  },
+  {
+   "id": "350055621",
+   "titre": "Dorothy",
+   "artiste": "Polo & Pan",
+   "de": "b",
+   "playlist": "pépites du mois",
+   "lufs": -10.2,
+   "lra": 2.0,
+   "sub_pct": 82.9,
+   "mediums_pct": 4.3,
+   "aigus_pct": 0.9,
+   "tenue_808_s": 0.13,
+   "tempo_bpm": 117
+  },
+  {
+   "id": "1386409872",
+   "titre": "Tunnel",
+   "artiste": "Polo & Pan",
+   "de": "b",
+   "playlist": "pépites du mois",
+   "lufs": -10.8,
+   "lra": 2.3,
+   "sub_pct": 84.0,
+   "mediums_pct": 4.7,
+   "aigus_pct": 0.6,
+   "tenue_808_s": 0.2,
+   "tempo_bpm": 120
+  },
+  {
+   "id": "979832772",
+   "titre": "Feel Good",
+   "artiste": "Polo & Pan",
+   "de": "b",
+   "playlist": "pépites du mois",
+   "lufs": -9.4,
+   "lra": 0.8,
+   "sub_pct": 61.3,
+   "mediums_pct": 21.0,
+   "aigus_pct": 1.4,
+   "tenue_808_s": 0.16,
+   "tempo_bpm": 96
+  },
+  {
+   "id": "1359861962",
+   "titre": "Ani Kuni (Edit)",
+   "artiste": "Polo & Pan",
+   "de": "b",
+   "playlist": "pépites du mois",
+   "lufs": -8.9,
+   "lra": 2.5,
+   "sub_pct": 70.5,
+   "mediums_pct": 15.0,
+   "aigus_pct": 1.1,
+   "tenue_808_s": 0.21,
+   "tempo_bpm": 120
+  },
+  {
+   "id": "1844727697",
+   "titre": "Le coup d'soleil (feat. Emma Peters)",
+   "artiste": "Bon Entendeur",
+   "de": "b",
+   "playlist": "pépites du mois",
+   "lufs": -9.0,
+   "lra": 1.1,
+   "sub_pct": 56.7,
+   "mediums_pct": 16.8,
+   "aigus_pct": 1.6,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 101
+  },
+  {
+   "id": "2633491932",
+   "titre": "Basta Cazzate",
+   "artiste": "Bon Entendeur",
+   "de": "b",
+   "playlist": "pépites du mois",
+   "lufs": -10.7,
+   "lra": 5.7,
+   "sub_pct": 28.8,
+   "mediums_pct": 43.9,
+   "aigus_pct": 1.6,
+   "tenue_808_s": 0.28,
+   "tempo_bpm": 117
+  },
+  {
+   "id": "1504133742",
+   "titre": "Yeah (bonus)",
+   "artiste": "Mac Miller",
+   "de": "b",
+   "playlist": "rap des débuts",
+   "lufs": -5.9,
+   "lra": 1.2,
+   "sub_pct": 38.2,
+   "mediums_pct": 38.1,
+   "aigus_pct": 2.9,
+   "tenue_808_s": 0.1,
+   "tempo_bpm": 99
+  },
+  {
+   "id": "533801982",
+   "titre": "Come Back to Earth",
+   "artiste": "Mac Miller",
+   "de": "b",
+   "playlist": "rap des débuts",
+   "lufs": -8.9,
+   "lra": 2.3,
+   "sub_pct": 28.4,
+   "mediums_pct": 32.6,
+   "aigus_pct": 0.2,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 144
+  },
+  {
+   "id": "533802052",
+   "titre": "Small Worlds",
+   "artiste": "Mac Miller",
+   "de": "b",
+   "playlist": "rap des débuts",
+   "lufs": -8.4,
+   "lra": 1.3,
+   "sub_pct": 26.8,
+   "mediums_pct": 31.0,
+   "aigus_pct": 0.5,
+   "tenue_808_s": 0.12,
+   "tempo_bpm": 76
+  },
+  {
+   "id": "533802042",
+   "titre": "Ladders",
+   "artiste": "Mac Miller",
+   "de": "b",
+   "playlist": "rap des débuts",
+   "lufs": -11.5,
+   "lra": 6.6,
+   "sub_pct": 50.1,
+   "mediums_pct": 19.5,
+   "aigus_pct": 1.8,
+   "tenue_808_s": 0.51,
+   "tempo_bpm": 103
+  },
+  {
+   "id": "846978292",
+   "titre": "Good News",
+   "artiste": "Mac Miller",
+   "de": "b",
+   "playlist": "rap des débuts",
+   "lufs": -9.5,
+   "lra": 2.0,
+   "sub_pct": 50.8,
+   "mediums_pct": 17.8,
+   "aigus_pct": 0.3,
+   "tenue_808_s": 0.0,
+   "tempo_bpm": 88
+  },
+  {
+   "id": "533802022",
+   "titre": "Self Care",
+   "artiste": "Mac Miller",
+   "de": "b",
+   "playlist": "rap des débuts",
+   "lufs": -10.6,
+   "lra": 3.7,
+   "sub_pct": 73.2,
+   "mediums_pct": 14.7,
+   "aigus_pct": 0.9,
+   "tenue_808_s": 2.01,
+   "tempo_bpm": 94
+  }
+ ],
+ "metriques": {
+  "modele": "anthropic/claude-haiku-5.5",
+  "qualif_a": {
+   "secondes": 3.6,
+   "cout_usd": 0.0007911
+  },
+  "qualif_b": {
+   "secondes": 3.8,
+   "cout_usd": 0.0007781
+  },
+  "redaction": {
+   "secondes": 5.3,
+   "cout_usd": 0.0009161
+  }
+ }
+}

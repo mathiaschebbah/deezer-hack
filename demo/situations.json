@@ -1,0 +1,185 @@
+[
+ {
+  "id": "matin",
+  "situation": "Le matin, au réveil",
+  "etiquettes": [
+   "réveil en douceur",
+   "réveil énergique",
+   "pas de musique le matin"
+  ],
+  "signaux": [
+   "periodes.MORNING_pct",
+   "contextes.reveil",
+   "contextes.trajet"
+  ]
+ },
+ {
+  "id": "trajet",
+  "situation": "Dans les transports",
+  "etiquettes": [
+   "son fort dans les transports",
+   "calme dans les transports",
+   "pas de playlist trajet"
+  ],
+  "signaux": [
+   "contextes.trajet"
+  ]
+ },
+ {
+  "id": "voiture",
+  "situation": "En voiture",
+  "etiquettes": [
+   "son fort en voiture",
+   "fond sonore en voiture",
+   "pas de playlist voiture"
+  ],
+  "signaux": [
+   "contextes.voiture"
+  ]
+ },
+ {
+  "id": "travail",
+  "situation": "Au travail",
+  "etiquettes": [
+   "musique calme pour se concentrer",
+   "musique énergique pour bosser",
+   "pas de playlist travail"
+  ],
+  "signaux": [
+   "contextes.travail",
+   "moods.focus_pct"
+  ]
+ },
+ {
+  "id": "sport",
+  "situation": "Au sport",
+  "etiquettes": [
+   "son fort et énergique au sport",
+   "musique variée au sport",
+   "pas de playlist sport"
+  ],
+  "signaux": [
+   "contextes.sport",
+   "moods.motivation_pct"
+  ]
+ },
+ {
+  "id": "soir",
+  "situation": "Le soir chez soi",
+  "etiquettes": [
+   "soirées en musique forte",
+   "soirées calmes",
+   "écoute surtout le soir",
+   "écoute peu le soir"
+  ],
+  "signaux": [
+   "periodes.EVENING_pct",
+   "periodes.NIGHT_pct",
+   "contextes.soiree",
+   "moods.chill_pct"
+  ]
+ },
+ {
+  "id": "dormir",
+  "situation": "Avant de dormir",
+  "etiquettes": [
+   "s'endort avec des sons ASMR ou ambiants",
+   "écoute tard dans la nuit",
+   "pas de musique pour dormir"
+  ],
+  "signaux": [
+   "contextes.sommeil",
+   "periodes.NIGHT_pct"
+  ]
+ },
+ {
+  "id": "fete",
+  "situation": "En soirée entre amis",
+  "etiquettes": [
+   "ambianceur ou ambianceuse",
+   "pas de playlist soirée"
+  ],
+  "signaux": [
+   "contextes.soiree",
+   "moods.party_pct"
+  ]
+ },
+ {
+  "id": "fidelite",
+  "situation": "Fidélité ou exploration",
+  "etiquettes": [
+   "réécoute beaucoup les mêmes titres",
+   "cherche sans arrêt de nouveaux artistes",
+   "équilibre entre les deux"
+  ],
+  "signaux": [
+   "habitudes.reecoute_ratio",
+   "habitudes.artistes_decouverts_mois",
+   "contextes.decouverte"
+  ]
+ },
+ {
+  "id": "intensite",
+  "situation": "Volume et intensité",
+  "etiquettes": [
+   "aime le son fort et compressé",
+   "aime le son calme et dynamique",
+   "les deux selon le moment"
+  ],
+  "signaux": [
+   "son.lufs_moyen",
+   "son.ecart_lufs_contextes"
+  ]
+ },
+ {
+  "id": "epoque",
+  "situation": "Époque musicale",
+  "etiquettes": [
+   "écoute surtout l'actualité",
+   "attachement à une époque passée",
+   "mélange les époques"
+  ],
+  "signaux": [
+   "son.annee_mediane",
+   "son.part_avant_2015_pct",
+   "contextes.nostalgie"
+  ]
+ },
+ {
+  "id": "humeur",
+  "situation": "Humeur dominante",
+  "etiquettes": [
+   "musique pour se motiver",
+   "musique pour se poser",
+   "musique pour faire la fête",
+   "musique pour les moments mélancoliques"
+  ],
+  "signaux": [
+   "moods"
+  ]
+ },
+ {
+  "id": "fan",
+  "situation": "Rapport aux artistes",
+  "etiquettes": [
+   "fan engagé d'un artiste",
+   "écoute large sans artiste fétiche"
+  ],
+  "signaux": [
+   "habitudes.fandom_rang",
+   "top_artistes"
+  ]
+ },
+ {
+  "id": "temps",
+  "situation": "Place de la musique dans la journée",
+  "etiquettes": [
+   "écoute beaucoup plus que la moyenne",
+   "écoute dans la moyenne",
+   "écoute moins que la moyenne"
+  ],
+  "signaux": [
+   "habitudes.minutes_vs_moyenne"
+  ]
+ }
+]

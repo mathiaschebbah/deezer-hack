@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Écho · démo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Écho <span>démo équipe 08 · données synthétiques au format Deezer</span></div>
+  <nav class="tabs" aria-label="Écrans">
+    <button data-v="profil-a" aria-pressed="true">Profil Léa</button>
+    <button data-v="profil-b">Profil Sami</button>
+    <button data-v="match">Match</button>
+    <button data-v="chat">Chat</button>
+    <button data-v="mix">Mix à deux</button>
+  </nav>
+</header>
+<main class="stage">
+  <section class="phone" aria-live="polite"><div class="screen" id="screen"><p class="loading">Chargement du duo…</p></div></section>
+  <aside class="backstage">
+    <h2>Coulisses</h2>
+    <p class="muted" id="bs-intro">Ce que le code a calculé et ce que le LLM a qualifié pour cet écran.</p>
+    <div id="backstage"></div>
+    <button class="ghost" id="refresh" type="button">Régénérer avec le LLM</button>
+    <p class="muted small" id="metrics"></p>
+  </aside>
+</main>
+<audio id="player" preload="none"></audio>
+<script src="/app.js"></script>
+</body>
+</html>
