@@ -1,9 +1,10 @@
 [deploy]
-name = "echo"
+name = "deezer-hack"
 port = 8000
 start = "python server.py"
 health = "/health"
 auto_deploy = true
+forward_authorization = true  # l'app lit le mot de passe HTTP Basic (le proxy retire les cookies)
 
 # Passerelle IA de la box : la clé OpenRouter reste sur la machine, l'app reçoit OPENAI_BASE_URL/KEY/MODEL
 [ai.default]
