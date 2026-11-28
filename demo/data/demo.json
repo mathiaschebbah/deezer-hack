@@ -1,301 +1,536 @@
 {
- "note": "Profils synthétiques au format Pipe. Catalogue et audio réels, habitudes inventées.",
+ "note": "Vrais comptes Deezer : Nawilo (173 playlists, 19 mois de stats) et Kiddy (219 playlists, 16 mois de stats), lus dans le dump Pipe.",
  "a": {
   "features": {
-   "prenom": "Léa",
-   "age": 25,
+   "prenom": "Nawilo",
+   "age": null,
    "contextes": {
-    "trajet": {
-     "playlist": "métro matin",
-     "titres": 6,
-     "lufs": -9.3,
-     "tempo_bpm": 111.7
-    },
-    "reveil": {
-     "playlist": "métro matin",
-     "titres": 6,
-     "lufs": -9.3,
-     "tempo_bpm": 111.7
-    },
-    "sport": {
-     "playlist": "sport",
-     "titres": 6,
-     "lufs": -9.1,
-     "tempo_bpm": 82.7
-    },
-    "sommeil": {
-     "playlist": "asmr dodo",
-     "titres": 6,
-     "lufs": -23.0,
-     "tempo_bpm": 106.2
-    },
-    "soiree": {
-     "playlist": "soirée chez moi",
-     "titres": 6,
-     "lufs": -8.9,
-     "tempo_bpm": 98.7
+    "autre": {
+     "playlist": "Favorite tracks",
+     "titres": 1175,
+     "lufs": -8.0,
+     "tempo_bpm": 122.5
     },
     "nostalgie": {
-     "playlist": "daft punk forever",
-     "titres": 6,
-     "lufs": -11.7,
-     "tempo_bpm": 116.8
+     "playlist": "radio let me hold you",
+     "titres": 9,
+     "lufs": -6.3,
+     "tempo_bpm": 114.7
+    },
+    "decouverte": {
+     "playlist": "new hits",
+     "titres": 91,
+     "lufs": -8.4,
+     "tempo_bpm": 129.5
+    },
+    "soiree": {
+     "playlist": "Urbn Party",
+     "titres": 36,
+     "lufs": -8.8,
+     "tempo_bpm": 118.4
+    },
+    "reveil": {
+     "playlist": "matin",
+     "titres": 1,
+     "lufs": -8.9,
+     "tempo_bpm": 115
+    },
+    "voiture": {
+     "playlist": "car ride trap",
+     "titres": 1,
+     "lufs": -7.4,
+     "tempo_bpm": null
     }
    },
    "son": {
-    "lufs_moyen": -12.4,
-    "tempo_median_bpm": 95,
-    "ecart_lufs_contextes": 14.1,
-    "annee_mediane": 2021,
-    "part_avant_2015_pct": 20
+    "lufs_moyen": -8.2,
+    "tempo_median_bpm": 120,
+    "ecart_lufs_contextes": 2.6,
+    "annee_mediane": 2023,
+    "part_avant_2015_pct": 15
    },
    "habitudes": {
-    "reecoute_ratio": 3.4,
-    "artistes_decouverts_mois": 2,
-    "minutes_vs_moyenne": 1.81,
-    "fandom_rang": 12647,
-    "fandom_artiste": "Daft Punk"
+    "reecoute_ratio": 1.8,
+    "artistes_decouverts_mois": 0.4,
+    "minutes_vs_moyenne": 0.45,
+    "fandom_rang": 1,
+    "fandom_artiste": "Amar Khalil",
+    "mois_couverts": 19,
+    "playlists": 173,
+    "titres_favoris": 1187
    },
    "periodes": {
-    "MORNING_pct": 30,
-    "AFTERNOON_pct": 10,
-    "EVENING_pct": 15,
-    "NIGHT_pct": 45
+    "evening_pct": 36,
+    "afternoon_pct": 52,
+    "lunchBreak_pct": 7,
+    "lateNight_pct": 2,
+    "morning_pct": 3
    },
    "moods": {
-    "motivation_pct": 38,
-    "party_pct": 22,
-    "chill_pct": 25,
-    "melancholy_pct": 15
+    "happy_pct": 46,
+    "motivation_pct": 30,
+    "party_pct": 43
    },
    "top_artistes": [
-    "Daft Punk",
-    "Ninho",
-    "Aya Nakamura",
-    "Tiakola",
-    "Werenoi"
+    "Ino Casablanca",
+    "Naïka",
+    "Remastered",
+    "Amar Khalil",
+    "DJ Danifox",
+    "Vybz Kartel",
+    "Hamza",
+    "Jeune Morty",
+    "Junior",
+    "Joé Dwet Filé",
+    "aupinard",
+    "Montell Jordan"
    ],
    "genres": {
-    "Rap/Hip Hop": {
-     "part_pct": 47,
+    "Rap & Hip Hop": {
+     "part_pct": 86,
      "artistes": [
-      "Gazo",
-      "Favé",
-      "Lagui"
+      "Ino Casablanca",
+      "Huntrill",
+      "Hamza",
+      "Remastered"
      ]
     },
-    "Pop": {
-     "part_pct": 17,
+    "Afro": {
+     "part_pct": 7,
      "artistes": [
-      "Alpha Brain Waves",
-      "ASMR Rain Sounds",
-      "Deep Sleep Music Experience"
+      "Moliy",
+      "Burna Boy",
+      "DJ Danifox"
      ]
     },
     "R&B": {
-     "part_pct": 10,
+     "part_pct": 6,
      "artistes": [
-      "Aya Nakamura"
+      "Michael Jackson",
+      "Sade"
      ]
     },
-    "Dance": {
-     "part_pct": 10,
+    "Soul": {
+     "part_pct": 1,
      "artistes": [
-      "Daft Punk"
-     ]
-    },
-    "Electro": {
-     "part_pct": 10,
-     "artistes": [
-      "Daft Punk"
+      "Myra",
+      "Bill Withers"
      ]
     }
    },
    "albums_favoris": [
-    "Discovery"
-   ]
+    "L'originelle",
+    "Eau Calme",
+    "FINIS-LES",
+    "EXTASIAAAAA",
+    "Consumação",
+    "Dr*gs R Bad",
+    "Scotch Bonnet",
+    "Divine",
+    "Mafijaš",
+    "Where There's A Will There's A Way",
+    "ECLESIA",
+    "spleen. social club",
+    "LEGALIZE BALKANCORE",
+    "Bittersweet",
+    "2ème Mouvement",
+    "La Griiint",
+    "I Don't Care",
+    "SHAKE IT UP",
+    "OCTANE",
+    "Don't Be Dumb",
+    "TITAN",
+    "LUX",
+    "BOOM...BOOM ?",
+    "SYMBIOSE",
+    "GOD BLESS GQOM",
+    "Applause (Vol. 2)",
+    "Lento",
+    "Beach Front Riddim",
+    "GarageRio",
+    "Sticky Dancefloor"
+   ],
+   "fandom": [
+    {
+     "artiste": "Amar Khalil",
+     "rang": 1,
+     "fans_total": 2,
+     "score": 1
+    },
+    {
+     "artiste": "Remastered",
+     "rang": 8,
+     "fans_total": 865,
+     "score": 0.3333333333333333
+    },
+    {
+     "artiste": "DJ Danifox",
+     "rang": 9,
+     "fans_total": 243,
+     "score": 0.303921568627451
+    },
+    {
+     "artiste": "Junior",
+     "rang": 334,
+     "fans_total": 54875,
+     "score": 0.22585066924689565
+    },
+    {
+     "artiste": "Montell Jordan",
+     "rang": 2434,
+     "fans_total": 69458,
+     "score": 0.10238690664882062
+    },
+    {
+     "artiste": "Ino Casablanca",
+     "rang": 3584,
+     "fans_total": 69169,
+     "score": 0.2982404977155633
+    },
+    {
+     "artiste": "Jeune Morty",
+     "rang": 3766,
+     "fans_total": 29446,
+     "score": 0.1481635034703028
+    },
+    {
+     "artiste": "Myra",
+     "rang": 4287,
+     "fans_total": 49153,
+     "score": 0.041937892256363594
+    }
+   ],
+   "flow": {
+    "humeurs": [
+     "Chill",
+     "Focus",
+     "Happy",
+     "Sad",
+     "Workout",
+     "Party",
+     "Love"
+    ],
+    "genres": [
+     "Afro",
+     "Alternative",
+     "Ambient",
+     "Anime",
+     "Blues",
+     "Bossa Nova",
+     "BR Funk",
+     "Chanson",
+     "Classical",
+     "Classic Rock",
+     "Country",
+     "Dance & EDM",
+     "Deep House",
+     "Disco",
+     "Drum & Bass",
+     "Electronic",
+     "Folk",
+     "Forró",
+     "BR Gospel",
+     "House",
+     "Indie Pop",
+     "Indie Rock",
+     "Industrial",
+     "Jazz",
+     "K-pop",
+     "Latin",
+     "Latin Pop",
+     "Lofi",
+     "Metal",
+     "MPB",
+     "Neo Soul",
+     "Nu Metal",
+     "Old school",
+     "Pop",
+     "Pop Rock",
+     "Post-Punk",
+     "Prog Rock",
+     "Punk",
+     "Rap",
+     "German rap",
+     "French Rap",
+     "Reggae",
+     "Reggaeton",
+     "R&B",
+     "Rock",
+     "Samba",
+     "Schlager",
+     "Sertanejo",
+     "Soul",
+     "Synthwave",
+     "Techno",
+     "Trance",
+     "Variété",
+     "Zouk"
+    ]
+   }
   }
  },
  "b": {
   "features": {
-   "prenom": "Selim",
-   "age": 24,
+   "prenom": "Kiddy",
+   "age": null,
    "contextes": {
-    "travail": {
-     "playlist": "taf focus",
-     "titres": 6,
-     "lufs": -12.3,
-     "tempo_bpm": 124
-    },
-    "voiture": {
-     "playlist": "voiture été",
-     "titres": 6,
-     "lufs": -11.2,
-     "tempo_bpm": 128
+    "autre": {
+     "playlist": "Favorite tracks",
+     "titres": 1590,
+     "lufs": -8.1,
+     "tempo_bpm": 128.9
     },
     "reveil": {
-     "playlist": "réveil doux",
-     "titres": 6,
-     "lufs": -10.9,
-     "tempo_bpm": 114.5
+     "playlist": "Morning",
+     "titres": 11,
+     "lufs": -7.7,
+     "tempo_bpm": 134
     },
-    "decouverte": {
-     "playlist": "pépites du mois",
-     "titres": 6,
-     "lufs": -9.8,
-     "tempo_bpm": 111.8
-    },
-    "nostalgie": {
-     "playlist": "rap des débuts",
-     "titres": 6,
-     "lufs": -9.1,
-     "tempo_bpm": 100.7
+    "sport": {
+     "playlist": "RUN",
+     "titres": 82,
+     "lufs": -8.7,
+     "tempo_bpm": 129.5
     }
    },
    "son": {
-    "lufs_moyen": -10.7,
-    "tempo_median_bpm": 116,
-    "ecart_lufs_contextes": 3.2,
-    "annee_mediane": 2021,
+    "lufs_moyen": -8.2,
+    "tempo_median_bpm": 127,
+    "ecart_lufs_contextes": 1.0,
+    "annee_mediane": 2019,
     "part_avant_2015_pct": 17
    },
    "habitudes": {
-    "reecoute_ratio": 1.3,
-    "artistes_decouverts_mois": 9,
-    "minutes_vs_moyenne": 1.31,
-    "fandom_rang": 10856,
-    "fandom_artiste": "Mac Miller"
+    "reecoute_ratio": 1.4,
+    "artistes_decouverts_mois": 0.6,
+    "minutes_vs_moyenne": 1.28,
+    "fandom_rang": 507,
+    "fandom_artiste": "Joyce Wrice",
+    "mois_couverts": 16,
+    "playlists": 219,
+    "titres_favoris": 1593
    },
    "periodes": {
-    "MORNING_pct": 45,
-    "AFTERNOON_pct": 30,
-    "EVENING_pct": 20,
-    "NIGHT_pct": 5
+    "afternoon_pct": 31,
+    "morning_pct": 33,
+    "evening_pct": 36
    },
    "moods": {
-    "focus_pct": 40,
-    "happy_pct": 30,
-    "chill_pct": 20,
-    "party_pct": 10
+    "motivation_pct": 33,
+    "party_pct": 30,
+    "happy_pct": 31
    },
    "top_artistes": [
-    "Mac Miller",
-    "Parcels",
-    "Polo & Pan",
-    "Daft Punk",
-    "Nujabes"
+    "Hamza",
+    "Bad Bunny",
+    "Drake",
+    "Rauw Alejandro",
+    "Odeal",
+    "Metro Boomin",
+    "Huntrill",
+    "Joyce Wrice",
+    "Kehlani",
+    "Clipse",
+    "Justin Bieber"
    ],
    "genres": {
-    "Electro": {
-     "part_pct": 37,
+    "Rap & Hip Hop": {
+     "part_pct": 93,
      "artistes": [
-      "LoFi GiRL",
-      "Hoogway",
-      "Dontcry"
+      "Hamza",
+      "Drake",
+      "Josman",
+      "J. Cole"
      ]
     },
-    "Alternative": {
-     "part_pct": 23,
+    "French Rap": {
+     "part_pct": 4,
      "artistes": [
-      "Kainbeats",
-      "Parcels",
-      "L'Impératrice"
+      "Niro",
+      "Jolagreen23"
      ]
     },
-    "Rap/Hip Hop": {
-     "part_pct": 20,
-     "artistes": [
-      "Mac Miller"
-     ]
-    },
-    "Films/Jeux vidéo": {
-     "part_pct": 10,
-     "artistes": [
-      "Nujabes",
-      "Justice"
-     ]
-    },
-    "Dance": {
-     "part_pct": 7,
-     "artistes": [
-      "Daft Punk"
-     ]
-    },
-    "Pop": {
+    "Latin": {
      "part_pct": 3,
      "artistes": [
-      "Angèle"
+      "Rauw Alejandro",
+      "Bad Bunny"
      ]
     }
    },
    "albums_favoris": [
-    "Homework"
-   ]
+    "Quasar Sessions Vol.2",
+    "(D)",
+    "- Ugh, those feels again",
+    "Jean",
+    "ULTRA",
+    "Lovesweet",
+    "OASIS",
+    "Ÿêrê",
+    "and all pride aside",
+    "Wine",
+    "Labor Of Love",
+    "MAID OF HONOUR",
+    "JOŸA",
+    "ICEMAN",
+    "IT'S BEEN AWFUL",
+    "New World Order",
+    "Travelling Without Moving (Remastered)",
+    "GRAFF PINK",
+    "LOCKED UP 3 (Deluxe)",
+    "THE HNINA REMIXTAPE",
+    "IOU1",
+    "ELITE",
+    "The Fall-Off",
+    "Icon",
+    "24/01",
+    "Time Flies",
+    "black british music (2025)",
+    "c'est la (v)",
+    "Maintenant j'suis la !",
+    "TRAP LESSONS VOL.1"
+   ],
+   "fandom": [
+    {
+     "artiste": "Joyce Wrice",
+     "rang": 507,
+     "fans_total": 37510,
+     "score": 0.22822420634920637
+    },
+    {
+     "artiste": "Odeal",
+     "rang": 2358,
+     "fans_total": 63055,
+     "score": 0.11430455093429777
+    },
+    {
+     "artiste": "Metro Boomin",
+     "rang": 3071,
+     "fans_total": 384777,
+     "score": 0.23196536144578314
+    },
+    {
+     "artiste": "Huntrill",
+     "rang": 4150,
+     "fans_total": 39570,
+     "score": 0.1803344001045
+    },
+    {
+     "artiste": "Rauw Alejandro",
+     "rang": 6084,
+     "fans_total": 293356,
+     "score": 0.19244164984733217
+    },
+    {
+     "artiste": "Clipse",
+     "rang": 6583,
+     "fans_total": 55796,
+     "score": 0.06945929887106357
+    },
+    {
+     "artiste": "Hamza",
+     "rang": 9781,
+     "fans_total": 792253,
+     "score": 0.2731439663951581
+    },
+    {
+     "artiste": "Kehlani",
+     "rang": 31265,
+     "fans_total": 390132,
+     "score": 0.1110467839227171
+    }
+   ],
+   "flow": {
+    "humeurs": [
+     "Chill",
+     "Focus",
+     "Happy",
+     "Sad",
+     "Workout",
+     "Party",
+     "Love"
+    ],
+    "genres": [
+     "Afro",
+     "Alternative",
+     "Chanson",
+     "Classic Rock",
+     "Country",
+     "Dance & EDM",
+     "Disco",
+     "Electronic",
+     "Folk",
+     "Indie Pop",
+     "Indie Rock",
+     "K-pop",
+     "Latin",
+     "Latin Pop",
+     "Lofi",
+     "Metal",
+     "Neo Soul",
+     "Nu Metal",
+     "Old school",
+     "Pop",
+     "Pop Rock",
+     "Rap",
+     "French Rap",
+     "Reggaeton",
+     "R&B",
+     "Rock",
+     "Soul",
+     "Variété",
+     "Zouk"
+    ]
+   }
   },
   "labels": [
    {
     "situation": "matin",
-    "etiquette": "réveil en douceur",
+    "etiquette": "réveil énergique",
     "preuves": [
-     "periodes.MORNING_pct",
+     "contextes.reveil.tempo_bpm",
      "contextes.reveil.lufs",
-     "contextes.reveil.tempo_bpm"
-    ],
-    "confiance": "haute"
-   },
-   {
-    "situation": "voiture",
-    "etiquette": "son fort en voiture",
-    "preuves": [
-     "contextes.voiture.lufs",
-     "contextes.voiture.tempo_bpm"
+     "periodes.morning_pct"
     ],
     "confiance": "moyenne"
    },
    {
-    "situation": "travail",
-    "etiquette": "musique calme pour se concentrer",
+    "situation": "sport",
+    "etiquette": "son fort et énergique au sport",
     "preuves": [
-     "contextes.travail.lufs",
-     "moods.focus_pct"
+     "contextes.sport.lufs",
+     "contextes.sport.tempo_bpm",
+     "moods.motivation_pct"
     ],
     "confiance": "haute"
    },
    {
     "situation": "soir",
-    "etiquette": "écoute peu le soir",
+    "etiquette": "écoute surtout le soir",
     "preuves": [
-     "periodes.EVENING_pct",
-     "periodes.NIGHT_pct",
-     "moods.chill_pct"
-    ],
-    "confiance": "moyenne"
-   },
-   {
-    "situation": "dormir",
-    "etiquette": "pas de musique pour dormir",
-    "preuves": [
-     "periodes.NIGHT_pct"
-    ],
-    "confiance": "moyenne"
-   },
-   {
-    "situation": "fete",
-    "etiquette": "pas de playlist soirée",
-    "preuves": [
+     "periodes.evening_pct",
      "moods.party_pct"
     ],
     "confiance": "moyenne"
    },
    {
-    "situation": "fidelite",
-    "etiquette": "équilibre entre les deux",
+    "situation": "fete",
+    "etiquette": "ambianceur ou ambianceuse",
     "preuves": [
-     "habitudes.reecoute_ratio",
-     "habitudes.artistes_decouverts_mois",
-     "contextes.decouverte"
+     "moods.party_pct",
+     "contextes.autre.lufs",
+     "son.lufs_moyen"
     ],
     "confiance": "moyenne"
+   },
+   {
+    "situation": "fidelite",
+    "etiquette": "réécoute beaucoup les mêmes titres",
+    "preuves": [
+     "habitudes.reecoute_ratio",
+     "habitudes.artistes_decouverts_mois"
+    ],
+    "confiance": "haute"
    },
    {
     "situation": "intensite",
@@ -304,23 +539,23 @@
      "son.lufs_moyen",
      "son.ecart_lufs_contextes"
     ],
-    "confiance": "moyenne"
+    "confiance": "haute"
    },
    {
     "situation": "epoque",
-    "etiquette": "mélange les époques",
+    "etiquette": "écoute surtout l'actualité",
     "preuves": [
      "son.annee_mediane",
-     "son.part_avant_2015_pct",
-     "contextes.nostalgie"
+     "son.part_avant_2015_pct"
     ],
-    "confiance": "moyenne"
+    "confiance": "haute"
    },
    {
     "situation": "humeur",
     "etiquette": "musique pour se motiver",
     "preuves": [
-     "moods.focus_pct",
+     "moods.motivation_pct",
+     "moods.party_pct",
      "moods.happy_pct"
     ],
     "confiance": "moyenne"
@@ -332,7 +567,7 @@
      "habitudes.fandom_rang",
      "top_artistes"
     ],
-    "confiance": "haute"
+    "confiance": "moyenne"
    },
    {
     "situation": "temps",
@@ -351,7 +586,19 @@
     "confiance": "basse"
    },
    {
-    "situation": "sport",
+    "situation": "voiture",
+    "etiquette": "inconnu",
+    "preuves": [],
+    "confiance": "basse"
+   },
+   {
+    "situation": "travail",
+    "etiquette": "inconnu",
+    "preuves": [],
+    "confiance": "basse"
+   },
+   {
+    "situation": "dormir",
     "etiquette": "inconnu",
     "preuves": [],
     "confiance": "basse"
@@ -360,1177 +607,5704 @@
  },
  "commun": {
   "artistes_en_commun": [
-   "Daft Punk"
+   " (D)Juno",
+   "13 Block",
+   "21 Savage",
+   "AJ Tracey",
+   "Amaarae",
+   "Aminé",
+   "Asake",
+   "Aya Nakamura",
+   "Bad Bunny",
+   "Beyoncé",
+   "Brandy",
+   "Bryan Countach",
+   "Bryson Tiller",
+   "Burna Boy",
+   "Chris Brown",
+   "Ciara",
+   "Damso",
+   "Dave",
+   "Don Omar",
+   "Drake",
+   "Earth, Wind & Fire",
+   "El Alfa",
+   "Fababy",
+   "Faygee",
+   "Fred Jerkins III",
+   "Gazo",
+   "Genezio",
+   "Green Montana",
+   "Guy2bezbar",
+   "Gwamz",
+   "H JeuneCrack",
+   "Hamza",
+   "Huntrill",
+   "Ino Casablanca",
+   "J Capri",
+   "J Hus",
+   "J. Balvin",
+   "JHAYCO",
+   "Jeune Morty",
+   "John Legend"
   ],
-  "meme_artiste_album_different": [
-   {
-    "artiste": "Daft Punk",
-    "a": "Discovery",
-    "b": "Homework"
-   }
-  ],
+  "meme_artiste_album_different": [],
   "pont_sonore": {
    "a": {
-    "playlist": "métro matin",
-    "titres": 6,
-    "lufs": -9.3,
-    "tempo_bpm": 111.7
+    "playlist": "new hits",
+    "titres": 91,
+    "lufs": -8.4,
+    "tempo_bpm": 129.5
    },
    "b": {
-    "playlist": "pépites du mois",
-    "titres": 6,
-    "lufs": -9.8,
-    "tempo_bpm": 111.8
+    "playlist": "RUN",
+    "titres": 82,
+    "lufs": -8.7,
+    "tempo_bpm": 129.5
    },
-   "distance": 0.17
+   "distance": 0.1
   },
-  "a_peut_ouvrir_b": [
-   {
-    "genre": "R&B",
-    "part_chez_lui_ou_elle_pct": 10,
-    "part_chez_l_autre_pct": 0,
-    "via": [
-     "Aya Nakamura"
-    ]
-   }
-  ],
-  "b_peut_ouvrir_a": [
-   {
-    "genre": "Alternative",
-    "part_chez_lui_ou_elle_pct": 23,
-    "part_chez_l_autre_pct": 0,
-    "via": [
-     "Parcels"
-    ]
-   },
-   {
-    "genre": "Films/Jeux vidéo",
-    "part_chez_lui_ou_elle_pct": 10,
-    "part_chez_l_autre_pct": 0,
-    "via": [
-     "Nujabes"
-    ]
-   }
-  ],
+  "a_peut_ouvrir_b": [],
+  "b_peut_ouvrir_a": [],
   "singularites_a": {
    "artistes_rien_qu_a_elle_ou_lui": [
-    "Ninho",
-    "Aya Nakamura",
-    "Tiakola"
+    "Naïka",
+    "Amar Khalil",
+    "DJ Danifox"
    ],
    "contextes_absents_chez_l_autre": [
-    "trajet",
-    "sport",
-    "sommeil",
-    "soiree"
+    "nostalgie",
+    "decouverte",
+    "soiree",
+    "voiture"
    ],
-   "ecart_annee_mediane": 0
+   "ecart_annee_mediane": 4
   },
   "singularites_b": {
    "artistes_rien_qu_a_elle_ou_lui": [
-    "Mac Miller",
-    "Parcels",
-    "Polo & Pan"
+    "Odeal",
+    "Metro Boomin",
+    "Joyce Wrice"
    ],
    "contextes_absents_chez_l_autre": [
-    "travail",
-    "voiture",
-    "decouverte"
+    "sport"
    ],
-   "ecart_annee_mediane": 0
+   "ecart_annee_mediane": -4
   },
   "concerts": [
    {
-    "id": "synth-live-1",
-    "name": "Justice at Zénith Paris (December 16, 2026)",
-    "startDate": "2026-12-16T20:00:00Z",
-    "status": "PENDING",
+    "name": "Trey Songz, Mya, and H-Town at Lenovo Center (November 27, 2026)",
+    "cityName": "Raleigh",
+    "startDate": "2026-11-28T00:00:00.000Z",
+    "venue": "Lenovo Center",
+    "artistes": [
+     "trey songz"
+    ]
+   },
+   {
+    "name": "Ibeyi at Le Metronum (November 28, 2026)",
+    "cityName": "Toulouse",
+    "startDate": "2026-11-28T00:00:00.000Z",
+    "venue": "Le Metronum",
+    "artistes": [
+     "ibeyi"
+    ]
+   },
+   {
+    "name": "Karol G at Estadio Nacional (November 27, 2026)",
+    "cityName": "San Jose",
+    "startDate": "2026-11-28T01:00:00.000Z",
+    "venue": "Estadio Nacional",
+    "artistes": [
+     "karol g"
+    ]
+   },
+   {
+    "name": "Cato Anaya at Rumpus Room (November 27, 2026)",
+    "cityName": "New York (NYC)",
+    "startDate": "2026-11-28T03:00:00.000Z",
+    "venue": "Rumpus Room",
+    "artistes": [
+     "cato anaya"
+    ]
+   },
+   {
+    "name": "J. Cole at Rod Laver Arena (November 28, 2026)",
+    "cityName": "Melbourne",
+    "startDate": "2026-11-28T08:00:00.000Z",
+    "venue": "Rod Laver Arena",
+    "artistes": [
+     "j. cole"
+    ]
+   },
+   {
+    "name": "Tayc at ZOOM (November 28, 2026)",
+    "cityName": "Frankfurt",
+    "startDate": "2026-11-28T18:00:00.000Z",
+    "venue": "ZOOM",
+    "artistes": [
+     "tayc"
+    ]
+   },
+   {
+    "name": "Folie's and Theo Juice at Victoire 2 (November 28, 2026)",
+    "cityName": "St Jean De Vedas",
+    "startDate": "2026-11-28T18:30:00.000Z",
+    "venue": "Victoire 2",
+    "artistes": [
+     "folie's"
+    ]
+   },
+   {
+    "name": "NeS at Stereolux (November 28, 2026)",
+    "cityName": "Nantes",
+    "startDate": "2026-11-28T19:00:00.000Z",
+    "venue": "Stereolux",
+    "artistes": [
+     "nes"
+    ]
+   },
+   {
+    "name": "Xande de Pilares and Grupo Revelação at Arena Nilson Nelson (November 28, 2026)",
+    "cityName": "Brasilia",
+    "startDate": "2026-11-28T19:00:00.000Z",
+    "venue": "Arena Nilson Nelson",
+    "artistes": [
+     "grupo revelação"
+    ]
+   },
+   {
+    "name": "TRIANGLE DES BERMUDES at Accor Arena (November 28, 2026)",
     "cityName": "Paris",
-    "countryCode": "FR",
-    "venue": "Zénith Paris",
-    "sources": {
-     "defaultUrl": "https://www.songkick.com/"
-    }
+    "startDate": "2026-11-28T19:00:00.000Z",
+    "venue": "Accor Arena",
+    "artistes": [
+     "triangle des bermudes"
+    ]
+   },
+   {
+    "name": "Meryl at Le 106 (November 28, 2026)",
+    "cityName": "Rouen",
+    "startDate": "2026-11-28T19:00:00.000Z",
+    "venue": "Le 106",
+    "artistes": [
+     "meryl"
+    ]
+   },
+   {
+    "name": "Luther and Rounhaa at Interference (November 28, 2026)",
+    "cityName": "Balma",
+    "startDate": "2026-11-28T19:00:00.000Z",
+    "venue": "Interference",
+    "artistes": [
+     "rounhaa"
+    ]
+   },
+   {
+    "name": "Lilly Wood & The Prick at Le Trianon (November 28, 2026)",
+    "cityName": "Paris",
+    "startDate": "2026-11-28T19:00:00.000Z",
+    "venue": "Le Trianon",
+    "artistes": [
+     "wood"
+    ]
+   },
+   {
+    "name": "PLK at Zénith de Strasbourg Europe (November 28, 2026)",
+    "cityName": "Strasbourg",
+    "startDate": "2026-11-28T19:00:00.000Z",
+    "venue": "Zénith de Strasbourg Europe",
+    "artistes": [
+     "plk"
+    ]
+   },
+   {
+    "name": "Disguised, Kim She, ARBO, Syn, and 1 more… at Karmen Camina (November 28, 2026)",
+    "cityName": "Strasbourg",
+    "startDate": "2026-11-28T22:00:00.000Z",
+    "venue": "Karmen Camina",
+    "artistes": [
+     "karmen"
+    ]
+   },
+   {
+    "name": "KX CHR, WANTON, and Noname at Interference (November 28, 2026)",
+    "cityName": "Balma",
+    "startDate": "2026-11-28T22:55:00.000Z",
+    "venue": "Interference",
+    "artistes": [
+     "noname"
+    ]
+   },
+   {
+    "name": "Keyshia Cole, Tyrese, Ginuwine, 112, and 1 more… at First Horizon Coliseum (November 28, 2026)",
+    "cityName": "Greensboro",
+    "startDate": "2026-11-29T01:00:00.000Z",
+    "venue": "First Horizon Coliseum",
+    "artistes": [
+     "112",
+     "ginuwine"
+    ]
+   },
+   {
+    "name": "Kehlani, Odeal, and WASEEL at Velodrom (November 29, 2026)",
+    "cityName": "Berlin",
+    "startDate": "2026-11-29T18:00:00.000Z",
+    "venue": "Velodrom",
+    "artistes": [
+     "kehlani",
+     "odeal"
+    ]
+   },
+   {
+    "name": "PLK at Zénith de Dijon (November 29, 2026)",
+    "cityName": "Dijon",
+    "startDate": "2026-11-29T18:00:00.000Z",
+    "venue": "Zénith de Dijon",
+    "artistes": [
+     "plk"
+    ]
+   },
+   {
+    "name": "Kirk Franklin at The Truth (November 29, 2026)",
+    "cityName": "Nashville",
+    "startDate": "2026-11-30T02:00:00.000Z",
+    "venue": "The Truth",
+    "artistes": [
+     "kirk franklin"
+    ]
    }
   ]
  },
  "texte": {
   "cards_b": [
    {
-    "titre": "nuit contre matin",
-    "texte": "toi tu montes le son la nuit, il le baisse dès le réveil.",
-    "type": "contraste",
-    "base": [
-     "stat « stats.periodes_pct.NIGHT »",
-     "stat « stats.periodes_pct.MORNING »",
-     "titre « Flower In A Hurricane »"
-    ]
+    "titre": "On va s'embrouiller sur",
+    "texte": "Naïka c'est la seule raison pour laquelle je suis encore sur cette appli. change mon avis sur Metro Boomin.",
+    "type": "ecart",
+    "reaction": "Metro Boomin c'est un dj de hôtel de luxe, je te laisse mon avis dans les favoris."
    },
    {
-    "titre": "deux portes différentes",
-    "texte": "toi tu montes dans le métro avec Tiakola, il ouvre ses favoris sur Nujabes.",
-    "type": "ouverture",
-    "base": [
-     "artiste « Tiakola »",
-     "artiste « Nujabes »"
-    ]
+    "titre": "Toi et moi, pas à la même heure",
+    "texte": "toi c'est l'après-midi, moi le matin et le soir. on se croise jamais dans la journée frr",
+    "type": "moment",
+    "reaction": "donc tu me réveilles le soir ? red flag ou pas"
    },
    {
-    "titre": "lofi de noël au taf",
-    "texte": "il bosse sur silent night en lofi, toi tu l'écoutes en plein décembre.",
-    "type": "singularite",
-    "base": [
-     "playlist « taf focus »",
-     "titre « Silent Night »"
-    ]
+    "titre": "On va s'embrouiller sur",
+    "texte": "Ino Casablanca c'est une marque de fabrique, pas une personnalité. \"EXTASIA\" a pas la prod que tu crois",
+    "type": "ecart",
+    "reaction": "ose me dire ça après \"NOUVO GROOVE\" en boucle"
    },
    {
-    "titre": "lanternes en focus",
-    "texte": "il bosse avec dancing under the lanterns, toi tu danses dessus en soirée.",
-    "type": "detail",
-    "base": [
-     "titre « Dancing Under The Lanterns »",
-     "artiste « Kainbeats »"
-    ]
+    "titre": "Ce que mes écoutes disent de moi",
+    "texte": "moi j'écoute un titre dix fois de suite, toi tu zappes. je mourrai sur cette colline.",
+    "type": "habitude",
+    "reaction": "tu confonds écouter en boucle et être bloqué en 2015"
+   },
+   {
+    "titre": "Le son sur lequel on va s'entendre",
+    "texte": "Safaera de Bad Bunny, ce son là on le met en soirée et personne ne peut dire non",
+    "type": "commun",
+    "reaction": "tu sais qu'on va le chanter faux ensemble"
    }
   ],
   "icebreakers": [
    {
-    "question": "tu préfères qu'on baisse la musique ou qu'on la pousse à fond au réveil ?",
-    "situation": "contraste"
+    "question": "Metro Boomin c'est un dj de hôtel de luxe, je te laisse mon avis dans les favoris.",
+    "situation": "ecart"
    },
    {
-    "question": "si je te mets battlecry de Nujabes dans le métro, ça passe ou ça casse ?",
-    "situation": "ouverture"
+    "question": "donc tu me réveilles le soir ? red flag ou pas",
+    "situation": "moment"
    },
    {
-    "question": "O Holy Night en lofi, tu la mettrais dans ta playlist dodo ou au taf ?",
-    "situation": "singularite"
+    "question": "ose me dire ça après \"NOUVO GROOVE\" en boucle",
+    "situation": "ecart"
    },
    {
-    "question": "tu serais partante pour danser sur Dancing Under The Lanterns en soirée ?",
-    "situation": "detail"
+    "question": "tu confonds écouter en boucle et être bloqué en 2015",
+    "situation": "habitude"
    },
    {
-    "question": "Torrential Knowledge pour dormir ou pour bosser, tu la mets où ?",
-    "situation": "pont"
-   },
-   {
-    "question": "si je te fais écouter Mood de Ninho, tu tiens combien de morceaux ?",
-    "situation": "contraste"
+    "question": "tu sais qu'on va le chanter faux ensemble",
+    "situation": "commun"
    }
   ],
   "cta": [
    {
     "type": "concert",
-    "texte": "Justice au zénith paris le 16 décembre, à deux c'est green flag."
+    "texte": "Odeal en concert à Berlin le 29 novembre"
    },
    {
     "type": "mix",
-    "texte": "un mix Nujabes et Mac Miller pour lancer la conversation."
+    "texte": "Un mix Hamza pour découvrir Paradise en entier"
    },
    {
     "type": "album",
-    "texte": "l'album Discovery de Daft Punk, la base commune de vos soirées."
+    "texte": "Écoute Zombie Life de Hamza, le favori de LUI_OU_ELLE"
    }
   ]
  },
  "mix": [
   {
-   "id": "1230140212",
-   "titre": "HAINE&SEX",
-   "artiste": "Gazo",
+   "id": "1080079782",
+   "titre": "Hitman Go",
+   "artiste": "Makala",
    "de": "a",
-   "playlist": "métro matin",
-   "lufs": -10.2,
-   "lra": 2.4,
-   "sub_pct": 39.8,
-   "mediums_pct": 21.4,
-   "aigus_pct": 3.8,
-   "tenue_808_s": 0.69,
-   "tempo_bpm": 148
+   "playlist": "Favorite tracks",
+   "lufs": -7.7,
+   "tempo_bpm": null
   },
   {
-   "id": "2441974865",
-   "titre": "Flashback",
-   "artiste": "Favé",
+   "id": "2239020787",
+   "titre": "Tapins & Resellers",
+   "artiste": "Kaba",
    "de": "a",
-   "playlist": "métro matin",
-   "lufs": -8.0,
-   "lra": 1.5,
-   "sub_pct": 36.3,
-   "mediums_pct": 31.4,
-   "aigus_pct": 3.3,
-   "tenue_808_s": 0.51,
-   "tempo_bpm": 144
+   "playlist": "Favorite tracks",
+   "lufs": -8,
+   "tempo_bpm": null
   },
   {
-   "id": "4077099881",
-   "titre": "La donneuse",
-   "artiste": "Lagui",
+   "id": "1102960782",
+   "titre": "Vudu",
+   "artiste": "Devito",
    "de": "a",
-   "playlist": "métro matin",
-   "lufs": -10.0,
-   "lra": 14.0,
-   "sub_pct": 67.2,
-   "mediums_pct": 13.5,
-   "aigus_pct": 1.8,
-   "tenue_808_s": 0.75,
-   "tempo_bpm": 82
-  },
-  {
-   "id": "4304492972",
-   "titre": "La Nocturne",
-   "artiste": "Tiakola",
-   "de": "a",
-   "playlist": "métro matin",
-   "lufs": -9.6,
-   "lra": 1.2,
-   "sub_pct": 36.0,
-   "mediums_pct": 34.9,
-   "aigus_pct": 2.8,
-   "tenue_808_s": 0.51,
-   "tempo_bpm": 80
-  },
-  {
-   "id": "4304492892",
-   "titre": "Cœur De Pirate",
-   "artiste": "Tiakola",
-   "de": "a",
-   "playlist": "métro matin",
-   "lufs": -8.7,
-   "lra": 2.4,
-   "sub_pct": 48.9,
-   "mediums_pct": 26.1,
-   "aigus_pct": 1.1,
-   "tenue_808_s": 0.89,
-   "tempo_bpm": 144
-  },
-  {
-   "id": "4304492902",
-   "titre": "Sans toi",
-   "artiste": "Tiakola",
-   "de": "a",
-   "playlist": "métro matin",
-   "lufs": -9.1,
-   "lra": 1.9,
-   "sub_pct": 19.1,
-   "mediums_pct": 50.5,
-   "aigus_pct": 4.7,
-   "tenue_808_s": 1.53,
-   "tempo_bpm": 72
-  },
-  {
-   "id": "4412521371",
-   "titre": "OCÉAN DE PROBLÈMES",
-   "artiste": "Ninho",
-   "de": "a",
-   "playlist": "sport",
-   "lufs": -8.8,
-   "lra": 1.3,
-   "sub_pct": 40.0,
-   "mediums_pct": 31.3,
-   "aigus_pct": 3.3,
-   "tenue_808_s": 0.1,
-   "tempo_bpm": 72
-  },
-  {
-   "id": "652380172",
-   "titre": "La vie qu'on mène",
-   "artiste": "Ninho",
-   "de": "a",
-   "playlist": "sport",
-   "lufs": -8.2,
-   "lra": 1.2,
-   "sub_pct": 34.4,
-   "mediums_pct": 39.6,
-   "aigus_pct": 3.4,
-   "tenue_808_s": 0.97,
-   "tempo_bpm": 115
-  },
-  {
-   "id": "132929042",
-   "titre": "Dis-moi que tu m'aimes",
-   "artiste": "Ninho",
-   "de": "a",
-   "playlist": "sport",
-   "lufs": -10.0,
-   "lra": 1.5,
-   "sub_pct": 29.5,
-   "mediums_pct": 51.0,
-   "aigus_pct": 2.2,
-   "tenue_808_s": 0.22,
-   "tempo_bpm": 72
-  },
-  {
-   "id": "1572268822",
-   "titre": "Mood",
-   "artiste": "Ninho",
-   "de": "a",
-   "playlist": "sport",
-   "lufs": -8.7,
-   "lra": 1.1,
-   "sub_pct": 58.2,
-   "mediums_pct": 21.6,
-   "aigus_pct": 1.3,
-   "tenue_808_s": 0.0,
-   "tempo_bpm": 91
-  },
-  {
-   "id": "3313220951",
-   "titre": "Jalouse",
-   "artiste": "Werenoi",
-   "de": "a",
-   "playlist": "sport",
-   "lufs": -8.7,
-   "lra": 2.7,
-   "sub_pct": 51.3,
-   "mediums_pct": 19.8,
-   "aigus_pct": 2.4,
-   "tenue_808_s": 0.12,
-   "tempo_bpm": 74
-  },
-  {
-   "id": "1466239552",
-   "titre": "Scarface",
-   "artiste": "Werenoi",
-   "de": "a",
-   "playlist": "sport",
-   "lufs": -10.2,
-   "lra": 4.4,
-   "sub_pct": 62.6,
-   "mediums_pct": 16.2,
-   "aigus_pct": 2.3,
-   "tenue_808_s": 0.34,
-   "tempo_bpm": 72
-  },
-  {
-   "id": "659775222",
-   "titre": "Binaural Beats Rain Music For Sleep",
-   "artiste": "Alpha Brain Waves",
-   "de": "a",
-   "playlist": "asmr dodo",
-   "lufs": -24.8,
-   "lra": 8.5,
-   "sub_pct": 11.0,
-   "mediums_pct": 6.7,
-   "aigus_pct": 0.1,
-   "tenue_808_s": 0.7,
-   "tempo_bpm": 88
-  },
-  {
-   "id": "3173878091",
-   "titre": "Severe Weather Conditions",
-   "artiste": "ASMR Rain Sounds",
-   "de": "a",
-   "playlist": "asmr dodo",
-   "lufs": -25.5,
-   "lra": 2.1,
-   "sub_pct": 0.1,
-   "mediums_pct": 50.8,
-   "aigus_pct": 7.7,
-   "tenue_808_s": 0.09,
-   "tempo_bpm": 73
-  },
-  {
-   "id": "677870662",
-   "titre": "Sleep Music With ASMR Rain Sounds For Relaxation",
-   "artiste": "Deep Sleep Music Experience",
-   "de": "a",
-   "playlist": "asmr dodo",
-   "lufs": -22.9,
-   "lra": 1.7,
-   "sub_pct": 2.2,
-   "mediums_pct": 36.8,
-   "aigus_pct": 0.3,
-   "tenue_808_s": 0.0,
-   "tempo_bpm": 78
-  },
-  {
-   "id": "2280944697",
-   "titre": "Torrential Knowledge",
-   "artiste": "ASMR Rain Sounds",
-   "de": "a",
-   "playlist": "asmr dodo",
-   "lufs": -28.1,
-   "lra": 3.9,
-   "sub_pct": 10.4,
-   "mediums_pct": 67.0,
-   "aigus_pct": 2.4,
-   "tenue_808_s": 1.11,
-   "tempo_bpm": 140
-  },
-  {
-   "id": "2757778921",
-   "titre": "Ambient Birds Sounds, Pt. 2688 (Ambient Soundscapes with Birds Sounds to Relax)",
-   "artiste": "Sleep Ambience",
-   "de": "a",
-   "playlist": "asmr dodo",
-   "lufs": -17.2,
-   "lra": 6.5,
-   "sub_pct": 1.4,
-   "mediums_pct": 24.6,
-   "aigus_pct": 0.0,
-   "tenue_808_s": 0.0,
-   "tempo_bpm": 178
-  },
-  {
-   "id": "2757778361",
-   "titre": "Ambient Birds Sounds, Pt. 2701 (Ambient Soundscapes with Birds Sounds to Relax)",
-   "artiste": "Sleep Sounds",
-   "de": "a",
-   "playlist": "asmr dodo",
-   "lufs": -19.6,
-   "lra": 4.4,
-   "sub_pct": 7.7,
-   "mediums_pct": 18.8,
-   "aigus_pct": 0.0,
-   "tenue_808_s": 1.2,
-   "tempo_bpm": 80
-  },
-  {
-   "id": "576851212",
-   "titre": "La dot",
-   "artiste": "Aya Nakamura",
-   "de": "a",
-   "playlist": "soirée chez moi",
-   "lufs": -9.0,
-   "lra": 3.3,
-   "sub_pct": 38.3,
-   "mediums_pct": 37.4,
-   "aigus_pct": 2.2,
-   "tenue_808_s": 0.21,
-   "tempo_bpm": 110
-  },
-  {
-   "id": "576851242",
-   "titre": "Copines",
-   "artiste": "Aya Nakamura",
-   "de": "a",
-   "playlist": "soirée chez moi",
-   "lufs": -7.8,
-   "lra": 2.8,
-   "sub_pct": 35.5,
-   "mediums_pct": 40.7,
-   "aigus_pct": 1.9,
-   "tenue_808_s": 0.0,
-   "tempo_bpm": 91
-  },
-  {
-   "id": "3995047821",
-   "titre": "Sexy Nana",
-   "artiste": "Aya Nakamura",
-   "de": "a",
-   "playlist": "soirée chez moi",
+   "playlist": "Favorite tracks",
    "lufs": -8.3,
-   "lra": 2.0,
-   "sub_pct": 51.4,
-   "mediums_pct": 13.0,
-   "aigus_pct": 4.9,
-   "tenue_808_s": 0.74,
+   "tempo_bpm": null
+  },
+  {
+   "id": "974095012",
+   "titre": "Soke",
+   "artiste": "Burna Boy",
+   "de": "a",
+   "playlist": "Favorite tracks",
+   "lufs": -4.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1755868237",
+   "titre": "In My Bed",
+   "artiste": "Wizkid",
+   "de": "a",
+   "playlist": "Favorite tracks",
+   "lufs": -7.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1755868227",
+   "titre": "Show You the Money",
+   "artiste": "Wizkid",
+   "de": "a",
+   "playlist": "Favorite tracks",
+   "lufs": -10,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2328466375",
+   "titre": "FIREGUN",
+   "artiste": "ODUMODUBLVCK",
+   "de": "a",
+   "playlist": "Favorite tracks",
+   "lufs": -5.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1682797477",
+   "titre": "Playboy",
+   "artiste": "Fireboy DML",
+   "de": "a",
+   "playlist": "Favorite tracks",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2487239361",
+   "titre": "Can't Play Myself (A Tribute To Amy)",
+   "artiste": "Skepta",
+   "de": "a",
+   "playlist": "Favorite tracks",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2095880217",
+   "titre": "GTB",
+   "artiste": "JEY BROWNIE",
+   "de": "a",
+   "playlist": "Favorite tracks",
+   "lufs": -8.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2422127615",
+   "titre": "Bad Vibes",
+   "artiste": "JEY BROWNIE",
+   "de": "a",
+   "playlist": "Favorite tracks",
+   "lufs": -7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "138620513",
+   "titre": "Olha a Explosão",
+   "artiste": "Mc Kevinho",
+   "de": "a",
+   "playlist": "Mamacita",
+   "lufs": -9.9,
+   "tempo_bpm": 180
+  },
+  {
+   "id": "78316091",
+   "titre": "Yo Voy",
+   "artiste": "Zion & Lennox",
+   "de": "a",
+   "playlist": "Mamacita",
+   "lufs": -9.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1563415232",
+   "titre": "¿Y Eso?",
+   "artiste": "Rauw Alejandro",
+   "de": "a",
+   "playlist": "Mamacita",
+   "lufs": -10.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1813834327",
+   "titre": "ACTITUD",
+   "artiste": "LA COYA",
+   "de": "a",
+   "playlist": "Mamacita",
+   "lufs": -7.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "734393362",
+   "titre": "Adicto",
+   "artiste": "Tainy",
+   "de": "a",
+   "playlist": "Mamacita",
+   "lufs": -9.7,
+   "tempo_bpm": 160
+  },
+  {
+   "id": "1412071172",
+   "titre": "AM Remix",
+   "artiste": "Nio Garcia",
+   "de": "a",
+   "playlist": "Mamacita",
+   "lufs": -9.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "598759932",
+   "titre": "Amanece",
+   "artiste": "Anuel AA",
+   "de": "a",
+   "playlist": "Mamacita",
+   "lufs": -9,
+   "tempo_bpm": 188
+  },
+  {
+   "id": "1885255727",
+   "titre": "A I O",
+   "artiste": "ANGEL DIOR",
+   "de": "a",
+   "playlist": "Mamacita",
+   "lufs": -11.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1685337607",
+   "titre": "BIZCOCHITO",
+   "artiste": "ROSALÍA",
+   "de": "a",
+   "playlist": "Reggaeton Elsa",
+   "lufs": -9.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "438850292",
+   "titre": "Bum Bum Tam Tam",
+   "artiste": "MC Fioti",
+   "de": "a",
+   "playlist": "Reggaeton Elsa",
+   "lufs": -9.1,
+   "tempo_bpm": 132
+  },
+  {
+   "id": "1894841847",
+   "titre": "Te Boté",
+   "artiste": "Casper, Darell, Ozuna",
+   "de": "a",
+   "playlist": "Reggaeton Elsa",
+   "lufs": -9.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2485118",
+   "titre": "Single Ladies (Put a Ring on It)",
+   "artiste": "Beyoncé",
+   "de": "a",
+   "playlist": "Reggaeton Elsa",
+   "lufs": -8.1,
+   "tempo_bpm": 97
+  },
+  {
+   "id": "429989292",
+   "titre": "La Vida Es Un Carnaval",
+   "artiste": "Celia Cruz",
+   "de": "a",
+   "playlist": "Reggaeton Elsa",
+   "lufs": -4.8,
+   "tempo_bpm": 104
+  },
+  {
+   "id": "619949882",
+   "titre": "Con Calma",
+   "artiste": "Daddy Yankee",
+   "de": "a",
+   "playlist": "Reggaeton Elsa",
+   "lufs": -11,
+   "tempo_bpm": 188
+  },
+  {
+   "id": "118190304",
+   "titre": "Needed Me",
+   "artiste": "Rihanna",
+   "de": "a",
+   "playlist": "Reggaeton Elsa",
+   "lufs": -8,
+   "tempo_bpm": 111
+  },
+  {
+   "id": "1811481707",
+   "titre": "Quevedo: Bzrp Music Sessions, Vol. 52/66",
+   "artiste": "Bizarrap",
+   "de": "a",
+   "playlist": "Reggaeton Elsa",
+   "lufs": -10.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1724867927",
+   "titre": "Summer Love",
+   "artiste": "1da Banton",
+   "de": "a",
+   "playlist": "Afrobeats",
+   "lufs": -9.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1281566682",
+   "titre": "After OT Bop",
+   "artiste": "NSG",
+   "de": "a",
+   "playlist": "Afrobeats",
+   "lufs": -8.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2104287777",
+   "titre": "Baby",
+   "artiste": "Aya Nakamura",
+   "de": "a",
+   "playlist": "Afrobeats",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1494614812",
+   "titre": "Balance It",
+   "artiste": "Singah",
+   "de": "a",
+   "playlist": "Afrobeats",
+   "lufs": -9.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1434919532",
+   "titre": "Bloody Samaritan",
+   "artiste": "Ayra Starr",
+   "de": "a",
+   "playlist": "Afrobeats",
+   "lufs": -7.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1814473397",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Afrobeats",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1814473497",
+   "titre": "Vanilla",
+   "artiste": "Burna Boy",
+   "de": "a",
+   "playlist": "Afrobeats",
+   "lufs": -6.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1792696417",
+   "titre": "Call Me Every Day (feat. Wizkid)",
+   "artiste": "Chris Brown",
+   "de": "a",
+   "playlist": "Afrobeats",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2217716207",
+   "titre": "Midnight Prayer (feat. Key note & LK Deepstix)",
+   "artiste": "Felo Le Tee",
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": -6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2168744457",
+   "titre": "Hwiralang",
+   "artiste": "Mac lopez",
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": -3.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2381352005",
+   "titre": "Ka Valungu",
+   "artiste": "Tebza De DJ",
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": -7.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2364278285",
+   "titre": "TJEYA",
+   "artiste": "The Lowkeys",
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": -5.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1566220332",
+   "titre": "Halala (feat. Mellow & Sleazy)",
+   "artiste": "Mr JazziQ",
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": -5.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1877130257",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2291264915",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "884169962",
+   "titre": "4K",
+   "artiste": "El Alfa",
+   "de": "a",
+   "playlist": "Dembow",
+   "lufs": -9.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "954246052",
+   "titre": "Besalo",
+   "artiste": "El Alfa",
+   "de": "a",
+   "playlist": "Dembow",
+   "lufs": -10.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1796293237",
+   "titre": "Chu Chu Pamela",
+   "artiste": "El Alfa",
+   "de": "a",
+   "playlist": "Dembow",
+   "lufs": -10.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1659828752",
+   "titre": "Culo Chapa (feat. La Perversa, Quimico Ultra Mega & Haraca Kiko)",
+   "artiste": "Malu Trevejo",
+   "de": "a",
+   "playlist": "Dembow",
+   "lufs": -10.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2024454967",
+   "titre": "Del Kilo",
+   "artiste": "Anuel AA",
+   "de": "a",
+   "playlist": "Dembow",
+   "lufs": -8.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1841999507",
+   "titre": "DESPECHÁ",
+   "artiste": "ROSALÍA",
+   "de": "a",
+   "playlist": "Dembow",
+   "lufs": -9.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2144480517",
+   "titre": "TAMO EN NOTA",
+   "artiste": "Rauw Alejandro",
+   "de": "a",
+   "playlist": "Dembow",
+   "lufs": -11.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "140333739",
+   "titre": "Play Tune (So so So) [Radio Edit]",
+   "artiste": "Macka Diamond & Dj Coss",
+   "de": "a",
+   "playlist": "Dancehall",
+   "lufs": -8,
    "tempo_bpm": 99
   },
   {
-   "id": "397141352",
-   "titre": "Réponds",
-   "artiste": "Aya Nakamura",
+   "id": "2076859397",
+   "titre": "Amapiano Breakfast",
+   "artiste": "Voltage Of Hype",
    "de": "a",
-   "playlist": "soirée chez moi",
-   "lufs": -8.5,
-   "lra": 1.7,
-   "sub_pct": 53.2,
-   "mediums_pct": 17.8,
-   "aigus_pct": 2.8,
-   "tenue_808_s": 0.0,
-   "tempo_bpm": 86
-  },
-  {
-   "id": "3234255541",
-   "titre": "J'ai zayé",
-   "artiste": "Dadju",
-   "de": "a",
-   "playlist": "soirée chez moi",
+   "playlist": "Amapiano",
    "lufs": -7.9,
-   "lra": 1.3,
-   "sub_pct": 61.5,
-   "mediums_pct": 22.9,
-   "aigus_pct": 1.3,
-   "tenue_808_s": 0.0,
-   "tempo_bpm": 123
+   "tempo_bpm": null
   },
   {
-   "id": "1159574062",
-   "titre": "Comme toi",
-   "artiste": "Tayc",
+   "id": "1550009662",
+   "titre": "Asibe Happy",
+   "artiste": "Kabza De Small",
    "de": "a",
-   "playlist": "soirée chez moi",
-   "lufs": -11.9,
-   "lra": 6.3,
-   "sub_pct": 33.9,
-   "mediums_pct": 37.4,
-   "aigus_pct": 0.8,
-   "tenue_808_s": 0.93,
+   "playlist": "Amapiano",
+   "lufs": -2.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "966483662",
+   "titre": "Bambelela",
+   "artiste": "CaltonicSA",
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": -6.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1843671147",
+   "titre": "BKBN (Amapiano)",
+   "artiste": "Biinato Júnior",
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": -5.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1352229022",
+   "titre": "French Kiss",
+   "artiste": "DBN Gogo",
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": 0,
+   "tempo_bpm": null
+  },
+  {
+   "id": "118190296",
+   "titre": "Kiss It Better",
+   "artiste": "Rihanna",
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": -10.4,
+   "tempo_bpm": 95
+  },
+  {
+   "id": "1465801952",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Amapiano",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1794963407",
+   "titre": "10'",
+   "artiste": "Laylow",
+   "de": "a",
+   "playlist": "Dancehall x",
+   "lufs": 4.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "362632151",
+   "titre": "16 Shots",
+   "artiste": "Stefflon Don",
+   "de": "a",
+   "playlist": "Dancehall x",
+   "lufs": -8.7,
+   "tempo_bpm": 190
+  },
+  {
+   "id": "95370522",
+   "titre": "Ama-Rulah",
+   "artiste": "Roberto",
+   "de": "a",
+   "playlist": "Dancehall x",
+   "lufs": -11.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "6706979",
+   "titre": "Bend Over",
+   "artiste": "RDX",
+   "de": "a",
+   "playlist": "Dancehall x",
+   "lufs": -8.9,
+   "tempo_bpm": 113
+  },
+  {
+   "id": "1621083672",
+   "titre": "Body Roll",
+   "artiste": "Miazz",
+   "de": "a",
+   "playlist": "Dancehall x",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "949952972",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Dancehall x",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1224655922",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Dancehall x",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "42855631",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Dancehall x",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "440092662",
+   "titre": "Vai malandra (feat. Tropkillaz & DJ Yuri Martins)",
+   "artiste": "Anitta",
+   "de": "a",
+   "playlist": "Reggaeton Commercial",
+   "lufs": -8.6,
+   "tempo_bpm": 130
+  },
+  {
+   "id": "1451598462",
+   "titre": "Volví",
+   "artiste": "Aventura",
+   "de": "a",
+   "playlist": "Reggaeton Commercial",
+   "lufs": -9.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "565423972",
+   "titre": "MIA (feat. Drake)",
+   "artiste": "Bad Bunny",
+   "de": "a",
+   "playlist": "Reggaeton Commercial",
+   "lufs": -9.3,
+   "tempo_bpm": 97
+  },
+  {
+   "id": "889550892",
+   "titre": "Yo Perreo Sola",
+   "artiste": "Bad Bunny",
+   "de": "a",
+   "playlist": "Reggaeton Commercial",
+   "lufs": -10.4,
+   "tempo_bpm": 97
+  },
+  {
+   "id": "1508223172",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Reggaeton Commercial",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "449200642",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Reggaeton Commercial",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "825112142",
+   "titre": "Que Calor (with J Balvin & El Alfa)",
+   "artiste": "Major Lazer",
+   "de": "a",
+   "playlist": "Reggaeton Commercial",
+   "lufs": -9.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "392771862",
+   "titre": "Dile Que Tu Me Quieres",
+   "artiste": "Ozuna",
+   "de": "a",
+   "playlist": "Reggaeton Commercial",
+   "lufs": -9,
+   "tempo_bpm": 176
+  },
+  {
+   "id": "364957401",
+   "titre": "Chantaje (feat. Maluma)",
+   "artiste": "Shakira",
+   "de": "a",
+   "playlist": "Reggaeton Commercial",
+   "lufs": -11.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2058912567",
+   "titre": "Tratar Bem",
+   "artiste": "Anselmo Ralph",
+   "de": "a",
+   "playlist": "Mamacita Niche",
+   "lufs": -7.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "742777612",
+   "titre": "Ron (Remix)",
+   "artiste": "Feid",
+   "de": "a",
+   "playlist": "Mamacita Niche",
+   "lufs": -7.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2164743217",
+   "titre": "La Bebe (Remix)",
+   "artiste": "Yng Lvcas",
+   "de": "a",
+   "playlist": "Mamacita Niche",
+   "lufs": -7.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "754976672",
+   "titre": "NA ONDA DA BABYLON",
+   "artiste": "BADSISTA",
+   "de": "a",
+   "playlist": "Mamacita Niche",
+   "lufs": -8.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2135184247",
+   "titre": "Chulo",
+   "artiste": "Bad Gyal",
+   "de": "a",
+   "playlist": "Mamacita Niche",
+   "lufs": -10,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1867877487",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Mamacita Niche",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2216510797",
+   "titre": "CLASSY 101",
+   "artiste": "Feid",
+   "de": "a",
+   "playlist": "Mamacita Niche",
+   "lufs": -8.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1675605237",
+   "titre": "Dime En Quien",
+   "artiste": "RMAND",
+   "de": "a",
+   "playlist": "Mamacita Niche",
+   "lufs": -2.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "12000067",
+   "titre": "Bailando por Ahi",
+   "artiste": "Juan Magán",
+   "de": "a",
+   "playlist": "Oldschool Reggaeton",
+   "lufs": -10.8,
+   "tempo_bpm": 130
+  },
+  {
+   "id": "14393770",
+   "titre": "Bailando Por El Mundo (feat. Pitbull & El Cata) (English Version. Victor Magan Remix)",
+   "artiste": "Juan Magán",
+   "de": "a",
+   "playlist": "Oldschool Reggaeton",
+   "lufs": -9,
+   "tempo_bpm": 130
+  },
+  {
+   "id": "557093",
+   "titre": "Suavemente",
+   "artiste": "Elvis Crespo",
+   "de": "a",
+   "playlist": "Oldschool Reggaeton",
+   "lufs": -10.3,
+   "tempo_bpm": 124
+  },
+  {
+   "id": "557092",
+   "titre": "Tu Sonrisa",
+   "artiste": "Elvis Crespo",
+   "de": "a",
+   "playlist": "Oldschool Reggaeton",
+   "lufs": -10.2,
+   "tempo_bpm": 129
+  },
+  {
+   "id": "457086912",
+   "titre": "1, 2, 3 (feat. Jason Derulo & De La Ghetto)",
+   "artiste": "Sofia Reyes",
+   "de": "a",
+   "playlist": "Elsa Reggaeton",
+   "lufs": -10.2,
+   "tempo_bpm": 95
+  },
+  {
+   "id": "79589184",
+   "titre": "Addicted to You",
+   "artiste": "Shakira",
+   "de": "a",
+   "playlist": "Elsa Reggaeton",
+   "lufs": -7.8,
+   "tempo_bpm": 126
+  },
+  {
+   "id": "38776761",
+   "titre": "Algo Me Gusta De Ti",
+   "artiste": "Wisin & Yandel",
+   "de": "a",
+   "playlist": "Elsa Reggaeton",
+   "lufs": -9.7,
+   "tempo_bpm": 128
+  },
+  {
+   "id": "682602682",
+   "titre": "Amigos Con Derechos",
+   "artiste": "Reik",
+   "de": "a",
+   "playlist": "Elsa Reggaeton",
+   "lufs": -10.3,
+   "tempo_bpm": 184
+  },
+  {
+   "id": "385049431",
+   "titre": "Bella y Sensual",
+   "artiste": "Daddy Yankee",
+   "de": "a",
+   "playlist": "Elsa Reggaeton",
+   "lufs": -6.9,
+   "tempo_bpm": 180
+  },
+  {
+   "id": "889550902",
+   "titre": "Bichiyal",
+   "artiste": "Bad Bunny",
+   "de": "a",
+   "playlist": "Elsa Reggaeton",
+   "lufs": -9.3,
+   "tempo_bpm": 188
+  },
+  {
+   "id": "1119466802",
+   "titre": "Bichota (Karol G)",
+   "artiste": "Beats M",
+   "de": "a",
+   "playlist": "Elsa Reggaeton",
+   "lufs": -6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1778717497",
+   "titre": "Acabou a Água (feat. Mc Ygor Yanks)",
+   "artiste": "MC 3L",
+   "de": "a",
+   "playlist": "Baile Funk",
+   "lufs": -11.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1865507487",
+   "titre": "AQUECIMENTO DA COPA",
+   "artiste": "DJ pedro beat",
+   "de": "a",
+   "playlist": "Baile Funk",
+   "lufs": -12.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "924612162",
+   "titre": "Baile de Favela",
+   "artiste": "Mc Joao",
+   "de": "a",
+   "playlist": "Baile Funk",
+   "lufs": -8.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1008998292",
+   "titre": "Baile do Cinga do 12",
+   "artiste": "MC Gontijo",
+   "de": "a",
+   "playlist": "Baile Funk",
+   "lufs": -13.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "88871587",
+   "titre": "Bololo Hahaha",
+   "artiste": "MC Bin Laden",
+   "de": "a",
+   "playlist": "Baile Funk",
+   "lufs": -8.9,
+   "tempo_bpm": 130
+  },
+  {
+   "id": "1728182387",
+   "titre": "Jamestown Riddim",
+   "artiste": "Juls",
+   "de": "a",
+   "playlist": "New Afrobeats",
+   "lufs": -5.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2252249057",
+   "titre": "HALLELUJAH (feat. Blaqbonez)",
+   "artiste": "CKay",
+   "de": "a",
+   "playlist": "New Afrobeats",
+   "lufs": -7.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2199031407",
+   "titre": "Nanny Riddim",
+   "artiste": "Juls",
+   "de": "a",
+   "playlist": "New Afrobeats",
+   "lufs": -8.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1240110152",
+   "titre": "Verde",
+   "artiste": "VHOOR",
+   "de": "a",
+   "playlist": "New Afrobeats",
+   "lufs": -8.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2225286057",
+   "titre": "Ilha dos Bruxos",
+   "artiste": "DJ Danifox",
+   "de": "a",
+   "playlist": "New Afrobeats",
+   "lufs": -6.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2225286067",
+   "titre": "Parça",
+   "artiste": "DJ Danifox",
+   "de": "a",
+   "playlist": "New Afrobeats",
+   "lufs": -8.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2225286077",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "New Afrobeats",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2225286097",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "New Afrobeats",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "704071482",
+   "titre": "Chan Chan",
+   "artiste": "Buena Vista Social Club",
+   "de": "a",
+   "playlist": "cuba",
+   "lufs": -6,
+   "tempo_bpm": 166
+  },
+  {
+   "id": "704071522",
+   "titre": "Dos Gardenias",
+   "artiste": "Buena Vista Social Club",
+   "de": "a",
+   "playlist": "cuba",
+   "lufs": -1.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "704071552",
+   "titre": "El Carretero",
+   "artiste": "Buena Vista Social Club",
+   "de": "a",
+   "playlist": "cuba",
+   "lufs": -1.4,
+   "tempo_bpm": 169
+  },
+  {
+   "id": "12088580",
+   "titre": "Val' Carretero",
+   "artiste": "Ernest \"Chico\" Alvarez",
+   "de": "a",
+   "playlist": "cuba",
+   "lufs": -5.9,
+   "tempo_bpm": 126
+  },
+  {
+   "id": "227528",
+   "titre": "Safiatou",
+   "artiste": "Mama Sissoko",
+   "de": "a",
+   "playlist": "cuba",
+   "lufs": -1.9,
+   "tempo_bpm": 126
+  },
+  {
+   "id": "12084627",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "cuba",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1919886327",
+   "titre": "Baguy (Dynamite Riddim)",
+   "artiste": "Umpa",
+   "de": "a",
+   "playlist": "new musique",
+   "lufs": -7.4,
+   "tempo_bpm": 110
+  },
+  {
+   "id": "2275662047",
+   "titre": "Souvenirs",
+   "artiste": "Vacra",
+   "de": "a",
+   "playlist": "new musique",
+   "lufs": -9.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1386753452",
+   "titre": "F.M.E",
+   "artiste": "Nemir",
+   "de": "a",
+   "playlist": "new musique",
+   "lufs": -7.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "672290892",
+   "titre": "Bullet From A Gun",
+   "artiste": "Skepta",
+   "de": "a",
+   "playlist": "new musique",
+   "lufs": -7.9,
+   "tempo_bpm": 135
+  },
+  {
+   "id": "2044212417",
+   "titre": "SL",
+   "artiste": "Fally Ipupa",
+   "de": "a",
+   "playlist": "new musique",
+   "lufs": -9.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2233096607",
+   "titre": "Mnike (feat. DJ Maphorisa, Nandipha808, Ceeka RSA & Tyron Dee)",
+   "artiste": "Tyler ICU",
+   "de": "a",
+   "playlist": "new musique",
+   "lufs": -7.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2266870217",
+   "titre": "Body",
+   "artiste": "Naira Marley",
+   "de": "a",
+   "playlist": "new musique",
+   "lufs": -9.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "359920851",
+   "titre": "Big Tune a Drop",
+   "artiste": "Toddla T",
+   "de": "a",
+   "playlist": "Wisdom",
+   "lufs": -9.3,
+   "tempo_bpm": 127
+  },
+  {
+   "id": "1130504372",
+   "titre": "Ngomso",
+   "artiste": "Stiff Pap",
+   "de": "a",
+   "playlist": "Wisdom",
+   "lufs": -9.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2237212037",
+   "titre": "Amapiano Cruise",
+   "artiste": "DJ Kingblaze",
+   "de": "a",
+   "playlist": "Wisdom",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "3152879",
+   "titre": "Bring Me Your Cup",
+   "artiste": "UB40",
+   "de": "a",
+   "playlist": "Wisdom",
+   "lufs": -1.7,
+   "tempo_bpm": 150
+  },
+  {
+   "id": "2005128927",
+   "titre": "Asiwaju",
+   "artiste": "Ruger",
+   "de": "a",
+   "playlist": "Wisdom",
+   "lufs": -8.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2111803287",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Wisdom",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1842063557",
+   "titre": "HEATED",
+   "artiste": "Beyoncé",
+   "de": "a",
+   "playlist": "Wisdom",
+   "lufs": -8.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1733702987",
+   "titre": "Buga (Lo Lo Lo)",
+   "artiste": "Kizz Daniel",
+   "de": "a",
+   "playlist": "Wisdom",
+   "lufs": -8.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "540175",
+   "titre": "...Baby One More Time",
+   "artiste": "Britney Spears",
+   "de": "a",
+   "playlist": "Pop",
+   "lufs": -7.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "3133738",
+   "titre": "Wannabe",
+   "artiste": "Spice Girls",
+   "de": "a",
+   "playlist": "Pop",
+   "lufs": -8.3,
+   "tempo_bpm": 110
+  },
+  {
+   "id": "6907156",
+   "titre": "Freed From Desire",
+   "artiste": "Gala",
+   "de": "a",
+   "playlist": "Pop",
+   "lufs": -7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1075781",
+   "titre": "No Scrubs",
+   "artiste": "TLC",
+   "de": "a",
+   "playlist": "Pop",
+   "lufs": -8.3,
+   "tempo_bpm": 93
+  },
+  {
+   "id": "869548",
+   "titre": "Killing Me Softly With His Song",
+   "artiste": "Fugees",
+   "de": "a",
+   "playlist": "Pop",
+   "lufs": -4.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "3129775",
+   "titre": "Around the World",
+   "artiste": "Daft Punk",
+   "de": "a",
+   "playlist": "Pop",
+   "lufs": -6.8,
+   "tempo_bpm": 121
+  },
+  {
+   "id": "1939641337",
+   "titre": "Got 'Til It's Gone",
+   "artiste": "Janet Jackson",
+   "de": "a",
+   "playlist": "Pop",
+   "lufs": -5.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "139102925",
+   "titre": "Untitled (How Does It Feel)",
+   "artiste": "D'Angelo",
+   "de": "a",
+   "playlist": "Pop",
+   "lufs": -6.2,
+   "tempo_bpm": 113
+  },
+  {
+   "id": "139103999",
+   "titre": "Brown Sugar",
+   "artiste": "D'Angelo",
+   "de": "a",
+   "playlist": "Pop",
+   "lufs": -5.9,
    "tempo_bpm": 83
   },
   {
-   "id": "67238735",
-   "titre": "Get Lucky (feat. Pharrell Williams and Nile Rodgers)",
-   "artiste": "Daft Punk",
+   "id": "13129211",
+   "titre": null,
+   "artiste": null,
    "de": "a",
-   "playlist": "daft punk forever",
-   "lufs": -10.4,
-   "lra": 1.5,
-   "sub_pct": 49.6,
-   "mediums_pct": 27.6,
-   "aigus_pct": 1.4,
-   "tenue_808_s": 0.49,
-   "tempo_bpm": 115
+   "playlist": "Pop",
+   "lufs": null,
+   "tempo_bpm": null
   },
   {
-   "id": "66609426",
-   "titre": "Get Lucky (Radio Edit - feat. Pharrell Williams and Nile Rodgers)",
-   "artiste": "Daft Punk",
+   "id": "13129197",
+   "titre": "Don't Stop 'Til You Get Enough (2003 Edit)",
+   "artiste": "Michael Jackson",
    "de": "a",
-   "playlist": "daft punk forever",
-   "lufs": -11.1,
-   "lra": 1.6,
-   "sub_pct": 55.8,
-   "mediums_pct": 19.1,
-   "aigus_pct": 1.2,
-   "tenue_808_s": 0.22,
-   "tempo_bpm": 115
+   "playlist": "Pop",
+   "lufs": -8.8,
+   "tempo_bpm": 119
   },
   {
-   "id": "67238732",
-   "titre": "Instant Crush (feat. Julian Casablancas)",
-   "artiste": "Daft Punk",
+   "id": "2327829705",
+   "titre": "Ngonde",
+   "artiste": "Banga",
    "de": "a",
-   "playlist": "daft punk forever",
-   "lufs": -12.1,
-   "lra": 1.0,
-   "sub_pct": 49.7,
-   "mediums_pct": 17.1,
-   "aigus_pct": 1.4,
-   "tenue_808_s": 0.2,
-   "tempo_bpm": 110
+   "playlist": "Afro electro sound",
+   "lufs": -2.2,
+   "tempo_bpm": null
   },
   {
-   "id": "3135555",
-   "titre": "Digital Love",
-   "artiste": "Daft Punk",
+   "id": "2327829685",
+   "titre": "Nzinga",
+   "artiste": "Banga",
    "de": "a",
-   "playlist": "daft punk forever",
-   "lufs": -13.4,
-   "lra": 1.2,
-   "sub_pct": 1.6,
-   "mediums_pct": 75.7,
-   "aigus_pct": 2.2,
-   "tenue_808_s": 0.12,
-   "tempo_bpm": 126
+   "playlist": "Afro electro sound",
+   "lufs": -7.2,
+   "tempo_bpm": null
   },
   {
-   "id": "3129772",
-   "titre": "Da Funk",
-   "artiste": "Daft Punk",
+   "id": "1495317682",
+   "titre": "Raptor",
+   "artiste": "DJ LAG",
    "de": "a",
-   "playlist": "daft punk forever",
-   "lufs": -11.1,
-   "lra": 1.1,
-   "sub_pct": 34.9,
-   "mediums_pct": 13.0,
-   "aigus_pct": 3.3,
-   "tenue_808_s": 0.0,
-   "tempo_bpm": 112
-  },
-  {
-   "id": "3135553",
-   "titre": "One More Time",
-   "artiste": "Daft Punk",
-   "de": "a",
-   "playlist": "daft punk forever",
-   "lufs": -11.8,
-   "lra": 5.0,
-   "sub_pct": 39.9,
-   "mediums_pct": 19.4,
-   "aigus_pct": 4.0,
-   "tenue_808_s": 0.19,
-   "tempo_bpm": 123
-  },
-  {
-   "id": "4029562151",
-   "titre": "Master Sorin (Tibeauthetraveler Remix)",
-   "artiste": "LoFi GiRL",
-   "de": "b",
-   "playlist": "taf focus",
-   "lufs": -12.9,
-   "lra": 8.3,
-   "sub_pct": 60.7,
-   "mediums_pct": 24.9,
-   "aigus_pct": 0.6,
-   "tenue_808_s": 2.01,
-   "tempo_bpm": 72
-  },
-  {
-   "id": "4029770991",
-   "titre": "Silent Night",
-   "artiste": "Hoogway",
-   "de": "b",
-   "playlist": "taf focus",
-   "lufs": -13.4,
-   "lra": 4.9,
-   "sub_pct": 32.0,
-   "mediums_pct": 30.9,
-   "aigus_pct": 0.0,
-   "tenue_808_s": 1.43,
-   "tempo_bpm": 80
-  },
-  {
-   "id": "4029770951",
-   "titre": "O Holy Night",
-   "artiste": "Dontcry",
-   "de": "b",
-   "playlist": "taf focus",
-   "lufs": -13.3,
-   "lra": 5.7,
-   "sub_pct": 33.9,
-   "mediums_pct": 26.0,
-   "aigus_pct": 0.0,
-   "tenue_808_s": 0.09,
-   "tempo_bpm": 126
-  },
-  {
-   "id": "3823408481",
-   "titre": "Dancing Under The Lanterns",
-   "artiste": "Kainbeats",
-   "de": "b",
-   "playlist": "taf focus",
-   "lufs": -13.7,
-   "lra": 6.9,
-   "sub_pct": 17.7,
-   "mediums_pct": 67.0,
-   "aigus_pct": 0.0,
-   "tenue_808_s": 0.21,
-   "tempo_bpm": 148
-  },
-  {
-   "id": "2593430632",
-   "titre": "aruarian dance",
-   "artiste": "Nujabes",
-   "de": "b",
-   "playlist": "taf focus",
-   "lufs": -10.0,
-   "lra": 1.2,
-   "sub_pct": 31.0,
-   "mediums_pct": 23.8,
-   "aigus_pct": 0.3,
-   "tenue_808_s": 0.19,
-   "tempo_bpm": 133
-  },
-  {
-   "id": "2593430612",
-   "titre": "battlecry",
-   "artiste": "Nujabes",
-   "de": "b",
-   "playlist": "taf focus",
-   "lufs": -10.5,
-   "lra": 1.0,
-   "sub_pct": 30.4,
-   "mediums_pct": 30.4,
-   "aigus_pct": 0.9,
-   "tenue_808_s": 0.13,
-   "tempo_bpm": 185
-  },
-  {
-   "id": "2593814542",
-   "titre": "One Night/All Night",
-   "artiste": "Justice",
-   "de": "b",
-   "playlist": "voiture été",
+   "playlist": "Afro electro sound",
    "lufs": -9.1,
-   "lra": 3.1,
-   "sub_pct": 66.6,
-   "mediums_pct": 11.0,
-   "aigus_pct": 2.8,
-   "tenue_808_s": 0.12,
-   "tempo_bpm": 117
+   "tempo_bpm": null
   },
   {
-   "id": "4343840832",
-   "titre": "Flower In A Hurricane",
-   "artiste": "Justice",
-   "de": "b",
-   "playlist": "voiture été",
-   "lufs": -7.9,
-   "lra": 1.4,
-   "sub_pct": 61.2,
-   "mediums_pct": 17.4,
-   "aigus_pct": 1.6,
-   "tenue_808_s": 0.0,
-   "tempo_bpm": 126
+   "id": "2192575727",
+   "titre": "Champions League",
+   "artiste": "Jay Music",
+   "de": "a",
+   "playlist": "Afro electro sound",
+   "lufs": -5.4,
+   "tempo_bpm": null
   },
   {
-   "id": "3827212511",
-   "titre": "What You Want",
-   "artiste": "Angèle",
-   "de": "b",
-   "playlist": "voiture été",
-   "lufs": -8.3,
-   "lra": 2.6,
-   "sub_pct": 68.0,
-   "mediums_pct": 16.3,
-   "aigus_pct": 1.3,
-   "tenue_808_s": 0.0,
-   "tempo_bpm": 115
+   "id": "1647375472",
+   "titre": "Zula Zula (Hub Way)",
+   "artiste": "Villosoul",
+   "de": "a",
+   "playlist": "Afro electro sound",
+   "lufs": 0.5,
+   "tempo_bpm": null
   },
   {
-   "id": "67238732",
-   "titre": "Instant Crush (feat. Julian Casablancas)",
-   "artiste": "Daft Punk",
-   "de": "b",
-   "playlist": "voiture été",
-   "lufs": -12.1,
-   "lra": 1.0,
-   "sub_pct": 49.7,
-   "mediums_pct": 17.1,
-   "aigus_pct": 1.4,
-   "tenue_808_s": 0.2,
+   "id": "1993807027",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Afro electro sound",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "4674752",
+   "titre": "Pontos De Luz",
+   "artiste": "Gal Costa",
+   "de": "a",
+   "playlist": "Afro electro sound",
+   "lufs": 1.3,
    "tempo_bpm": 110
   },
   {
-   "id": "66609426",
-   "titre": "Get Lucky (Radio Edit - feat. Pharrell Williams and Nile Rodgers)",
-   "artiste": "Daft Punk",
-   "de": "b",
-   "playlist": "voiture été",
-   "lufs": -11.1,
-   "lra": 1.6,
-   "sub_pct": 55.8,
-   "mediums_pct": 19.1,
-   "aigus_pct": 1.2,
-   "tenue_808_s": 0.22,
+   "id": "2199719437",
+   "titre": "Starry Night (Edit)",
+   "artiste": "Peggy Gou",
+   "de": "a",
+   "playlist": "House",
+   "lufs": -6.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1144211152",
+   "titre": "It's Not Right (Original Mix)",
+   "artiste": "Gianni Romano",
+   "de": "a",
+   "playlist": "House",
+   "lufs": -8.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1875495647",
+   "titre": "GOOD TIMES",
+   "artiste": "Jungle",
+   "de": "a",
+   "playlist": "House",
+   "lufs": -10.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "764514442",
+   "titre": "Ti Chuong (Musumeci Supernatural Remix)",
+   "artiste": "Emmanuel Jal",
+   "de": "a",
+   "playlist": "House",
+   "lufs": -3.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1218333142",
+   "titre": "Italove",
+   "artiste": "Emmanuelle",
+   "de": "a",
+   "playlist": "House",
+   "lufs": -8.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "934057092",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "House",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "570284542",
+   "titre": "Fast & Furious",
+   "artiste": "Slimka",
+   "de": "a",
+   "playlist": "Rap fr chill",
+   "lufs": -8.1,
    "tempo_bpm": 115
   },
   {
-   "id": "67238734",
-   "titre": "Touch (feat. Paul Williams)",
-   "artiste": "Daft Punk",
-   "de": "b",
-   "playlist": "voiture été",
-   "lufs": -18.7,
-   "lra": 7.9,
-   "sub_pct": 3.9,
-   "mediums_pct": 68.6,
-   "aigus_pct": 0.5,
-   "tenue_808_s": 0.53,
-   "tempo_bpm": 185
+   "id": "1860807207",
+   "titre": "TOPAZ",
+   "artiste": "NeS",
+   "de": "a",
+   "playlist": "Rap fr chill",
+   "lufs": -5.4,
+   "tempo_bpm": null
   },
   {
-   "id": "779977442",
-   "titre": "Overnight",
-   "artiste": "Parcels",
-   "de": "b",
-   "playlist": "réveil doux",
-   "lufs": -9.5,
-   "lra": 0.9,
-   "sub_pct": 54.9,
-   "mediums_pct": 19.9,
-   "aigus_pct": 0.8,
-   "tenue_808_s": 0.12,
-   "tempo_bpm": 120
+   "id": "1401195322",
+   "titre": "Anti-Dracula",
+   "artiste": "Slimka",
+   "de": "a",
+   "playlist": "Rap fr chill",
+   "lufs": -7.4,
+   "tempo_bpm": null
   },
   {
-   "id": "3337168941",
-   "titre": "Summerinlove",
-   "artiste": "Parcels",
-   "de": "b",
-   "playlist": "réveil doux",
-   "lufs": -10.8,
-   "lra": 3.2,
-   "sub_pct": 44.4,
-   "mediums_pct": 26.5,
-   "aigus_pct": 0.5,
-   "tenue_808_s": 0.14,
-   "tempo_bpm": 98
+   "id": "2312700875",
+   "titre": "SkeeYee",
+   "artiste": "Sexyy Red",
+   "de": "a",
+   "playlist": "new hits",
+   "lufs": -10,
+   "tempo_bpm": null
   },
   {
-   "id": "565766392",
-   "titre": "Lightenup",
-   "artiste": "Parcels",
-   "de": "b",
-   "playlist": "réveil doux",
-   "lufs": -12.6,
-   "lra": 4.1,
-   "sub_pct": 54.7,
-   "mediums_pct": 27.9,
-   "aigus_pct": 0.9,
-   "tenue_808_s": 0.15,
-   "tempo_bpm": 123
+   "id": "2300275905",
+   "titre": "Pound Town 2 (feat. Nicki Minaj & Tay Keith)",
+   "artiste": "Sexyy Red",
+   "de": "a",
+   "playlist": "new hits",
+   "lufs": -8.6,
+   "tempo_bpm": null
   },
   {
-   "id": "3337168911",
-   "titre": "Yougotmefeeling",
-   "artiste": "Parcels",
-   "de": "b",
-   "playlist": "réveil doux",
+   "id": "2312700885",
+   "titre": "Hellcats SRTs",
+   "artiste": "Sexyy Red",
+   "de": "a",
+   "playlist": "new hits",
+   "lufs": -9.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2424008615",
+   "titre": "City Boys",
+   "artiste": "Burna Boy",
+   "de": "a",
+   "playlist": "new hits",
+   "lufs": -7.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2424008555",
+   "titre": "Sittin' On Top Of The World (feat. 21 Savage)",
+   "artiste": "Burna Boy",
+   "de": "a",
+   "playlist": "new hits",
    "lufs": -9.4,
-   "lra": 4.4,
-   "sub_pct": 34.2,
-   "mediums_pct": 40.3,
-   "aigus_pct": 1.0,
-   "tenue_808_s": 0.17,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2375125865",
+   "titre": "Deli",
+   "artiste": "Ice Spice",
+   "de": "a",
+   "playlist": "new hits",
+   "lufs": -9.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1759430967",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "new hits",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2182407327",
+   "titre": "UNAVAILABLE (feat. Musa Keys)",
+   "artiste": "Davido",
+   "de": "a",
+   "playlist": "new hits",
+   "lufs": -6.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2056963067",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "new hits",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2316434425",
+   "titre": "Angels in Tibet",
+   "artiste": "Amaarae",
+   "de": "a",
+   "playlist": "My favs",
+   "lufs": -8.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2169777117",
+   "titre": "Moi je bois plus d'alcool",
+   "artiste": "Natoxie",
+   "de": "a",
+   "playlist": "My favs",
+   "lufs": -6.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "890969162",
+   "titre": "Juicy",
+   "artiste": "Darkoo",
+   "de": "a",
+   "playlist": "My favs",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2288808835",
+   "titre": "Tell Me Who",
+   "artiste": "Maureen",
+   "de": "a",
+   "playlist": "My favs",
+   "lufs": -4.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2352462935",
+   "titre": "Militerian (feat. Naira Marley)",
+   "artiste": "J Hus",
+   "de": "a",
+   "playlist": "My favs",
+   "lufs": -9.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2349365745",
+   "titre": "INTOXYCATED",
+   "artiste": "Oxlade",
+   "de": "a",
+   "playlist": "My favs",
+   "lufs": -8.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2352462945",
+   "titre": "Palm Tree",
+   "artiste": "J Hus",
+   "de": "a",
+   "playlist": "My favs",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "94380356",
+   "titre": "I Love Dancehall",
+   "artiste": "Capleton",
+   "de": "a",
+   "playlist": "Jamaique",
+   "lufs": -3.6,
+   "tempo_bpm": 201
+  },
+  {
+   "id": "99456476",
+   "titre": "One Man / Moving On (Raw)",
+   "artiste": "Vybz Kartel",
+   "de": "a",
+   "playlist": "Jamaique",
+   "lufs": -9.8,
+   "tempo_bpm": 110
+  },
+  {
+   "id": "4087199",
+   "titre": "Ghetto Story",
+   "artiste": "Cham",
+   "de": "a",
+   "playlist": "Jamaique",
+   "lufs": -6.7,
+   "tempo_bpm": 164
+  },
+  {
+   "id": "63404014",
+   "titre": "Bad Man Forward",
+   "artiste": "DING DONG",
+   "de": "a",
+   "playlist": "Jamaique",
+   "lufs": -7.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "9803821",
+   "titre": "Nuh Linga",
+   "artiste": "Elephant Man",
+   "de": "a",
+   "playlist": "Jamaique",
+   "lufs": -10.6,
+   "tempo_bpm": 182
+  },
+  {
+   "id": "452054902",
+   "titre": "Virginity",
+   "artiste": "Vybz Kartel",
+   "de": "a",
+   "playlist": "Jamaique",
+   "lufs": -6.7,
+   "tempo_bpm": 174
+  },
+  {
+   "id": "63908199",
+   "titre": "Party Hard",
+   "artiste": "Donae'o",
+   "de": "a",
+   "playlist": "bp set",
+   "lufs": -7.3,
+   "tempo_bpm": 124
+  },
+  {
+   "id": "595244312",
+   "titre": "Quadradinho (Afro)",
+   "artiste": "Dj Habias",
+   "de": "a",
+   "playlist": "bp set",
+   "lufs": -9,
    "tempo_bpm": 126
   },
   {
-   "id": "141639847",
-   "titre": "Agitations tropicales",
-   "artiste": "L'Impératrice",
-   "de": "b",
-   "playlist": "réveil doux",
-   "lufs": -10.8,
-   "lra": 2.6,
-   "sub_pct": 45.7,
-   "mediums_pct": 14.0,
-   "aigus_pct": 0.9,
-   "tenue_808_s": 0.1,
-   "tempo_bpm": 115
+   "id": "455397572",
+   "titre": "Demonio",
+   "artiste": "El Bruxo",
+   "de": "a",
+   "playlist": "bp set",
+   "lufs": -11.6,
+   "tempo_bpm": null
   },
   {
-   "id": "1180108692",
-   "titre": "Hématome",
-   "artiste": "L'Impératrice",
-   "de": "b",
-   "playlist": "réveil doux",
-   "lufs": -12.2,
-   "lra": 5.6,
-   "sub_pct": 41.0,
-   "mediums_pct": 34.4,
-   "aigus_pct": 1.8,
-   "tenue_808_s": 0.24,
-   "tempo_bpm": 105
-  },
-  {
-   "id": "350055621",
-   "titre": "Dorothy",
-   "artiste": "Polo & Pan",
-   "de": "b",
-   "playlist": "pépites du mois",
-   "lufs": -10.2,
-   "lra": 2.0,
-   "sub_pct": 82.9,
-   "mediums_pct": 4.3,
-   "aigus_pct": 0.9,
-   "tenue_808_s": 0.13,
-   "tempo_bpm": 117
-  },
-  {
-   "id": "1386409872",
-   "titre": "Tunnel",
-   "artiste": "Polo & Pan",
-   "de": "b",
-   "playlist": "pépites du mois",
-   "lufs": -10.8,
-   "lra": 2.3,
-   "sub_pct": 84.0,
-   "mediums_pct": 4.7,
-   "aigus_pct": 0.6,
-   "tenue_808_s": 0.2,
-   "tempo_bpm": 120
-  },
-  {
-   "id": "979832772",
-   "titre": "Feel Good",
-   "artiste": "Polo & Pan",
-   "de": "b",
-   "playlist": "pépites du mois",
+   "id": "128398993",
+   "titre": "Mami No Like",
+   "artiste": "Donae'o",
+   "de": "a",
+   "playlist": "bp set",
    "lufs": -9.4,
-   "lra": 0.8,
-   "sub_pct": 61.3,
-   "mediums_pct": 21.0,
-   "aigus_pct": 1.4,
-   "tenue_808_s": 0.16,
-   "tempo_bpm": 96
+   "tempo_bpm": 126
   },
   {
-   "id": "1359861962",
-   "titre": "Ani Kuni (Edit)",
-   "artiste": "Polo & Pan",
-   "de": "b",
-   "playlist": "pépites du mois",
+   "id": "978258392",
+   "titre": "Tropics",
+   "artiste": "Hagan",
+   "de": "a",
+   "playlist": "bp set",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1260747462",
+   "titre": "Coming",
+   "artiste": "Naira Marley",
+   "de": "a",
+   "playlist": "bp set",
+   "lufs": -10.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "444654642",
+   "titre": "Pull Up",
+   "artiste": "TSVI",
+   "de": "a",
+   "playlist": "Ams vibe",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "116953244",
+   "titre": "Bayern",
+   "artiste": "Le Dom",
+   "de": "a",
+   "playlist": "Ams vibe",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "12806416",
+   "titre": "Instru Coupé Decalé (Bonus)",
+   "artiste": "Zaza Twins",
+   "de": "a",
+   "playlist": "Ams vibe",
+   "lufs": -10.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1086578072",
+   "titre": "Loco",
+   "artiste": "Loto Retina",
+   "de": "a",
+   "playlist": "Ams vibe",
+   "lufs": -6.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2335713515",
+   "titre": "Dem Boiz",
+   "artiste": "Sam Binga",
+   "de": "a",
+   "playlist": "Ams vibe",
+   "lufs": -9.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "672290962",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Ams vibe",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1769306257",
+   "titre": "Secret",
+   "artiste": "MadeInParis",
+   "de": "a",
+   "playlist": "Ams vibe",
    "lufs": -8.9,
-   "lra": 2.5,
-   "sub_pct": 70.5,
-   "mediums_pct": 15.0,
-   "aigus_pct": 1.1,
-   "tenue_808_s": 0.21,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2484325281",
+   "titre": "FERXXO 30",
+   "artiste": "Feid",
+   "de": "a",
+   "playlist": "NEW REGGAETON",
+   "lufs": -8.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2336600585",
+   "titre": "BABY HELLO",
+   "artiste": "Rauw Alejandro",
+   "de": "a",
+   "playlist": "NEW REGGAETON",
+   "lufs": -11.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2403815915",
+   "titre": "OKI DOKI",
+   "artiste": "KAROL G",
+   "de": "a",
+   "playlist": "NEW REGGAETON",
+   "lufs": -8.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2403816025",
+   "titre": "GATITA GANGSTER",
+   "artiste": "KAROL G",
+   "de": "a",
+   "playlist": "NEW REGGAETON",
+   "lufs": -8.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2149727237",
+   "titre": "KULIKITAKA (En Vivo)",
+   "artiste": "Toño Rosario",
+   "de": "a",
+   "playlist": "NEW REGGAETON",
+   "lufs": -3.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2454704515",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "NEW REGGAETON",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2304999015",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "NEW REGGAETON",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1882539797",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "NEW REGGAETON",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2352913975",
+   "titre": "SI TE PEGAS",
+   "artiste": "Rauw Alejandro",
+   "de": "a",
+   "playlist": "NEW REGGAETON",
+   "lufs": -10.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2471293381",
+   "titre": "UN PREVIEW",
+   "artiste": "Bad Bunny",
+   "de": "a",
+   "playlist": "NEW REGGAETON",
+   "lufs": -9.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1379102602",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "NEW REGGAETON",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2150767217",
+   "titre": "Sadio (feat. Offset)",
+   "artiste": "Hamza",
+   "de": "a",
+   "playlist": "RAP",
+   "lufs": -7.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2492986081",
+   "titre": "SAY MY GRACE",
+   "artiste": "Offset",
+   "de": "a",
+   "playlist": "RAP",
+   "lufs": -9.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2492849081",
+   "titre": "WORTH IT",
+   "artiste": "Offset",
+   "de": "a",
+   "playlist": "RAP",
+   "lufs": -8.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "79909210",
+   "titre": "New Jack City",
+   "artiste": "Ateyaba",
+   "de": "a",
+   "playlist": "RAP",
+   "lufs": -8.3,
    "tempo_bpm": 120
   },
   {
-   "id": "1844727697",
-   "titre": "Le coup d'soleil (feat. Emma Peters)",
-   "artiste": "Bon Entendeur",
-   "de": "b",
-   "playlist": "pépites du mois",
-   "lufs": -9.0,
-   "lra": 1.1,
-   "sub_pct": 56.7,
-   "mediums_pct": 16.8,
-   "aigus_pct": 1.6,
-   "tenue_808_s": 0.12,
-   "tempo_bpm": 101
+   "id": "79909216",
+   "titre": "Venus",
+   "artiste": "Ateyaba",
+   "de": "a",
+   "playlist": "RAP",
+   "lufs": -8.1,
+   "tempo_bpm": 143
   },
   {
-   "id": "2633491932",
-   "titre": "Basta Cazzate",
-   "artiste": "Bon Entendeur",
-   "de": "b",
-   "playlist": "pépites du mois",
-   "lufs": -10.7,
-   "lra": 5.7,
-   "sub_pct": 28.8,
-   "mediums_pct": 43.9,
-   "aigus_pct": 1.6,
-   "tenue_808_s": 0.28,
-   "tempo_bpm": 117
+   "id": "1986632847",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "RAP",
+   "lufs": null,
+   "tempo_bpm": null
   },
   {
-   "id": "1504133742",
-   "titre": "Yeah (bonus)",
-   "artiste": "Mac Miller",
-   "de": "b",
-   "playlist": "rap des débuts",
-   "lufs": -5.9,
-   "lra": 1.2,
-   "sub_pct": 38.2,
-   "mediums_pct": 38.1,
-   "aigus_pct": 2.9,
-   "tenue_808_s": 0.1,
-   "tempo_bpm": 99
+   "id": "1686237167",
+   "titre": "Beretta",
+   "artiste": "Guy2bezbar",
+   "de": "a",
+   "playlist": "RAP",
+   "lufs": -8.3,
+   "tempo_bpm": null
   },
   {
-   "id": "533801982",
-   "titre": "Come Back to Earth",
-   "artiste": "Mac Miller",
-   "de": "b",
-   "playlist": "rap des débuts",
-   "lufs": -8.9,
-   "lra": 2.3,
-   "sub_pct": 28.4,
-   "mediums_pct": 32.6,
-   "aigus_pct": 0.2,
-   "tenue_808_s": 0.0,
+   "id": "1686960547",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "RAP",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2455585475",
+   "titre": "46 ET DEMI",
+   "artiste": "Ikaz Boi",
+   "de": "a",
+   "playlist": "RAP",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2455585435",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "RAP",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2312477325",
+   "titre": "The Hillbillies",
+   "artiste": "Baby Keem",
+   "de": "a",
+   "playlist": "Footlocker",
+   "lufs": -9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1141065582",
+   "titre": "Drankin N Smokin",
+   "artiste": "Future",
+   "de": "a",
+   "playlist": "Footlocker",
+   "lufs": -8.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "67929157",
+   "titre": "Money Trees",
+   "artiste": "Kendrick Lamar",
+   "de": "a",
+   "playlist": "Footlocker",
+   "lufs": -8,
    "tempo_bpm": 144
   },
   {
-   "id": "533802052",
-   "titre": "Small Worlds",
-   "artiste": "Mac Miller",
-   "de": "b",
-   "playlist": "rap des débuts",
-   "lufs": -8.4,
-   "lra": 1.3,
-   "sub_pct": 26.8,
-   "mediums_pct": 31.0,
-   "aigus_pct": 0.5,
-   "tenue_808_s": 0.12,
-   "tempo_bpm": 76
+   "id": "2486117711",
+   "titre": "Rich Baby Daddy",
+   "artiste": "Drake",
+   "de": "a",
+   "playlist": "Footlocker",
+   "lufs": -10.3,
+   "tempo_bpm": null
   },
   {
-   "id": "533802042",
-   "titre": "Ladders",
-   "artiste": "Mac Miller",
-   "de": "b",
-   "playlist": "rap des débuts",
-   "lufs": -11.5,
-   "lra": 6.6,
-   "sub_pct": 50.1,
-   "mediums_pct": 19.5,
-   "aigus_pct": 1.8,
-   "tenue_808_s": 0.51,
-   "tempo_bpm": 103
+   "id": "968626592",
+   "titre": "MET GALA",
+   "artiste": "Gunna",
+   "de": "a",
+   "playlist": "Footlocker",
+   "lufs": -7,
+   "tempo_bpm": null
   },
   {
-   "id": "846978292",
-   "titre": "Good News",
-   "artiste": "Mac Miller",
-   "de": "b",
-   "playlist": "rap des débuts",
+   "id": "1965920237",
+   "titre": "Just Wanna Rock",
+   "artiste": "Lil Uzi Vert",
+   "de": "a",
+   "playlist": "Footlocker",
+   "lufs": -9.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1795175087",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Footlocker",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1184309",
+   "titre": "Gold Digger",
+   "artiste": "Kanye West",
+   "de": "a",
+   "playlist": "Footlocker",
+   "lufs": -10.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2339982225",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Footlocker",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "500099532",
+   "titre": "Yes Indeed",
+   "artiste": "Lil Baby",
+   "de": "a",
+   "playlist": "Footlocker",
+   "lufs": -7.7,
+   "tempo_bpm": 120
+  },
+  {
+   "id": "347376711",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "Footlocker",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "143859848",
+   "titre": "Bakel City Gang",
+   "artiste": "Booba",
+   "de": "a",
+   "playlist": "rap fr classique",
+   "lufs": -8.6,
+   "tempo_bpm": 136
+  },
+  {
+   "id": "2490888571",
+   "titre": "FLASHBACK",
+   "artiste": "Favé",
+   "de": "a",
+   "playlist": "rap fr classique",
+   "lufs": -9.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2440390415",
+   "titre": "LAISSE MOI",
+   "artiste": "KeBlack",
+   "de": "a",
+   "playlist": "radio zumba",
+   "lufs": -9.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2391246585",
+   "titre": "Petit génie",
+   "artiste": "Jungeli",
+   "de": "a",
+   "playlist": "radio zumba",
+   "lufs": -8.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2346119775",
+   "titre": "No love",
+   "artiste": "Ninho",
+   "de": "a",
+   "playlist": "radio zumba",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "69589798",
+   "titre": "Hannah Montana",
+   "artiste": "Migos",
+   "de": "a",
+   "playlist": "undercover",
+   "lufs": -10.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2387811075",
+   "titre": "Bent",
+   "artiste": "41",
+   "de": "a",
+   "playlist": "undercover",
+   "lufs": -8.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2562271422",
+   "titre": "Never Lose Me",
+   "artiste": "Flo Milli",
+   "de": "a",
+   "playlist": "undercover",
+   "lufs": -8.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "359438071",
+   "titre": "Rap Da Felicidade",
+   "artiste": "Cidinho & Doca",
+   "de": "a",
+   "playlist": "undercover",
+   "lufs": -9.7,
+   "tempo_bpm": 129
+  },
+  {
+   "id": "2599182332",
+   "titre": "Idbgnf",
+   "artiste": "kyriss77",
+   "de": "a",
+   "playlist": "undercover",
+   "lufs": -8.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "952026252",
+   "titre": "Silence",
+   "artiste": "Popcaan",
+   "de": "a",
+   "playlist": "undercover",
+   "lufs": -8.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2114746217",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "undercover",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "904314982",
+   "titre": "Guaya",
+   "artiste": "Aaar",
+   "de": "a",
+   "playlist": "On Fire",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "136922074",
+   "titre": "Fiebre (Prod. King DouDou)",
+   "artiste": "Bad Gyal",
+   "de": "a",
+   "playlist": "On Fire",
+   "lufs": -8.1,
+   "tempo_bpm": 98
+  },
+  {
+   "id": "2078488047",
+   "titre": "Cochinae (Remix)",
+   "artiste": "Julianno Sosa",
+   "de": "a",
+   "playlist": "On Fire",
+   "lufs": -9.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "136324950",
+   "titre": "Cuando Bebo",
+   "artiste": "El Super Nuevo",
+   "de": "a",
+   "playlist": "On Fire",
+   "lufs": -13.3,
+   "tempo_bpm": 117
+  },
+  {
+   "id": "1817306567",
+   "titre": "Comerciantes de Alto Riesgo",
+   "artiste": "El Habano",
+   "de": "a",
+   "playlist": "On Fire",
+   "lufs": -6.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2403815945",
+   "titre": "QLONA",
+   "artiste": "KAROL G",
+   "de": "a",
+   "playlist": "On Fire",
+   "lufs": -8.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "7653922",
+   "titre": "Moment 4 Life",
+   "artiste": "Nicki Minaj",
+   "de": "a",
+   "playlist": "la bringue",
+   "lufs": -10,
+   "tempo_bpm": 98
+  },
+  {
+   "id": "74395576",
+   "titre": "Na Na",
+   "artiste": "Trey Songz",
+   "de": "a",
+   "playlist": "la bringue",
    "lufs": -9.5,
-   "lra": 2.0,
-   "sub_pct": 50.8,
-   "mediums_pct": 17.8,
-   "aigus_pct": 0.3,
-   "tenue_808_s": 0.0,
-   "tempo_bpm": 88
+   "tempo_bpm": 97
   },
   {
-   "id": "533802022",
-   "titre": "Self Care",
-   "artiste": "Mac Miller",
+   "id": "953734",
+   "titre": "Love",
+   "artiste": "Keyshia Cole",
+   "de": "a",
+   "playlist": "la bringue",
+   "lufs": -8,
+   "tempo_bpm": 116
+  },
+  {
+   "id": "144572244",
+   "titre": "Fake Love",
+   "artiste": "Drake",
+   "de": "a",
+   "playlist": "la bringue",
+   "lufs": -6.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "5609219",
+   "titre": "Tikitak tikitak",
+   "artiste": "Zafè Chô",
+   "de": "a",
+   "playlist": "la bringue",
+   "lufs": -10.8,
+   "tempo_bpm": 144
+  },
+  {
+   "id": "7667065",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "la bringue",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1919785477",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "la bringue",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "995736662",
+   "titre": "Pump It",
+   "artiste": "DJ GBR",
+   "de": "a",
+   "playlist": "la bringue",
+   "lufs": -9.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "3113145",
+   "titre": "Confessions Nocturnes",
+   "artiste": "Diam's",
+   "de": "a",
+   "playlist": "la bringue",
+   "lufs": -8.3,
+   "tempo_bpm": 164
+  },
+  {
+   "id": "3437460",
+   "titre": "DJ",
+   "artiste": "Diam's",
+   "de": "a",
+   "playlist": "la bringue",
+   "lufs": -6.1,
+   "tempo_bpm": 123
+  },
+  {
+   "id": "2389749605",
+   "titre": "Trop parler",
+   "artiste": "Franglish",
+   "de": "a",
+   "playlist": "la bringue",
+   "lufs": -10.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2177165957",
+   "titre": "Coffee shop",
+   "artiste": "La Plaie",
+   "de": "a",
+   "playlist": "rap nv",
+   "lufs": -9.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2685133382",
+   "titre": "No cap",
+   "artiste": "MadeInParis",
+   "de": "a",
+   "playlist": "rap nv",
+   "lufs": -7.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2683465772",
+   "titre": "SOLO (feat. La Fève)",
+   "artiste": "Tiakola",
+   "de": "a",
+   "playlist": "rap nv",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "481692392",
+   "titre": "Thunderscan",
+   "artiste": "MikeQ",
+   "de": "a",
+   "playlist": "rinse",
+   "lufs": -8.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1099877232",
+   "titre": "Amagogogo",
+   "artiste": "QUE DJ",
+   "de": "a",
+   "playlist": "rinse",
+   "lufs": -3.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "770456492",
+   "titre": "Way I Feel (Original Mix)",
+   "artiste": "Diemantle",
+   "de": "a",
+   "playlist": "rinse",
+   "lufs": -8.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2632137382",
+   "titre": "Club Banger 444",
+   "artiste": "Nandipha808",
+   "de": "a",
+   "playlist": "rinse",
+   "lufs": -8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2700804442",
+   "titre": "DOOM",
+   "artiste": "Nemzzz",
+   "de": "a",
+   "playlist": "rinse",
+   "lufs": -6.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2670700502",
+   "titre": "Slide",
+   "artiste": "SadBoi",
+   "de": "a",
+   "playlist": "rinse",
+   "lufs": -6.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2699218102",
+   "titre": "Kobe Bryant (feat. Surreal Sessions)",
+   "artiste": "JAILO",
+   "de": "a",
+   "playlist": "GQOMMM",
+   "lufs": -6.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2458959545",
+   "titre": "Faki Bass",
+   "artiste": "Pro-Tee",
+   "de": "a",
+   "playlist": "GQOMMM",
+   "lufs": -6.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1566471942",
+   "titre": "Summation",
+   "artiste": "Dlala Lazz",
+   "de": "a",
+   "playlist": "GQOMMM",
+   "lufs": -7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1947472387",
+   "titre": "Stage 6",
+   "artiste": "Protée",
+   "de": "a",
+   "playlist": "GQOMMM",
+   "lufs": -9.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2192911187",
+   "titre": "Speed Point",
+   "artiste": "Afro Tech Boyz",
+   "de": "a",
+   "playlist": "GQOMMM",
+   "lufs": -3.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "140787083",
+   "titre": "Them Changes",
+   "artiste": "Thundercat",
+   "de": "a",
+   "playlist": "news favs",
+   "lufs": -9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "3112414",
+   "titre": "Right Thurr",
+   "artiste": "Chingy",
+   "de": "a",
+   "playlist": "news favs",
+   "lufs": -8.3,
+   "tempo_bpm": 185
+  },
+  {
+   "id": "3119459",
+   "titre": "That Girl",
+   "artiste": "Pharrell Williams",
+   "de": "a",
+   "playlist": "news favs",
+   "lufs": -8.9,
+   "tempo_bpm": 96
+  },
+  {
+   "id": "2641252092",
+   "titre": "KOULOUTA KATA",
+   "artiste": "JOHNSANTI",
+   "de": "a",
+   "playlist": "news favs",
+   "lufs": -5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "586125532",
+   "titre": "Bouyon énerver",
+   "artiste": "boutcha bwa",
+   "de": "a",
+   "playlist": "news favs",
+   "lufs": -8.1,
+   "tempo_bpm": 160
+  },
+  {
+   "id": "2666129342",
+   "titre": null,
+   "artiste": null,
+   "de": "a",
+   "playlist": "news favs",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2554124682",
+   "titre": "Wasted Youth",
+   "artiste": "goddard.",
+   "de": "a",
+   "playlist": "nb",
+   "lufs": -11.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1860044357",
+   "titre": "go (goddard. Remix)",
+   "artiste": "Cat Burns",
+   "de": "a",
+   "playlist": "nb",
+   "lufs": -10.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1424363782",
+   "titre": "Champagne Shots",
+   "artiste": "Sainté",
+   "de": "a",
+   "playlist": "nb",
+   "lufs": -6.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2675587232",
+   "titre": "Currency (feat. Draft Day)",
+   "artiste": "Sainté",
+   "de": "a",
+   "playlist": "nb",
+   "lufs": -7.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2675587212",
+   "titre": "Route 64",
+   "artiste": "Sainté",
+   "de": "a",
+   "playlist": "nb",
+   "lufs": -9.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2754477151",
+   "titre": "Cry No More (feat. Stormzy & Tay Keith)",
+   "artiste": "Headie One",
+   "de": "a",
+   "playlist": "nb",
+   "lufs": -10.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2778855211",
+   "titre": "MARGIELA",
+   "artiste": "BRUNI",
+   "de": "a",
+   "playlist": "nb",
+   "lufs": -8.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "2625384612",
+   "titre": "Jangrova (feat. Tribal Mark)",
+   "artiste": "Skepta",
+   "de": "a",
+   "playlist": "nb",
+   "lufs": -9.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "85126408",
+   "titre": "Béni soit ton nom",
+   "artiste": "Thomas Blanc",
    "de": "b",
-   "playlist": "rap des débuts",
+   "playlist": "GAJ-TSM",
+   "lufs": -8.6,
+   "tempo_bpm": 107
+  },
+  {
+   "id": "69189123",
+   "titre": "Mon ancre et ma voile",
+   "artiste": "Jeunesse en Mission",
+   "de": "b",
+   "playlist": "GAJ-TSM",
+   "lufs": -6,
+   "tempo_bpm": 150
+  },
+  {
+   "id": "69189104",
+   "titre": "Mon ancre et ma voile (Live)",
+   "artiste": "Louange Vivante",
+   "de": "b",
+   "playlist": "GAJ-TSM",
+   "lufs": -3.1,
+   "tempo_bpm": 151
+  },
+  {
+   "id": "16505651",
+   "titre": "Lumière du monde (Live)",
+   "artiste": "Louange Vivante",
+   "de": "b",
+   "playlist": "GAJ-TSM",
+   "lufs": -5.7,
+   "tempo_bpm": 137
+  },
+  {
+   "id": "62565877",
+   "titre": "Entre tes mains",
+   "artiste": "Meak",
+   "de": "b",
+   "playlist": "GAJ-TSM",
+   "lufs": -6.2,
+   "tempo_bpm": 180
+  },
+  {
+   "id": "78987451",
+   "titre": "Say Yes (ft. Beyoncé & Kelly Rowland)",
+   "artiste": "Michelle Williams",
+   "de": "b",
+   "playlist": "GAJ-TSM",
+   "lufs": -10.1,
+   "tempo_bpm": 120
+  },
+  {
+   "id": "79846324",
+   "titre": "Imagine Me",
+   "artiste": "Kirk Franklin",
+   "de": "b",
+   "playlist": "GAJ-TSM",
+   "lufs": -6.8,
+   "tempo_bpm": 154
+  },
+  {
+   "id": "1722282107",
+   "titre": "Los Bandidos",
+   "artiste": "Jeremiah",
+   "de": "b",
+   "playlist": "2205",
+   "lufs": -6.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1689856607",
+   "titre": "Ma Peine",
+   "artiste": "SONBEST",
+   "de": "b",
+   "playlist": "2205",
+   "lufs": -8.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1694479647",
+   "titre": "Van noir",
+   "artiste": "Kalash",
+   "de": "b",
+   "playlist": "2205",
+   "lufs": -9.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1743716817",
+   "titre": "Jäde (feat. Pbl)",
+   "artiste": "1863",
+   "de": "b",
+   "playlist": "2205",
+   "lufs": -3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1726341597",
+   "titre": "Paris to London",
+   "artiste": "8ruki",
+   "de": "b",
+   "playlist": "2205",
+   "lufs": -6.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1730909017",
+   "titre": "MAFIA",
+   "artiste": "Rounhaa",
+   "de": "b",
+   "playlist": "2205",
+   "lufs": -9.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1730908967",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2205",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1730908997",
+   "titre": "CELINE (feat. Gio)",
+   "artiste": "Rounhaa",
+   "de": "b",
+   "playlist": "2205",
+   "lufs": -10.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1730908987",
+   "titre": "LE MORT",
+   "artiste": "Rounhaa",
+   "de": "b",
+   "playlist": "2205",
+   "lufs": -9.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1750305387",
+   "titre": "Silent Hill",
+   "artiste": "Kendrick Lamar",
+   "de": "b",
+   "playlist": "2205",
+   "lufs": -7.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1750305407",
+   "titre": "Savior",
+   "artiste": "Kendrick Lamar",
+   "de": "b",
+   "playlist": "2205",
+   "lufs": -6.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1672468767",
+   "titre": "Head High - A COLORS SHOW",
+   "artiste": "Joey Bada$$",
+   "de": "b",
+   "playlist": "2204",
+   "lufs": -6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1660358562",
+   "titre": "NOT ENOUGH",
+   "artiste": "GTFO Franky",
+   "de": "b",
+   "playlist": "2204",
+   "lufs": -6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1694988747",
+   "titre": "Lavender & Red Roses (Champion Remix)",
+   "artiste": "Ibeyi",
+   "de": "b",
+   "playlist": "2204",
+   "lufs": -8.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1708457967",
+   "titre": "LONDON (feat. J. Cole)",
+   "artiste": "BIA",
+   "de": "b",
+   "playlist": "2204",
+   "lufs": -9.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1525764262",
+   "titre": "BIG DEAL (feat. Sevyn Streeter)",
+   "artiste": "BIA",
+   "de": "b",
+   "playlist": "2204",
+   "lufs": -7.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1706619597",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2204",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1175193682",
+   "titre": "CRY FOR ME",
+   "artiste": "TWICE",
+   "de": "b",
+   "playlist": "2204",
+   "lufs": -9.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1664099422",
+   "titre": "Envoie Un Message",
+   "artiste": "Imane",
+   "de": "b",
+   "playlist": "2203",
+   "lufs": -6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "443082612",
+   "titre": "Motorcycle Patches",
+   "artiste": "HUNCHO JACK",
+   "de": "b",
+   "playlist": "2203",
+   "lufs": -9.1,
+   "tempo_bpm": 163
+  },
+  {
+   "id": "1674442347",
+   "titre": "Dégaine (feat. Damso)",
+   "artiste": "Aya Nakamura",
+   "de": "b",
+   "playlist": "2203",
+   "lufs": -8.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "592185272",
+   "titre": "Swish",
+   "artiste": "Laylow",
+   "de": "b",
+   "playlist": "2203",
+   "lufs": -8.5,
+   "tempo_bpm": 140
+  },
+  {
+   "id": "1165473812",
+   "titre": "Toxic",
+   "artiste": "Gabzy",
+   "de": "b",
+   "playlist": "2203",
+   "lufs": -7.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1675119317",
+   "titre": "Petit Prince",
+   "artiste": "Yair",
+   "de": "b",
+   "playlist": "2203",
+   "lufs": -7.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1684004317",
+   "titre": "L'Œil de la Joconde",
+   "artiste": "Josman",
+   "de": "b",
+   "playlist": "2203",
+   "lufs": -8.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1631293992",
+   "titre": "T W E N T Y 2",
+   "artiste": "Chanceko",
+   "de": "b",
+   "playlist": "2202",
+   "lufs": -8.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1634244262",
+   "titre": "BOSSY",
+   "artiste": "JMK$",
+   "de": "b",
+   "playlist": "2202",
+   "lufs": -8.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1527761112",
+   "titre": "Doucement",
+   "artiste": "Zaho",
+   "de": "b",
+   "playlist": "2202",
+   "lufs": -9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1437798372",
+   "titre": "Vai Vai Malvadão",
+   "artiste": "Mc veiga",
+   "de": "b",
+   "playlist": "2202",
+   "lufs": -7.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1609737072",
+   "titre": "CANADA",
+   "artiste": "1PLIKÉ140",
+   "de": "b",
+   "playlist": "2202",
+   "lufs": -7.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1640447702",
+   "titre": "SAOKO",
+   "artiste": "ROSALÍA",
+   "de": "b",
+   "playlist": "2202",
+   "lufs": -10.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1513199762",
+   "titre": "Damaged Feelings",
+   "artiste": "Neemz",
+   "de": "b",
+   "playlist": "2202",
+   "lufs": -7.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "827023012",
+   "titre": "Caffeine",
+   "artiste": "Lolo Zouaï",
+   "de": "b",
+   "playlist": "2202",
+   "lufs": -7.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "528906961",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2202",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1616762662",
+   "titre": "VV",
+   "artiste": "Fasco Fleex",
+   "de": "b",
+   "playlist": "2202",
+   "lufs": -0.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1639711792",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2202",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1569676162",
+   "titre": "NO HOOK",
+   "artiste": "La Fève",
+   "de": "b",
+   "playlist": "2201",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1484144852",
+   "titre": "Fair Trade",
+   "artiste": "Drake",
+   "de": "b",
+   "playlist": "2201",
+   "lufs": -5.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1581282642",
+   "titre": "BIRDMAN",
+   "artiste": "Gianni Suave",
+   "de": "b",
+   "playlist": "2201",
+   "lufs": -5.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1581282602",
+   "titre": "WAS 4 WAVE",
+   "artiste": "Gianni Suave",
+   "de": "b",
+   "playlist": "2201",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1173879412",
+   "titre": "Way Out (feat. Big Sean)",
+   "artiste": "Jack Harlow",
+   "de": "b",
+   "playlist": "2201",
+   "lufs": -6.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1609737142",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2201",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1580680412",
+   "titre": "Nubie",
+   "artiste": "Jwles",
+   "de": "b",
+   "playlist": "2112",
+   "lufs": -8.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1547795932",
+   "titre": "Promesses",
+   "artiste": "DMS",
+   "de": "b",
+   "playlist": "2112",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1547795922",
+   "titre": "House",
+   "artiste": "DMS",
+   "de": "b",
+   "playlist": "2112",
+   "lufs": -6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1565207002",
+   "titre": "RIVER",
+   "artiste": "rad cartier",
+   "de": "b",
+   "playlist": "2112",
+   "lufs": -9.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1581814222",
+   "titre": "On l'a pas choisi",
+   "artiste": "Lacrim",
+   "de": "b",
+   "playlist": "2112",
+   "lufs": -8.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1563295252",
+   "titre": "Décembre",
+   "artiste": "Dracks",
+   "de": "b",
+   "playlist": "2111",
+   "lufs": -6.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1532832572",
+   "titre": "Gain",
+   "artiste": "Olazermi",
+   "de": "b",
+   "playlist": "2111",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1557090442",
+   "titre": "INTRO !?",
+   "artiste": "Jeune Austin",
+   "de": "b",
+   "playlist": "2111",
+   "lufs": -9.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1547202602",
+   "titre": "Espace",
+   "artiste": "Ziak",
+   "de": "b",
+   "playlist": "2111",
+   "lufs": -8.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1555331572",
+   "titre": "D O N N E L E M O I",
+   "artiste": "Tayc",
+   "de": "b",
+   "playlist": "2111",
+   "lufs": -8.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1532188772",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2111",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1063629932",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2111",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1540996472",
+   "titre": "Légendaire",
+   "artiste": "Le classico organisé",
+   "de": "b",
+   "playlist": "2111",
+   "lufs": -9.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1280077362",
+   "titre": "Paro(noia)",
+   "artiste": "DC",
+   "de": "b",
+   "playlist": "2110",
+   "lufs": -8.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1507279512",
+   "titre": "It's About A Girl",
+   "artiste": "Ryan Trey",
+   "de": "b",
+   "playlist": "2110",
+   "lufs": -8.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1444890892",
+   "titre": "MUTUAL",
+   "artiste": "Flozigg",
+   "de": "b",
+   "playlist": "2110",
+   "lufs": -9.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1348147322",
+   "titre": "Sous la pluie",
+   "artiste": "LaBlue",
+   "de": "b",
+   "playlist": "2110",
+   "lufs": -6.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1498927982",
+   "titre": "Over",
+   "artiste": "Lucky Daye",
+   "de": "b",
+   "playlist": "2110",
+   "lufs": -7.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1525554892",
+   "titre": "AHOO (From the documentary Reines)",
+   "artiste": "Chilla",
+   "de": "b",
+   "playlist": "2110",
+   "lufs": -8.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "770311522",
+   "titre": "Alibi",
+   "artiste": "Remy",
+   "de": "b",
+   "playlist": "2109",
+   "lufs": -8.8,
+   "tempo_bpm": 126
+  },
+  {
+   "id": "979423",
+   "titre": "Here I Am",
+   "artiste": "Rick Ross",
+   "de": "b",
+   "playlist": "2109",
+   "lufs": -9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1445090032",
+   "titre": "Louis V",
+   "artiste": "OBOY",
+   "de": "b",
+   "playlist": "2109",
+   "lufs": -7.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1413946462",
+   "titre": "Section (feat. Kehlani)",
+   "artiste": "Ant Clemons",
+   "de": "b",
+   "playlist": "2109",
+   "lufs": -8.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1459070812",
+   "titre": "chuu - A COLORS ENCORE",
+   "artiste": "anaiis",
+   "de": "b",
+   "playlist": "2109",
+   "lufs": -5.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1443399822",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2109",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1443894242",
+   "titre": "RIEN LÂCHER",
+   "artiste": "Malo",
+   "de": "b",
+   "playlist": "2108",
+   "lufs": -6.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1117870882",
+   "titre": "Kylie (feat. Rad Cartier, Le Diouck & Lala &ce) (Remix)",
+   "artiste": "Jwles",
+   "de": "b",
+   "playlist": "2108",
+   "lufs": -7.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1268440892",
+   "titre": "Don't Forget",
+   "artiste": "Blxst",
+   "de": "b",
+   "playlist": "2108",
+   "lufs": -9.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1408740092",
+   "titre": "Accountable",
+   "artiste": "Blxst",
+   "de": "b",
+   "playlist": "2108",
+   "lufs": -8.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1123874562",
+   "titre": "Forever Humble",
+   "artiste": "Blxst",
+   "de": "b",
+   "playlist": "2108",
+   "lufs": -8.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "693238902",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2108",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1451241862",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2108",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "456913902",
+   "titre": "Recherché",
+   "artiste": "naps",
+   "de": "b",
+   "playlist": "2107",
+   "lufs": -8.5,
+   "tempo_bpm": 140
+  },
+  {
+   "id": "1290888832",
+   "titre": "La danse des bandits",
+   "artiste": "naps",
+   "de": "b",
+   "playlist": "2107",
+   "lufs": -8.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1369186882",
+   "titre": "Clyde",
+   "artiste": "SAF",
+   "de": "b",
+   "playlist": "2107",
+   "lufs": -8.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1242953912",
+   "titre": "2/Catorce",
+   "artiste": "Rauw Alejandro",
+   "de": "b",
+   "playlist": "2107",
+   "lufs": -6.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1418540422",
+   "titre": "5711",
+   "artiste": "Dinos",
+   "de": "b",
+   "playlist": "2107",
+   "lufs": -7.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1401788652",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2107",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1421583212",
+   "titre": "ON MY MIND",
+   "artiste": "Snoh Aalegra",
+   "de": "b",
+   "playlist": "2107",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1387013542",
+   "titre": "Toi mon amour",
+   "artiste": "Chilla",
+   "de": "b",
+   "playlist": "2106",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1192880342",
+   "titre": "When The Moving Stops",
+   "artiste": "Planet Giza",
+   "de": "b",
+   "playlist": "2106",
+   "lufs": -9.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1398260852",
+   "titre": "Chica (feat. Lafleyne)",
+   "artiste": "J9ueve",
+   "de": "b",
+   "playlist": "2106",
+   "lufs": -6.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "893061182",
+   "titre": "La bringue 1 (Plan B)",
+   "artiste": "LMB",
+   "de": "b",
+   "playlist": "2106",
+   "lufs": -8.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1170050012",
+   "titre": "JUSTE À TEMPS",
+   "artiste": "1PLIKÉ140",
+   "de": "b",
+   "playlist": "2106",
+   "lufs": -7.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1408363352",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2106",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1078509282",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2106",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1220324002",
+   "titre": "Every Morning (feat. BEAM)",
+   "artiste": "Patrick Cc:",
+   "de": "b",
+   "playlist": "2105",
+   "lufs": -9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1095945722",
+   "titre": "Long Way From Home",
+   "artiste": "PsychoYP",
+   "de": "b",
+   "playlist": "2105",
+   "lufs": -8.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1351103032",
+   "titre": "Mi Morena (feat. Ghen)",
+   "artiste": "Sigo",
+   "de": "b",
+   "playlist": "2105",
+   "lufs": -5.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1345500482",
+   "titre": "Better (Feat. Kid Milli)",
+   "artiste": "PENOMECO",
+   "de": "b",
+   "playlist": "2105",
    "lufs": -10.6,
-   "lra": 3.7,
-   "sub_pct": 73.2,
-   "mediums_pct": 14.7,
-   "aigus_pct": 0.9,
-   "tenue_808_s": 2.01,
-   "tempo_bpm": 94
+   "tempo_bpm": null
+  },
+  {
+   "id": "1286394292",
+   "titre": "Troll (Feat. DEAN)",
+   "artiste": "IU",
+   "de": "b",
+   "playlist": "2105",
+   "lufs": -10.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1344056022",
+   "titre": "Pantalon De Ski",
+   "artiste": "Jwles",
+   "de": "b",
+   "playlist": "2105",
+   "lufs": -4.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1312399332",
+   "titre": "Grand 3 Freestyle (feat. Bob Marlich & Le Lij)",
+   "artiste": "Jwles",
+   "de": "b",
+   "playlist": "2105",
+   "lufs": -9.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1369871742",
+   "titre": "Batman & Robin",
+   "artiste": "Jwles",
+   "de": "b",
+   "playlist": "2105",
+   "lufs": -8.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1374406322",
+   "titre": "Galerie",
+   "artiste": "Ziak",
+   "de": "b",
+   "playlist": "2105",
+   "lufs": -9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "551188492",
+   "titre": "Nuuh",
+   "artiste": "THAMA",
+   "de": "b",
+   "playlist": "2104",
+   "lufs": -7.7,
+   "tempo_bpm": 128
+  },
+  {
+   "id": "1290890382",
+   "titre": "Dans l'dos",
+   "artiste": "Kekra",
+   "de": "b",
+   "playlist": "2104",
+   "lufs": -9.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1279745312",
+   "titre": "Way Too Long",
+   "artiste": "Nathan Dawe",
+   "de": "b",
+   "playlist": "2104",
+   "lufs": -10.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "802262082",
+   "titre": "Buddy (feat. Azur)",
+   "artiste": "Zeu",
+   "de": "b",
+   "playlist": "2104",
+   "lufs": -3.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1344876362",
+   "titre": "Moon Man (feat. Strick & Kid Cudi)",
+   "artiste": "Young Stoner Life",
+   "de": "b",
+   "playlist": "2104",
+   "lufs": -7.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1091536612",
+   "titre": "Balance",
+   "artiste": "T Mulla",
+   "de": "b",
+   "playlist": "2104",
+   "lufs": -6.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1042867712",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2104",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1344879682",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2104",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1246690322",
+   "titre": "do it right (feat. Aminé)",
+   "artiste": "REI AMI",
+   "de": "b",
+   "playlist": "2103",
+   "lufs": -8.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1160516672",
+   "titre": "B.B. King Freestyle",
+   "artiste": "Lil Wayne",
+   "de": "b",
+   "playlist": "2103",
+   "lufs": -7.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1256429602",
+   "titre": "Gnonmi avec lait",
+   "artiste": "Niska",
+   "de": "b",
+   "playlist": "2103",
+   "lufs": -8.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1232638092",
+   "titre": "Pinocchio",
+   "artiste": "Leone",
+   "de": "b",
+   "playlist": "2103",
+   "lufs": -5.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1265229652",
+   "titre": "What’s Next",
+   "artiste": "Drake",
+   "de": "b",
+   "playlist": "2103",
+   "lufs": -8.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1265229662",
+   "titre": "Wants and Needs",
+   "artiste": "Drake",
+   "de": "b",
+   "playlist": "2103",
+   "lufs": -8.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1265229672",
+   "titre": "Lemon Pepper Freestyle",
+   "artiste": "Drake",
+   "de": "b",
+   "playlist": "2103",
+   "lufs": -8.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1281236332",
+   "titre": "Want Sum",
+   "artiste": "Enchanting",
+   "de": "b",
+   "playlist": "2103",
+   "lufs": -9.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1177227582",
+   "titre": "Show Me Love",
+   "artiste": "Lala &Ce",
+   "de": "b",
+   "playlist": "2102",
+   "lufs": -4.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1220677802",
+   "titre": "Parapluie",
+   "artiste": "Lala &Ce",
+   "de": "b",
+   "playlist": "2102",
+   "lufs": -4.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1220677822",
+   "titre": "Gasoleana",
+   "artiste": "Lala &Ce",
+   "de": "b",
+   "playlist": "2102",
+   "lufs": -3.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1199553032",
+   "titre": "¹¹ Maladroit",
+   "artiste": "Tsew The Kid",
+   "de": "b",
+   "playlist": "2102",
+   "lufs": -8.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "633354342",
+   "titre": "Luke Cage",
+   "artiste": "Isong",
+   "de": "b",
+   "playlist": "2102",
+   "lufs": -9.9,
+   "tempo_bpm": 108
+  },
+  {
+   "id": "1137703432",
+   "titre": "La machine",
+   "artiste": "Aya Nakamura",
+   "de": "b",
+   "playlist": "2102",
+   "lufs": -9.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1171713032",
+   "titre": "Bleu",
+   "artiste": "Frenetik",
+   "de": "b",
+   "playlist": "2102",
+   "lufs": -6.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1220113972",
+   "titre": "Double Bang 10",
+   "artiste": "Leto",
+   "de": "b",
+   "playlist": "2102",
+   "lufs": -8.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1029609372",
+   "titre": "Calor",
+   "artiste": "Juicy BAE",
+   "de": "b",
+   "playlist": "2101",
+   "lufs": -5.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1176333702",
+   "titre": "Coco Chanel",
+   "artiste": "Dribo",
+   "de": "b",
+   "playlist": "2101",
+   "lufs": -6.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1125729182",
+   "titre": "Im Workin",
+   "artiste": "Giggs",
+   "de": "b",
+   "playlist": "2101",
+   "lufs": -8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1079703532",
+   "titre": "Feuille de compte",
+   "artiste": "HK",
+   "de": "b",
+   "playlist": "2101",
+   "lufs": -7.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1190741552",
+   "titre": "Lotus",
+   "artiste": "BlackDoe",
+   "de": "b",
+   "playlist": "2101",
+   "lufs": -9.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1152827592",
+   "titre": "Césaire",
+   "artiste": "Dinos",
+   "de": "b",
+   "playlist": "2012",
+   "lufs": -8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1152827532",
+   "titre": "Diptyque",
+   "artiste": "Dinos",
+   "de": "b",
+   "playlist": "2012",
+   "lufs": -6.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1152827662",
+   "titre": "93 mesures",
+   "artiste": "Dinos",
+   "de": "b",
+   "playlist": "2012",
+   "lufs": -7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1122539272",
+   "titre": "Versus",
+   "artiste": "Berry",
+   "de": "b",
+   "playlist": "2012",
+   "lufs": -6.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1118028222",
+   "titre": "Patience",
+   "artiste": "Zach Zoya",
+   "de": "b",
+   "playlist": "2012",
+   "lufs": -7.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1118026852",
+   "titre": "Wigi",
+   "artiste": "Chucky73",
+   "de": "b",
+   "playlist": "2012",
+   "lufs": -7.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "945773572",
+   "titre": "KAZINO",
+   "artiste": "BIBI",
+   "de": "b",
+   "playlist": "K-HipHop",
+   "lufs": -10.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "933392492",
+   "titre": "Make the Move",
+   "artiste": "SOOVI",
+   "de": "b",
+   "playlist": "K-HipHop",
+   "lufs": -9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "667956112",
+   "titre": "Drippin (feat. Jessi)",
+   "artiste": "Ted Park",
+   "de": "b",
+   "playlist": "K-HipHop",
+   "lufs": -9.9,
+   "tempo_bpm": 126
+  },
+  {
+   "id": "849745422",
+   "titre": "Remember",
+   "artiste": "KATIE",
+   "de": "b",
+   "playlist": "K-HipHop",
+   "lufs": -8.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "728229442",
+   "titre": "MOON (feat Dok2)",
+   "artiste": "Moon",
+   "de": "b",
+   "playlist": "K-HipHop",
+   "lufs": -10.3,
+   "tempo_bpm": 138
+  },
+  {
+   "id": "572127672",
+   "titre": "Sunshine",
+   "artiste": "Hoody",
+   "de": "b",
+   "playlist": "K-HipHop",
+   "lufs": -9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1114415032",
+   "titre": "HELL IN HEAVEN",
+   "artiste": "TWICE",
+   "de": "b",
+   "playlist": "Kpop Introduction",
+   "lufs": -11,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1114415092",
+   "titre": "GO HARD",
+   "artiste": "TWICE",
+   "de": "b",
+   "playlist": "Kpop Introduction",
+   "lufs": -12.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1114415112",
+   "titre": "HANDLE IT",
+   "artiste": "TWICE",
+   "de": "b",
+   "playlist": "Kpop Introduction",
+   "lufs": -8.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "972019812",
+   "titre": "MAKE ME GO",
+   "artiste": "TWICE",
+   "de": "b",
+   "playlist": "Kpop Introduction",
+   "lufs": -11,
+   "tempo_bpm": null
+  },
+  {
+   "id": "757615322",
+   "titre": "BREAKTHROUGH (Korean Ver.)",
+   "artiste": "TWICE",
+   "de": "b",
+   "playlist": "Kpop Introduction",
+   "lufs": -11.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "727979962",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "Kpop Introduction",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "728725592",
+   "titre": "7월 7일 One Of These Nights",
+   "artiste": "Red Velvet",
+   "de": "b",
+   "playlist": "Kpop Introduction",
+   "lufs": -9.4,
+   "tempo_bpm": 134
+  },
+  {
+   "id": "739820672",
+   "titre": "Lookin 4 (Feat. Joyce Wrice, Devin Morrison)",
+   "artiste": "Crush",
+   "de": "b",
+   "playlist": "Korean R",
+   "lufs": -8.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1762132247",
+   "titre": "Jenga (Feat. Gaeko)",
+   "artiste": "Heize",
+   "de": "b",
+   "playlist": "Korean R",
+   "lufs": -9.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "594829592",
+   "titre": "Poem (Shhh)",
+   "artiste": "Colde",
+   "de": "b",
+   "playlist": "Korean R",
+   "lufs": -5.4,
+   "tempo_bpm": 130
+  },
+  {
+   "id": "1492553602",
+   "titre": "Cloud",
+   "artiste": "Jimmy Brown",
+   "de": "b",
+   "playlist": "Korean R",
+   "lufs": -6.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "121589230",
+   "titre": "풀어",
+   "artiste": "DEAN",
+   "de": "b",
+   "playlist": "Korean R",
+   "lufs": -9,
+   "tempo_bpm": 127
+  },
+  {
+   "id": "728143922",
+   "titre": "Bad Boy",
+   "artiste": "Red Velvet",
+   "de": "b",
+   "playlist": "Korean R",
+   "lufs": -10,
+   "tempo_bpm": 150
+  },
+  {
+   "id": "1065503042",
+   "titre": "1er coeur",
+   "artiste": "Kaaris",
+   "de": "b",
+   "playlist": "2011",
+   "lufs": -8.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1121553272",
+   "titre": "Deluded (feat. MIST)",
+   "artiste": "Tion Wayne",
+   "de": "b",
+   "playlist": "2011",
+   "lufs": -8.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1106515652",
+   "titre": "Là-haut",
+   "artiste": "Enfantdepauvres",
+   "de": "b",
+   "playlist": "2011",
+   "lufs": -8.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1106515662",
+   "titre": "Blanco",
+   "artiste": "Enfantdepauvres",
+   "de": "b",
+   "playlist": "2011",
+   "lufs": -8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1114369912",
+   "titre": "T-Shirt",
+   "artiste": "Jeremiah",
+   "de": "b",
+   "playlist": "2011",
+   "lufs": -5.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1102414782",
+   "titre": "Do You Ever",
+   "artiste": "James Blake",
+   "de": "b",
+   "playlist": "2011",
+   "lufs": -9.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1132411122",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2011",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1121619682",
+   "titre": "Jacquemus (feat. Take A Mic)",
+   "artiste": "Chanceko",
+   "de": "b",
+   "playlist": "2011",
+   "lufs": -7.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1121619692",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2011",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1126047052",
+   "titre": "34+35",
+   "artiste": "Ariana Grande",
+   "de": "b",
+   "playlist": "2011",
+   "lufs": -8.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1126047062",
+   "titre": "motive",
+   "artiste": "Ariana Grande",
+   "de": "b",
+   "playlist": "2011",
+   "lufs": -9.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1088189242",
+   "titre": "O NONO (feat. Meryl)",
+   "artiste": "Le Juiice",
+   "de": "b",
+   "playlist": "2010",
+   "lufs": -6.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1065503092",
+   "titre": "Réussite",
+   "artiste": "Kaaris",
+   "de": "b",
+   "playlist": "2010",
+   "lufs": -8.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1095216312",
+   "titre": "You Never Know",
+   "artiste": "BLACKPINK",
+   "de": "b",
+   "playlist": "2010",
+   "lufs": -8.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1094377032",
+   "titre": "Malaboy",
+   "artiste": "Chanceko",
+   "de": "b",
+   "playlist": "2010",
+   "lufs": -7.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1094363772",
+   "titre": "Grillé",
+   "artiste": "GLK",
+   "de": "b",
+   "playlist": "2010",
+   "lufs": -9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1101873752",
+   "titre": "L'étoile sur le maillot",
+   "artiste": "L'Algerino",
+   "de": "b",
+   "playlist": "2010",
+   "lufs": -10,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1100782682",
+   "titre": "Doudou",
+   "artiste": "Aya Nakamura",
+   "de": "b",
+   "playlist": "2010",
+   "lufs": -8.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1102609872",
+   "titre": "Parlez-Vous Anglais (feat. Aitch)",
+   "artiste": "Headie One",
+   "de": "b",
+   "playlist": "2010",
+   "lufs": -8.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1348669552",
+   "titre": "Palm Tree Chaleur",
+   "artiste": "Mire",
+   "de": "b",
+   "playlist": "2009",
+   "lufs": -7.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1056401472",
+   "titre": "Pas de refrain",
+   "artiste": "Freeze Corleone",
+   "de": "b",
+   "playlist": "2009",
+   "lufs": -6.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "985507482",
+   "titre": "Compliqué",
+   "artiste": "Ichon",
+   "de": "b",
+   "playlist": "2009",
+   "lufs": -8.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1073833832",
+   "titre": "Don't Start Now (Kaytranada Remix)",
+   "artiste": "Dua Lipa",
+   "de": "b",
+   "playlist": "2009",
+   "lufs": -7.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "963703982",
+   "titre": "Manifesto",
+   "artiste": "Melo Makes Music",
+   "de": "b",
+   "playlist": "2009",
+   "lufs": -8.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "851951462",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2009",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1067438912",
+   "titre": "Joli bébé",
+   "artiste": "Naza",
+   "de": "b",
+   "playlist": "2009",
+   "lufs": -9.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "691125112",
+   "titre": "Ciel noir",
+   "artiste": "Nekfeu",
+   "de": "b",
+   "playlist": "2009",
+   "lufs": -7.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1075502042",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2009",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1066987382",
+   "titre": "Hiver turquoise",
+   "artiste": "Le Motif",
+   "de": "b",
+   "playlist": "2009",
+   "lufs": -8.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1031535212",
+   "titre": "M30",
+   "artiste": "Makala",
+   "de": "b",
+   "playlist": "2008",
+   "lufs": -10.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "991011342",
+   "titre": "Stickin' (feat. Masego & VanJess)",
+   "artiste": "Sinead Harnett",
+   "de": "b",
+   "playlist": "2008",
+   "lufs": -7.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1018020812",
+   "titre": "Bad Luv",
+   "artiste": "99",
+   "de": "b",
+   "playlist": "2008",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1020238552",
+   "titre": "By Any Means",
+   "artiste": "Jorja Smith",
+   "de": "b",
+   "playlist": "2008",
+   "lufs": -4.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1033711922",
+   "titre": "Running Outta Love",
+   "artiste": "Jacob Collier",
+   "de": "b",
+   "playlist": "2008",
+   "lufs": -7.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1033553742",
+   "titre": "Bounce - A COLORS SHOW",
+   "artiste": "Krisy",
+   "de": "b",
+   "playlist": "2008",
+   "lufs": -7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1040048922",
+   "titre": "9 Lives",
+   "artiste": "Hardy Caprio",
+   "de": "b",
+   "playlist": "2008",
+   "lufs": -8.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1045886152",
+   "titre": "Buy nothing",
+   "artiste": "Khali",
+   "de": "b",
+   "playlist": "2008",
+   "lufs": -2.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1049859462",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2008",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "937459392",
+   "titre": "Short & Sweet",
+   "artiste": "Hardy Caprio",
+   "de": "b",
+   "playlist": "2007",
+   "lufs": -8.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "971469032",
+   "titre": "Riri",
+   "artiste": "Aminé",
+   "de": "b",
+   "playlist": "2007",
+   "lufs": -8.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1007250992",
+   "titre": "Goulag",
+   "artiste": "Kaaris",
+   "de": "b",
+   "playlist": "2007",
+   "lufs": -9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "963873832",
+   "titre": "Dance Like Jay Park (feat. Parlay Pass)",
+   "artiste": "Ted Park",
+   "de": "b",
+   "playlist": "2007",
+   "lufs": -9.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1000537212",
+   "titre": "Tes petites fesses",
+   "artiste": "LYNN",
+   "de": "b",
+   "playlist": "2007",
+   "lufs": -7.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1024107692",
+   "titre": "GREECE (feat. Drake)",
+   "artiste": "DJ Khaled",
+   "de": "b",
+   "playlist": "2007",
+   "lufs": -5.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "965445252",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2007",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "920764572",
+   "titre": "Batards",
+   "artiste": "Lhiroyd",
+   "de": "b",
+   "playlist": "2006",
+   "lufs": -4.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "902532612",
+   "titre": "Cardigan",
+   "artiste": "Don Toliver",
+   "de": "b",
+   "playlist": "2006",
+   "lufs": -7.6,
+   "tempo_bpm": 142
+  },
+  {
+   "id": "971392402",
+   "titre": "Journal de bord",
+   "artiste": "Roshi",
+   "de": "b",
+   "playlist": "2006",
+   "lufs": -7.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "773581932",
+   "titre": "Maria",
+   "artiste": "Rae Khalil",
+   "de": "b",
+   "playlist": "2006",
+   "lufs": -4.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "842014652",
+   "titre": "No Regrets (feat. Sik-K & pH-1)",
+   "artiste": "Jarv Dee",
+   "de": "b",
+   "playlist": "2006",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "977829462",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2006",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "943718922",
+   "titre": "L'assassin",
+   "artiste": "Daej Phantom",
+   "de": "b",
+   "playlist": "2005",
+   "lufs": -8.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "902105882",
+   "titre": "Hate",
+   "artiste": "Pinkman",
+   "de": "b",
+   "playlist": "2005",
+   "lufs": -7.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "782701062",
+   "titre": "Hollyhood - A COLORS SHOW",
+   "artiste": "Buddy",
+   "de": "b",
+   "playlist": "2005",
+   "lufs": -1.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "943742882",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2005",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "790880672",
+   "titre": "Bad Gyal",
+   "artiste": "Kalash",
+   "de": "b",
+   "playlist": "2004",
+   "lufs": -9.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "912891782",
+   "titre": "Jour J",
+   "artiste": "Joubs",
+   "de": "b",
+   "playlist": "2004",
+   "lufs": -4.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "915903162",
+   "titre": "Bulletproof",
+   "artiste": "Khali",
+   "de": "b",
+   "playlist": "2004",
+   "lufs": -9.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "917577202",
+   "titre": "BOÎTE 6 40 KIL",
+   "artiste": "13 Block",
+   "de": "b",
+   "playlist": "2004",
+   "lufs": -7.1,
+   "tempo_bpm": null
+  },
+  {
+   "id": "932661662",
+   "titre": "FIND MY WAY",
+   "artiste": "DaBaby",
+   "de": "b",
+   "playlist": "2004",
+   "lufs": -8.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "898651532",
+   "titre": "Zipette",
+   "artiste": "Ninho",
+   "de": "b",
+   "playlist": "2004",
+   "lufs": -7.7,
+   "tempo_bpm": 128
+  },
+  {
+   "id": "872319512",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2004",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "815029962",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2004",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "893660962",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2004",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "905395962",
+   "titre": "Coeur Noir",
+   "artiste": "Bosh",
+   "de": "b",
+   "playlist": "2003",
+   "lufs": -8.4,
+   "tempo_bpm": 127
+  },
+  {
+   "id": "699359132",
+   "titre": "GALARINA",
+   "artiste": "LEÏTI",
+   "de": "b",
+   "playlist": "2003",
+   "lufs": -6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "730981862",
+   "titre": "Mama",
+   "artiste": "Twenty9",
+   "de": "b",
+   "playlist": "2003",
+   "lufs": -7.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "753363452",
+   "titre": "Tequila",
+   "artiste": "RG CXRLOS",
+   "de": "b",
+   "playlist": "2003",
+   "lufs": -7.4,
+   "tempo_bpm": null
+  },
+  {
+   "id": "703068892",
+   "titre": "Ride for You",
+   "artiste": "Flvme",
+   "de": "b",
+   "playlist": "2003",
+   "lufs": -7,
+   "tempo_bpm": 105
+  },
+  {
+   "id": "893313292",
+   "titre": "Rain",
+   "artiste": "Aitch",
+   "de": "b",
+   "playlist": "2003",
+   "lufs": -10.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "865463472",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2003",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "603638152",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2003",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "694949352",
+   "titre": "Yellow Hearts",
+   "artiste": "Ant Saunders",
+   "de": "b",
+   "playlist": "2002",
+   "lufs": -4.8,
+   "tempo_bpm": 129
+  },
+  {
+   "id": "861868422",
+   "titre": "Payakaroon",
+   "artiste": "Mister V",
+   "de": "b",
+   "playlist": "2002",
+   "lufs": -8.9,
+   "tempo_bpm": 153
+  },
+  {
+   "id": "677019472",
+   "titre": "Parle moi de love",
+   "artiste": "Jazir",
+   "de": "b",
+   "playlist": "2002",
+   "lufs": -8.3,
+   "tempo_bpm": 110
+  },
+  {
+   "id": "716518052",
+   "titre": "What I Smoke",
+   "artiste": "Miraa May",
+   "de": "b",
+   "playlist": "2002",
+   "lufs": -7.5,
+   "tempo_bpm": 125
+  },
+  {
+   "id": "695963912",
+   "titre": "Forget to Mention",
+   "artiste": "RassTokyo",
+   "de": "b",
+   "playlist": "2002",
+   "lufs": -3.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "778083732",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2002",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "835295992",
+   "titre": "Psycho",
+   "artiste": "Red Velvet",
+   "de": "b",
+   "playlist": "2001",
+   "lufs": -12.1,
+   "tempo_bpm": 140
+  },
+  {
+   "id": "835640642",
+   "titre": "Gasolina (feat. Gambi)",
+   "artiste": "Hamza",
+   "de": "b",
+   "playlist": "2001",
+   "lufs": -5.4,
+   "tempo_bpm": 130
+  },
+  {
+   "id": "693449202",
+   "titre": "Bomba Relógio",
+   "artiste": "Luísa Sonza",
+   "de": "b",
+   "playlist": "2001",
+   "lufs": -7.8,
+   "tempo_bpm": 108
+  },
+  {
+   "id": "835640652",
+   "titre": "Embourgeoisé",
+   "artiste": "Hamza",
+   "de": "b",
+   "playlist": "2001",
+   "lufs": -4.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "1017137192",
+   "titre": "VT ZOOK",
+   "artiste": "rad cartier",
+   "de": "b",
+   "playlist": "2001",
+   "lufs": -7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "711400612",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2001",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "827434862",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2001",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "696949872",
+   "titre": "Comme un samedi",
+   "artiste": "Tayc",
+   "de": "b",
+   "playlist": "2001",
+   "lufs": -6.3,
+   "tempo_bpm": 142
+  },
+  {
+   "id": "836871212",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "2001",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "821984142",
+   "titre": "Two-Face",
+   "artiste": "Gracy Hopkins",
+   "de": "b",
+   "playlist": "1912",
+   "lufs": -9.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "813911892",
+   "titre": "love me",
+   "artiste": "nafla",
+   "de": "b",
+   "playlist": "1912",
+   "lufs": -6.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "810557972",
+   "titre": "Something Real",
+   "artiste": "Summer Walker",
+   "de": "b",
+   "playlist": "1912",
+   "lufs": -11.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "804456842",
+   "titre": "Money Diamonds Roses",
+   "artiste": "Lolo Zouaï",
+   "de": "b",
+   "playlist": "1912",
+   "lufs": -8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "833548522",
+   "titre": "On meurt bientôt",
+   "artiste": "Dinos",
+   "de": "b",
+   "playlist": "1912",
+   "lufs": -8.2,
+   "tempo_bpm": 95
+  },
+  {
+   "id": "746455002",
+   "titre": "Millésime",
+   "artiste": "Luidji",
+   "de": "b",
+   "playlist": "1912",
+   "lufs": -8,
+   "tempo_bpm": 129
+  },
+  {
+   "id": "921942462",
+   "titre": "No Love",
+   "artiste": "Dinos",
+   "de": "b",
+   "playlist": "1912",
+   "lufs": -8.2,
+   "tempo_bpm": 110
+  },
+  {
+   "id": "770354422",
+   "titre": "Good To Know (feat. Masego, Kp & Ambriia)",
+   "artiste": "Ciscero",
+   "de": "b",
+   "playlist": "1911",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "790543372",
+   "titre": "What You Did (feat. Ella Mai) (Preditah Remix)",
+   "artiste": "Mahalia",
+   "de": "b",
+   "playlist": "1911",
+   "lufs": -8.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "781489082",
+   "titre": "Illégalement",
+   "artiste": "13 Block",
+   "de": "b",
+   "playlist": "1911",
+   "lufs": -8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "821984132",
+   "titre": "Golden Seat",
+   "artiste": "Gracy Hopkins",
+   "de": "b",
+   "playlist": "1911",
+   "lufs": -7.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "779641322",
+   "titre": "Alibi",
+   "artiste": "Remy",
+   "de": "b",
+   "playlist": "1911",
+   "lufs": -8.8,
+   "tempo_bpm": 126
+  },
+  {
+   "id": "765794252",
+   "titre": "Over It",
+   "artiste": "Summer Walker",
+   "de": "b",
+   "playlist": "1911",
+   "lufs": -7.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "676242542",
+   "titre": "Prends ton time",
+   "artiste": "Shay",
+   "de": "b",
+   "playlist": "1911",
+   "lufs": -9.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "769244702",
+   "titre": "Foutu",
+   "artiste": "Tsew The Kid",
+   "de": "b",
+   "playlist": "1911",
+   "lufs": -9.7,
+   "tempo_bpm": 160
+  },
+  {
+   "id": "757946832",
+   "titre": "CODE 46",
+   "artiste": "Ikaz Boi",
+   "de": "b",
+   "playlist": "1910",
+   "lufs": -7.3,
+   "tempo_bpm": 128
+  },
+  {
+   "id": "757946862",
+   "titre": "SI TU SAVAIS",
+   "artiste": "Ikaz Boi",
+   "de": "b",
+   "playlist": "1910",
+   "lufs": -6.4,
+   "tempo_bpm": 125
+  },
+  {
+   "id": "526436522",
+   "titre": "Mood",
+   "artiste": "13 Block",
+   "de": "b",
+   "playlist": "1910",
+   "lufs": -8.5,
+   "tempo_bpm": 140
+  },
+  {
+   "id": "821984112",
+   "titre": "Yessir",
+   "artiste": "Gracy Hopkins",
+   "de": "b",
+   "playlist": "1910",
+   "lufs": -6.8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "762599082",
+   "titre": "Dans ça",
+   "artiste": "Lestin",
+   "de": "b",
+   "playlist": "1910",
+   "lufs": -10.1,
+   "tempo_bpm": 170
+  },
+  {
+   "id": "767069032",
+   "titre": "XNXX",
+   "artiste": "Dinos",
+   "de": "b",
+   "playlist": "1910",
+   "lufs": -6.4,
+   "tempo_bpm": 132
+  },
+  {
+   "id": "683254742",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "1910",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "735940182",
+   "titre": "Tribe",
+   "artiste": "Jidenna",
+   "de": "b",
+   "playlist": "1909",
+   "lufs": -6.5,
+   "tempo_bpm": null
+  },
+  {
+   "id": "726500732",
+   "titre": "Sou Sou",
+   "artiste": "Jidenna",
+   "de": "b",
+   "playlist": "1909",
+   "lufs": -6.8,
+   "tempo_bpm": 120
+  },
+  {
+   "id": "728425932",
+   "titre": "Zodi (feat. Mr Eazi)",
+   "artiste": "Jidenna",
+   "de": "b",
+   "playlist": "1909",
+   "lufs": -8.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "752760792",
+   "titre": "Dumebi",
+   "artiste": "Rema",
+   "de": "b",
+   "playlist": "1909",
+   "lufs": -7.9,
+   "tempo_bpm": 110
+  },
+  {
+   "id": "752760802",
+   "titre": "Corny",
+   "artiste": "Rema",
+   "de": "b",
+   "playlist": "1909",
+   "lufs": -9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "648972942",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "1909",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "735332032",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "1909",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "741188162",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "1909",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "694685862",
+   "titre": "Anybody",
+   "artiste": "Burna Boy",
+   "de": "b",
+   "playlist": "1909",
+   "lufs": -10.7,
+   "tempo_bpm": null
+  },
+  {
+   "id": "585584062",
+   "titre": "On the Low",
+   "artiste": "Burna Boy",
+   "de": "b",
+   "playlist": "1909",
+   "lufs": -10.7,
+   "tempo_bpm": 100
+  },
+  {
+   "id": "731498882",
+   "titre": "Yo x Ti, Tu x Mi",
+   "artiste": "ROSALÍA",
+   "de": "b",
+   "playlist": "1909",
+   "lufs": -10.5,
+   "tempo_bpm": 184
+  },
+  {
+   "id": "719896142",
+   "titre": "Eternal",
+   "artiste": "Chance The Rapper",
+   "de": "b",
+   "playlist": "1908",
+   "lufs": -8.8,
+   "tempo_bpm": 95
+  },
+  {
+   "id": "865463522",
+   "titre": "SCHÉMA",
+   "artiste": "Sneazzy",
+   "de": "b",
+   "playlist": "1908",
+   "lufs": -8,
+   "tempo_bpm": null
+  },
+  {
+   "id": "700703302",
+   "titre": "ON OFF",
+   "artiste": "Shirin David",
+   "de": "b",
+   "playlist": "1908",
+   "lufs": -6.1,
+   "tempo_bpm": 105
+  },
+  {
+   "id": "721566122",
+   "titre": "Clic Clac (feat. 13 Block)",
+   "artiste": "Hamza",
+   "de": "b",
+   "playlist": "1908",
+   "lufs": -5.3,
+   "tempo_bpm": 135
+  },
+  {
+   "id": "721566132",
+   "titre": "Céline",
+   "artiste": "Hamza",
+   "de": "b",
+   "playlist": "1908",
+   "lufs": -5.9,
+   "tempo_bpm": 98
+  },
+  {
+   "id": "717960112",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "1908",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "717960082",
+   "titre": "RNP (feat. Anderson .Paak)",
+   "artiste": "Cordae",
+   "de": "b",
+   "playlist": "1908",
+   "lufs": -9.1,
+   "tempo_bpm": 98
+  },
+  {
+   "id": "664101792",
+   "titre": "Que Mas Pues (Remix)",
+   "artiste": "Sech",
+   "de": "b",
+   "playlist": "1908",
+   "lufs": -8.3,
+   "tempo_bpm": 170
+  },
+  {
+   "id": "390099141",
+   "titre": "On My Mind (Jorja Smith X Preditah)",
+   "artiste": "Jorja Smith",
+   "de": "b",
+   "playlist": "1908",
+   "lufs": -7.6,
+   "tempo_bpm": null
+  },
+  {
+   "id": "603377452",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "1908",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "705756792",
+   "titre": "Sur ton corps",
+   "artiste": "Tsew The Kid",
+   "de": "b",
+   "playlist": "1907",
+   "lufs": -7.2,
+   "tempo_bpm": 115
+  },
+  {
+   "id": "696022562",
+   "titre": "Falling Down",
+   "artiste": "tices",
+   "de": "b",
+   "playlist": "1907",
+   "lufs": -10.2,
+   "tempo_bpm": null
+  },
+  {
+   "id": "704510832",
+   "titre": "Différent",
+   "artiste": "Monsieur Nov",
+   "de": "b",
+   "playlist": "1907",
+   "lufs": -5.7,
+   "tempo_bpm": 131
+  },
+  {
+   "id": "889582012",
+   "titre": "FANCY",
+   "artiste": "TWICE",
+   "de": "b",
+   "playlist": "1907",
+   "lufs": -11.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "684538942",
+   "titre": "The London (feat. J. Cole & Travis Scott)",
+   "artiste": "Young Thug",
+   "de": "b",
+   "playlist": "1907",
+   "lufs": -8.5,
+   "tempo_bpm": 98
+  },
+  {
+   "id": "704984252",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "1907",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "705519792",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "1907",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "698747512",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "1907",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "696975072",
+   "titre": "Something New (Dolapo x Hardy Caprio)",
+   "artiste": "Dolapo",
+   "de": "b",
+   "playlist": "1907",
+   "lufs": -6.9,
+   "tempo_bpm": 108
+  },
+  {
+   "id": "680094702",
+   "titre": "Joke Ting (feat. Ari PenSmith)",
+   "artiste": "GoldLink",
+   "de": "b",
+   "playlist": "1906",
+   "lufs": -8.9,
+   "tempo_bpm": null
+  },
+  {
+   "id": "682839512",
+   "titre": "Lips Don't Lie (feat. A Boogie Wit da Hoodie)",
+   "artiste": "Ally Brooke",
+   "de": "b",
+   "playlist": "1906",
+   "lufs": -9.3,
+   "tempo_bpm": null
+  },
+  {
+   "id": "525889172",
+   "titre": "Shame",
+   "artiste": "Kiana Ledé",
+   "de": "b",
+   "playlist": "1906",
+   "lufs": -6.9,
+   "tempo_bpm": 98
+  },
+  {
+   "id": "705563882",
+   "titre": "Pour la vie",
+   "artiste": "Chilla",
+   "de": "b",
+   "playlist": "1906",
+   "lufs": -5.5,
+   "tempo_bpm": 145
+  },
+  {
+   "id": "821984052",
+   "titre": "Oxygen",
+   "artiste": "Gracy Hopkins",
+   "de": "b",
+   "playlist": "1906",
+   "lufs": -7.2,
+   "tempo_bpm": 148
+  },
+  {
+   "id": "590612522",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "1906",
+   "lufs": null,
+   "tempo_bpm": null
+  },
+  {
+   "id": "694498192",
+   "titre": null,
+   "artiste": null,
+   "de": "b",
+   "playlist": "1906",
+   "lufs": null,
+   "tempo_bpm": null
   }
  ],
  "exploration": {
   "insights": [
    {
-    "type": "contraste",
-    "sujet": "duo",
-    "constat": "Léa écoute surtout la nuit à fort volume, Selim surtout le matin à volume très bas.",
-    "titre": "nuit contre matin",
-    "card": "toi tu montes le son la nuit, il le baisse dès le réveil.",
-    "question": "tu préfères qu'on baisse la musique ou qu'on la pousse à fond au réveil ?",
-    "surprise": 4,
-    "preuves": [
-     {
-      "kind": "stat",
-      "personne": "a",
-      "ref": "stats.periodes_pct.NIGHT",
-      "valeur": 45
-     },
-     {
-      "kind": "stat",
-      "personne": "b",
-      "ref": "stats.periodes_pct.MORNING",
-      "valeur": 45
-     },
-     {
-      "kind": "titre",
-      "personne": "b",
-      "ref": "4343840832",
-      "valeur": null
-     }
-    ],
-    "preuves_rejetees": []
-   },
-   {
-    "type": "ouverture",
-    "sujet": "duo",
-    "constat": "Léa a Tiakola dans sa playlist métro et Selim a Nujabes en favori.",
-    "titre": "deux portes différentes",
-    "card": "toi tu montes dans le métro avec Tiakola, il ouvre ses favoris sur Nujabes.",
-    "question": "si je te mets battlecry de Nujabes dans le métro, ça passe ou ça casse ?",
+    "type": "ecart",
+    "prompt": "On va s'embrouiller sur",
+    "constat": "Naïka est écoutée par Nawilo mais absente de la bibliothèque de Kiddy, qui écoute Odeal et Metro Boomin en exclusivité.",
+    "card": "Naïka c'est la seule raison pour laquelle je suis encore sur cette appli. change mon avis sur Metro Boomin.",
+    "reaction": "Metro Boomin c'est un dj de hôtel de luxe, je te laisse mon avis dans les favoris.",
     "surprise": 4,
     "preuves": [
      {
       "kind": "artiste",
       "personne": "a",
-      "ref": "Tiakola",
+      "ref": "Naïka",
       "valeur": null
      },
      {
       "kind": "artiste",
       "personne": "b",
-      "ref": "Nujabes",
-      "valeur": null
-     }
-    ],
-    "preuves_rejetees": []
-   },
-   {
-    "type": "singularite",
-    "sujet": "b",
-    "constat": "Selim a une playlist focus pour le taf avec des versions lofi de chansons de Noël.",
-    "titre": "lofi de noël au taf",
-    "card": "il bosse sur silent night en lofi, toi tu l'écoutes en plein décembre.",
-    "question": "O Holy Night en lofi, tu la mettrais dans ta playlist dodo ou au taf ?",
-    "surprise": 5,
-    "preuves": [
-     {
-      "kind": "playlist",
-      "personne": "b",
-      "ref": "taf focus",
+      "ref": "Metro Boomin",
       "valeur": null
      },
      {
-      "kind": "titre",
+      "kind": "artiste",
       "personne": "b",
-      "ref": "4029770991",
+      "ref": "Odeal",
       "valeur": null
      }
     ],
     "preuves_rejetees": []
    },
    {
-    "type": "detail",
-    "sujet": "b",
-    "constat": "Selim écoute Kainbeats en taf focus, le titre Dancing Under The Lanterns.",
-    "titre": "lanternes en focus",
-    "card": "il bosse avec dancing under the lanterns, toi tu danses dessus en soirée.",
-    "question": "tu serais partante pour danser sur Dancing Under The Lanterns en soirée ?",
+    "type": "moment",
+    "prompt": "Toi et moi, pas à la même heure",
+    "constat": "TOI écoutes surtout l'après-midi, LUI_OU_ELLE écoute le matin et le soir.",
+    "card": "toi c'est l'après-midi, moi le matin et le soir. on se croise jamais dans la journée frr",
+    "reaction": "donc tu me réveilles le soir ? red flag ou pas",
     "surprise": 3,
     "preuves": [
      {
-      "kind": "titre",
-      "personne": "b",
-      "ref": "3823408481",
-      "valeur": null
+      "kind": "stat",
+      "personne": "a",
+      "ref": "stats.periodes_pct.afternoon",
+      "valeur": 52
      },
      {
-      "kind": "artiste",
+      "kind": "stat",
       "personne": "b",
-      "ref": "Kainbeats",
-      "valeur": null
+      "ref": "stats.periodes_pct.morning",
+      "valeur": 33
      }
     ],
     "preuves_rejetees": []
    },
    {
-    "type": "pont",
-    "sujet": "duo",
-    "constat": "Léa a une playlist ASMR de sons de pluie, Selim a des titres chill pour le taf.",
-    "titre": "la pluie et le focus",
-    "card": "toi tu dors avec la pluie, lui il bosse avec du lo-fi tout doux.",
-    "question": "Torrential Knowledge pour dormir ou pour bosser, tu la mets où ?",
-    "surprise": 4,
-    "preuves": [
-     {
-      "kind": "playlist",
-      "personne": "a",
-      "ref": "asmr dodo",
-      "valeur": null
-     },
-     {
-      "kind": "playlist",
-      "personne": "b",
-      "ref": "taf focus",
-      "valeur": null
-     },
-     {
-      "kind": "titre",
-      "personne": "a",
-      "ref": "2280944697",
-      "valeur": null
-     }
-    ],
-    "preuves_rejetees": []
-   },
-   {
-    "type": "contraste",
-    "sujet": "duo",
-    "constat": "Léa écoute beaucoup de rap français, Selim presque pas.",
-    "titre": "rap français, pas pour lui",
-    "card": "toi tu lances Ninho en sport, il reste sur de l'électro et de l'alternatif.",
-    "question": "si je te fais écouter Mood de Ninho, tu tiens combien de morceaux ?",
+    "type": "ecart",
+    "prompt": "On va s'embrouiller sur",
+    "constat": "Tu écoutes beaucoup Ino Casablanca, lui le suit en fan rang 3584 mais n'a que 3 titres communs avec toi.",
+    "card": "Ino Casablanca c'est une marque de fabrique, pas une personnalité. \"EXTASIA\" a pas la prod que tu crois",
+    "reaction": "ose me dire ça après \"NOUVO GROOVE\" en boucle",
     "surprise": 3,
     "preuves": [
      {
       "kind": "artiste",
       "personne": "a",
-      "ref": "Ninho",
+      "ref": "Ino Casablanca",
       "valeur": null
+     },
+     {
+      "kind": "titre",
+      "personne": "a",
+      "ref": "3564177801",
+      "valeur": null
+     }
+    ],
+    "preuves_rejetees": []
+   },
+   {
+    "type": "habitude",
+    "prompt": "Ce que mes écoutes disent de moi",
+    "constat": "LUI_OU_ELLE réécoute moins (ratio 1,4) que toi (1,8) et tourne surtout sur des titres rap et hip hop.",
+    "card": "moi j'écoute un titre dix fois de suite, toi tu zappes. je mourrai sur cette colline.",
+    "reaction": "tu confonds écouter en boucle et être bloqué en 2015",
+    "surprise": 3,
+    "preuves": [
+     {
+      "kind": "stat",
+      "personne": "a",
+      "ref": "stats.reecoute_ratio",
+      "valeur": 1.8
      },
      {
       "kind": "stat",
       "personne": "b",
-      "ref": "stats.genres_minutes.Rap/Hip Hop",
-      "valeur": 420
+      "ref": "stats.reecoute_ratio",
+      "valeur": 1.4
+     }
+    ],
+    "preuves_rejetees": []
+   },
+   {
+    "type": "commun",
+    "prompt": "Le son sur lequel on va s'entendre",
+    "constat": "Vous avez Mila Moja de Bad Bunny et Safaera en commun, un morceau rare dans vos deux bibliothèques.",
+    "card": "Safaera de Bad Bunny, ce son là on le met en soirée et personne ne peut dire non",
+    "reaction": "tu sais qu'on va le chanter faux ensemble",
+    "surprise": 4,
+    "preuves": [
+     {
+      "kind": "titre",
+      "personne": "a",
+      "ref": "889550982",
+      "valeur": null
+     },
+     {
+      "kind": "titre",
+      "personne": "b",
+      "ref": "889550982",
+      "valeur": null
      }
     ],
     "preuves_rejetees": []
@@ -1538,68 +6312,231 @@
   ],
   "rejetes": [
    {
-    "type": "detail",
-    "sujet": "b",
-    "constat": "Selim a un fandom sur Mac Miller avec un rang de 10856.",
-    "titre": "fan de mac miller",
-    "card": "il fait partie des fans de mac miller, toi tu es sur daft punk avec 12647.",
-    "question": "tu aurais pensé qu'on se retrouve sur des fandoms aussi différents ?",
+    "type": "decouverte",
+    "prompt": "Laisse-moi te convertir à",
+    "constat": "LUI_OU_ELLE garde Odeal en artiste qu'il est seul à écouter, absent de ta bibliothèque, et a Paradise de Hamza en favori.",
+    "card": "odeal c'est le son qu'il te manque. paradise de hamza en favori, tu tiens quoi après ça ?",
+    "reaction": "ok mais tu écoutes Hamza depuis 2017 et tu tiens la pression ?",
+    "surprise": 3,
+    "preuves": [
+     {
+      "kind": "artiste",
+      "personne": "b",
+      "ref": "Odeal",
+      "valeur": null
+     },
+     {
+      "kind": "album",
+      "personne": "b",
+      "ref": "Paradise",
+      "valeur": null
+     },
+     {
+      "kind": "artiste",
+      "personne": "a",
+      "ref": "Hamza",
+      "valeur": null
+     }
+    ],
+    "preuves_rejetees": []
+   },
+   {
+    "type": "decouverte",
+    "prompt": "Laisse-moi te convertir à",
+    "constat": "Kiddy a Joyce Wrice en fan rang 507, artiste absente de la bibliothèque de Nawilo.",
+    "card": "joyce wrice > la moitié de ta playlist rnb. laisse-moi te convertir à elle pendant que tu peux encore.",
+    "reaction": "joyce wrice je la connais déjà sans l'avoir écoutée, mais le titre break me fera peut-être changer d'avis",
+    "surprise": 4,
+    "preuves": [
+     {
+      "kind": "artiste",
+      "personne": "b",
+      "ref": "Joyce Wrice",
+      "valeur": null
+     },
+     {
+      "kind": "stat",
+      "personne": "b",
+      "ref": "stats.top_artistes_minutes.Joyce Wrice",
+      "valeur": 112
+     }
+    ],
+    "preuves_rejetees": []
+   },
+   {
+    "type": "moment",
+    "prompt": "Toi et moi, pas à la même heure",
+    "constat": "Tu écoutes surtout l'après-midi, il écoute le matin et le soir, à volume très bas le matin.",
+    "card": "moi c'est le matin en mode doux et le soir en mode bruyant. toi tu dors encore frr",
+    "reaction": "ton réveil c'est mon coucher, on peut rien faire",
     "surprise": 3,
     "preuves": [
      {
       "kind": "stat",
+      "personne": "a",
+      "ref": "stats.periodes_pct.afternoon",
+      "valeur": 31
+     },
+     {
+      "kind": "stat",
       "personne": "b",
-      "ref": "stats.fandom",
-      "valeur": 10856
+      "ref": "stats.periodes_pct.morning",
+      "valeur": 33
      },
      {
       "kind": "stat",
       "personne": "a",
-      "ref": "stats.fandom",
-      "valeur": 12647
+      "ref": "stats.periodes_pct.evening",
+      "valeur": 36
      }
     ],
     "preuves_rejetees": [
      {
       "kind": "stat",
+      "personne": "a",
+      "ref": "stats.periodes_pct.afternoon",
+      "valeur": 31
+     }
+    ]
+   },
+   {
+    "type": "decouverte",
+    "prompt": "Laisse-moi te convertir à",
+    "constat": "Il écoute Odeal et Metro Boomin, deux artistes absents de ta bibliothèque.",
+    "card": "odeal, \"London Summers\" en boucle. tu tiens pas 3 minutes sans passer à autre chose",
+    "reaction": "tu veux que je te mette Rush direct ou tu fais le difficile",
+    "surprise": 4,
+    "preuves": [
+     {
+      "kind": "artiste",
       "personne": "b",
-      "ref": "stats.fandom",
-      "valeur": 10856
+      "ref": "Odeal",
+      "valeur": null
      },
+     {
+      "kind": "titre",
+      "personne": "b",
+      "ref": "3364149161",
+      "valeur": null
+     }
+    ],
+    "preuves_rejetees": [
+     {
+      "kind": "titre",
+      "personne": "b",
+      "ref": "3364149161",
+      "valeur": null
+     }
+    ]
+   },
+   {
+    "type": "ecart",
+    "prompt": "On va s'embrouiller sur",
+    "constat": "TOI écoutes surtout le matin et l'après-midi, LUI_OU_ELLE écoute le soir à volume très bas.",
+    "card": "je mets Hamza le soir pour dormir, toi tu lances Drake à 9h du mat. red flag ou complémentarité ?",
+    "reaction": "je mets Drake à 9h parce que je suis déjà en retard",
+    "surprise": 3,
+    "preuves": [
      {
       "kind": "stat",
       "personne": "a",
-      "ref": "stats.fandom",
-      "valeur": 12647
+      "ref": "stats.periodes_pct.morning",
+      "valeur": 3
+     },
+     {
+      "kind": "stat",
+      "personne": "b",
+      "ref": "stats.periodes_pct.evening",
+      "valeur": 36
+     },
+     {
+      "kind": "artiste",
+      "personne": "b",
+      "ref": "Hamza",
+      "valeur": null
      }
-    ]
+    ],
+    "preuves_rejetees": []
+   },
+   {
+    "type": "decouverte",
+    "prompt": "Laisse-moi te convertir à",
+    "constat": "LUI_OU_ELLE écoute Odeal et Metro Boomin, deux artistes absents de ta bibliothèque.",
+    "card": "Metro Boomin 'Metro Boomin Presents: A Futuristic Summa' > tout ce que t'as en favori. aucun débat.",
+    "reaction": "tu peux pas me convertir au gros son du cinéma en 2025 frr",
+    "surprise": 4,
+    "preuves": [
+     {
+      "kind": "album",
+      "personne": "b",
+      "ref": "Metro Boomin Presents: A Futuristic Summa (Hosted by DJ Spinz)",
+      "valeur": null
+     },
+     {
+      "kind": "artiste",
+      "personne": "b",
+      "ref": "Metro Boomin",
+      "valeur": null
+     }
+    ],
+    "preuves_rejetees": []
+   },
+   {
+    "type": "habitude",
+    "prompt": "Ce que mes écoutes disent de moi",
+    "constat": "LUI_OU_ELLE a une signature plus récente, médiane 2019 contre 2023 pour toi, et un tempo médian plus haut, 127 contre 120 BPM.",
+    "card": "j'écoute des sons de 2019 à fond à 127 BPM, toi tu veux du 2023 posé. c'est pas le même tempo, c'est une autre vie",
+    "reaction": "moi je dors sur du 120 BPM, on verra qui tient la cadence",
+    "surprise": 3,
+    "preuves": [
+     {
+      "kind": "stat",
+      "personne": "a",
+      "ref": "signature.annee_mediane",
+      "valeur": 2023
+     },
+     {
+      "kind": "stat",
+      "personne": "b",
+      "ref": "signature.annee_mediane",
+      "valeur": 2019
+     },
+     {
+      "kind": "stat",
+      "personne": "b",
+      "ref": "signature.tempo_median_bpm",
+      "valeur": 127
+     }
+    ],
+    "preuves_rejetees": []
    }
   ],
   "cta": [
    {
     "type": "concert",
-    "texte": "Justice au zénith paris le 16 décembre, à deux c'est green flag."
+    "texte": "Odeal en concert à Berlin le 29 novembre"
    },
    {
     "type": "mix",
-    "texte": "un mix Nujabes et Mac Miller pour lancer la conversation."
+    "texte": "Un mix Hamza pour découvrir Paradise en entier"
    },
    {
     "type": "album",
-    "texte": "l'album Discovery de Daft Punk, la base commune de vos soirées."
+    "texte": "Écoute Zombie Life de Hamza, le favori de LUI_OU_ELLE"
    }
   ],
-  "nb_proposes": 15
+  "nb_proposes": 22
  },
  "metriques": {
   "modele": "anthropic/claude-haiku-5.5",
   "exploration": {
-   "secondes": 14.3,
-   "cout_usd": 0.0027323
+   "secondes": 9.1,
+   "cout_usd": 0.727,
+   "appels": 4
   },
   "infos_profil": {
-   "secondes": 3.6,
-   "cout_usd": 0.0007697
+   "secondes": 3.5,
+   "cout_usd": 0.0008308
   }
  }
 }
