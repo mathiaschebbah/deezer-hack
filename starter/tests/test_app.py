@@ -164,6 +164,17 @@ class SampleTests(unittest.TestCase):
         self.assertEqual(len(sent), 1)
         self.assertEqual(values['SECRET'], 'private')
 
+    def test_accounts_trust_jwt_expiry_over_expires_in(self):
+        import accounts, base64, json as js
+        env = self.root / '.env'
+        jwt = lambda exp: 'h.' + base64.urlsafe_b64encode(js.dumps({'exp': exp}).encode()).decode().rstrip('=') + '.s'
+        accounts.save_slot('a', 'mimi', jwt(1360), 'r', 4600, env)   # .env dit 4600, le jeton dit 1360
+        calls = []
+        fake = lambda url, payload, headers=None: calls.append(1) or {'access_token': jwt(2000), 'expires_in': 3600}
+        accounts.access_token('a', env, now=lambda: 1340, post=fake)  # 20 s avant la vraie expiration : renouvellement
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(accounts.read_env(env)['DEEZER_SLOT_A_TOKEN_EXPIRES_AT'], '2000')
+
     def test_callback_requires_own_cookie_and_one_time_state(self):
         params = self.begin()
         callback = '/callback?state=' + params['state'][0] + '&code=x'

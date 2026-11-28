@@ -1,95 +1,145 @@
 {
-// Léa utilise l'appli : elle découvre le profil de Selim, le like avec un commentaire, puis écrit et lance le mix.
+// L'utilisatrice (D.a) est sur Hinge : elle découvre le profil de D.b, like un élément avec un commentaire, matche, écrit, puis lance le mix à deux.
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
-let D, view = 'decouvrir', liked = null, sent = [], mix = [], playing = null, why = '';
+// msgs : la conversation avec D.b ({de: 'a'|'b', texte, heure}) ; used : textes d'icebreakers déjà posés dans la saisie
+let D, view = 'explorer', liked = null, msgs = [], used = new Set(), iceOpen = false, duoClosed = false, mix = [], playing = null, why = '', likeables = {};
 const me = () => D.a.features.prenom, them = () => D.b.features.prenom;
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
-// Profil dans la mise en page des applis de rencontre : en-tête, photos, prompts, sondage, prompt audio, infos.
+// icônes au trait, grille 24 (dessins maison, pas ceux de Hinge)
+const svg = (d, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ROSETTE = 'M14.38 3.11A2.6 2.6 0 0 1 18.51 5.49A2.6 2.6 0 0 1 20.89 9.62A2.6 2.6 0 0 1 20.89 14.38A2.6 2.6 0 0 1 18.51 18.51A2.6 2.6 0 0 1 14.38 20.89A2.6 2.6 0 0 1 9.62 20.89A2.6 2.6 0 0 1 5.49 18.51A2.6 2.6 0 0 1 3.11 14.38A2.6 2.6 0 0 1 3.11 9.62A2.6 2.6 0 0 1 5.49 5.49A2.6 2.6 0 0 1 9.62 3.11A2.6 2.6 0 0 1 14.38 3.11z';  // rosette à 12 festons
 const I = {
   back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
-  undo: '<svg viewBox="0 0 24 24"><path d="M9 7H5V3M5 7a8 8 0 1 1-1 7"/></svg>',
   more: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>',
-  badge: '<svg class="badge-v" viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" class="tick"/></svg>',
-  age: '<svg viewBox="0 0 24 24"><path d="M6 20h12M8 20v-7h8v7M12 13V9M10 6.5a2 2 0 1 0 4 0C14 5 12 3 12 3s-2 2-2 3.5z"/></svg>',
-  note: '<svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg>',
-  pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>',
-  sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>',
-  car: '<svg viewBox="0 0 24 24"><path d="M4 16V12l2-5h12l2 5v4M4 16h16M7 16v2M17 16v2"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg>',
-  search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
-  play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
-  pause: '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>',
+  badge: `<svg class="badge-v" viewBox="0 0 24 24" aria-label="vérifié" role="img"><path d="${ROSETTE}"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" class="tick"/></svg>`,
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>',
+  sliders: svg('M3 5.5h9M18 5.5h3M3 12h2.5M11.5 12H21M3 18.5h10M19 18.5h2M15 3a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5zM8.5 9.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5zM16 16a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5z'),
+  chev: svg('M6 9l6 6 6-6'),
+  undo: svg('M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11'),
+  dots: svg('M5 12h.01M12 12h.01M19 12h.01'),
+  heart: svg('M12 20.2s-7.4-4.6-7.4-10.3A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.4 2.7c0 5.7-7.4 10.3-7.4 10.3z'),
+  rewind: svg('M20 12a8 8 0 1 1-2.5-5.8M20 4.5v4h-4M12 8v4.5l3 1.8'),
+  x: svg('M6 6l12 12M18 6L6 18', 'x'),
+  info: svg('M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18zM12 11v5.5M12 7.6h.01', 'info'),
+  rose: svg('M6.5 6.5c0 4 2.4 6.5 5.5 6.5s5.5-2.5 5.5-6.5M6.5 6.5c1.6-.2 3-1 3.8-2.6.6.8 1.1 1.1 1.7 1.1s1.1-.3 1.7-1.1c.8 1.6 2.2 2.4 3.8 2.6M12 5c-1.6.4-2.4 2-1.6 3.1s2.9.8 3-.7M12 13v8M12 17.5c-.4-1.9-2-3.1-4.2-3.1.2 2 1.9 3.3 4.2 3.1z'),
+  sparkle: svg('M12 3q1 8 9 9q-8 1-9 9q-1-8-9-9q8-1 9-9z'),
+  pen: svg('M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'),
+  gear: svg('M10.1 5L10.5 2.5L13.5 2.5L13.9 5L15.6 5.8L17.6 4.2L19.8 6.4L18.2 8.4L19 10.1L21.5 10.5L21.5 13.5L19 13.9L18.2 15.6L19.8 17.6L17.6 19.8L15.6 18.2L13.9 19L13.5 21.5L10.5 21.5L10.1 19L8.4 18.2L6.4 19.8L4.2 17.6L5.8 15.6L5 13.9L2.5 13.5L2.5 10.5L5 10.1L5.8 8.4L4.2 6.4L6.4 4.2L8.4 5.8zM12 9a3 3 0 1 1 0 6a3 3 0 1 1 0-6z'),
+  note: svg('M9 18V6l10-2v12M9 18a2 2 0 1 1-4 0a2 2 0 1 1 4 0zM19 16a2 2 0 1 1-4 0a2 2 0 1 1 4 0z'),
+  regen: svg('M20 12a8 8 0 1 1-2.3-5.7M20 4v4.5h-4.5'),
+  phone: svg('M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'),
+  video: svg('M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 10l5-3v10l-5-3'),
+  mic: svg('M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21'),
+  up: svg('M12 19V5M6 11l6-6 6 6'),
+  chevl: svg('M15 5l-7 7 7 7'),
 };
-let likeables = {};
-function heart(key) { return `<button class="heart${liked && liked.key === key ? ' on' : ''}" data-like="${esc(key)}" aria-label="Liker">${HEART}</button>`; }
-function wave(seed) {  // forme d'onde décorative, stable pour un titre donné
-  let x = +String(seed).slice(-6) || 7, bars = '';
-  for (let i = 0; i < 44; i++) { x = (x * 9301 + 49297) % 233280; const h = 4 + (x / 233280) * 26 * Math.abs(Math.sin(i / 5)); bars += `<rect x="${i * 5}" y="${18 - h / 2}" width="2.4" height="${h}" rx="1.2"/>`; }
-  return `<svg class="wave" viewBox="0 0 220 36" preserveAspectRatio="none">${bars}</svg>`;
-}
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const HMARK = '<span class="hmark" aria-hidden="true"><img src="/brand/hinge-h.svg" alt=""></span>';
 
-function decouvrir() {
-  const f = D.b.features, cards = D.texte.cards_b, L = Object.fromEntries(D.b.labels.map(l => [l.situation, l.etiquette]));
-  const song = D.mix.find(t => t.de === 'b' && t.lufs !== undefined && f.top_artistes.includes(t.artiste)) || D.mix.find(t => t.de === 'b');
-  const alb = D.commun.meme_artiste_album_different[0];
-  likeables = {photo1: {photo: 'p1'}, photo2: {photo: 'p2', cap: 'son album de chevet'}, photo3: {photo: 'p3'}};
-  cards.forEach((c, i) => likeables['c' + i] = {titre: c.titre, texte: c.texte});
-  const poll = D.texte.cta.map((c, i) => ({key: 'poll' + i, texte: c.texte}));
-  poll.forEach(p => likeables[p.key] = {titre: 'choisis notre premier date', texte: p.texte});
-  likeables.voice = {titre: 'je ne m\'arrête pas de parler de', texte: song ? `${song.titre}, ${song.artiste}` : ''};
-  // Data Cards habillées Deezer : ce sont elles qui portent l'insight tiré des écoutes
-  const card = i => cards[i] ? `<div class="prompt dzc"><div class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">d'après ses écoutes</span></div>
-    <div class="q">${esc(cards[i].titre)}</div><div class="a">${esc(cards[i].texte)}</div>
-    ${cards[i].base?.length ? `<div class="dzproof">trouvé dans : ${esc(cards[i].base.join(' · '))}</div>` : ''}${heart('c' + i)}</div>` : '';
-  const rows = [[I.sun, L.matin], [I.car, L.voiture], [I.search, L.fidelite], [I.pin, 'Paris']].filter(r => r[1]);
+// une image absente (photo pas encore déposée, fichier de marque manquant) est retirée : le repli posé dessous apparaît
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+const ph = (who, n, alt = '') => `<div class="ph g${n}" data-i="${esc([...String(D[who].features.prenom || '?')][0].toUpperCase())}"><img src="/photos/${who}-${n}.jpg" alt="${esc(alt)}"></div>`;
+const like = key => `<button class="like${liked?.key === key ? ' on' : ''}" data-like="${esc(key)}" aria-label="Liker">${I.heart}</button>`;
+const heart = key => `<button class="heart${liked?.key === key ? ' on' : ''}" data-like="${esc(key)}" aria-label="Liker">${HEART}</button>`;
+
+function explorer() {
+  const f = D.b.features, cards = D.texte.cards_b || [], L = Object.fromEntries((D.b.labels || []).map(l => [l.situation, l.etiquette]));
+  const song = D.mix.find(t => t.de === 'b' && (f.top_artistes || []).includes(t.artiste)) || D.mix.find(t => t.de === 'b');
+  likeables = {p1: {photo: 1}, p2: {photo: 2}};  // Kiddy a deux photos
+  cards.forEach((c, i) => likeables['c' + i] = {titre: c.titre, texte: c.texte, reaction: c.reaction});
+  // cartes de réponse façon Hinge, remplies avec ses vraies données d'écoute (absentes : la carte saute)
+  const answers = [['Mon album de chevet', f.albums_favoris?.[0]],
+    ['Je ne m\'arrête pas de parler de', song && `${song.titre}, ${song.artiste}`, song],
+    ['Le matin, en musique', L.matin || f.top_artistes?.[1]]]
+    .filter(a => a[1]).map(([titre, texte, s], i) => {
+      likeables['r' + i] = {titre, texte};
+      return `<div class="ans"><p class="q">${esc(titre)}</p><p class="a">${esc(texte)}${s ? '' : ' <i class="sp"></i>'}</p>
+        ${s ? `<button class="listen" data-song="${esc(s.id)}">${playing === s.id ? I.pause : I.play}<span>Écouter l'extrait</span></button>` : ''}${like('r' + i)}</div>`;
+    });
+  const dzc = i => cards[i] ? `<div class="prompt dzc"><div class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">d'après mes écoutes</span></div>
+    <div class="q">${esc(cards[i].titre)}</div><div class="a">${esc(cards[i].texte)}</div>${heart('c' + i)}</div>` : '';
+  const photo = n => `<div class="pcard">${ph('b', n, `Photo de ${f.prenom}`)}${like('p' + n)}</div>`;
   $('view').innerHTML = `
-    <header class="topbar"><button aria-label="Retour" class="ic">${I.back}</button>
-      <div class="tname">${esc(f.prenom)} ${I.badge}</div>
-      <div class="tright"><button class="ic regen" id="regen" aria-label="Régénérer les textes">${I.undo}</button><button class="ic" aria-label="Plus">${I.more}</button></div></header>
-    <div class="phead"><div class="name">${esc(f.prenom)} ${I.badge}</div><div class="meta">il/lui · <span class="act">actif aujourd'hui</span> · <span class="dz"><span class="dzword" role="img" aria-label="Deezer"></span></span></div></div>
-    <div class="photo p1">${heart('photo1')}</div>
-    ${card(0)}
-    <div class="photo p2"><div class="cap">${esc(alb ? `team ${alb.b}, sans débat` : 'son album de chevet')}</div>${heart('photo2')}</div>
-    <div class="poll"><div class="q">choisis notre premier date</div>
-      ${poll.map(p => `<div class="opt"><span>${esc(p.texte)}</span>${heart(p.key)}</div>`).join('')}</div>
-    ${song ? `<div class="prompt voice"><div class="q">je ne m'arrête pas de parler de</div>
-      <div class="player"><button class="vplay" data-song="${esc(song.id)}" aria-label="Écouter ${esc(song.titre)}">${playing === song.id ? I.pause : I.play}</button>${wave(song.id)}</div>
-      <div class="vt">${esc(song.titre)} · ${esc(song.artiste)}</div>${heart('voice')}</div>` : ''}
-    ${card(1)}
-    <div class="vit"><div class="vrow">${f.age ? `<span>${I.age}${esc(f.age)}</span>` : ''}<span>${I.note}${esc(f.top_artistes[0])}</span><span>${I.note}${esc(Object.keys(f.genres)[0] || '')}</span></div>
-      ${rows.map(([ic, t]) => `<div class="vline">${ic}<span>${esc(t)}</span></div>`).join('')}</div>
-    ${card(2)}
-    <div class="photo p3">${heart('photo3')}</div>
-    ${card(3)}
-    <button class="skip" aria-label="Passer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
-  $('view').querySelectorAll('[data-like]').forEach(b => b.onclick = () => openLike(b.dataset.like));
+    <div class="filters">${I.sliders}<span class="chip">Signals</span><span class="chip on">Âge ${I.chev}</span><span class="chip">Taille ${I.chev}</span><span class="chip">Type de relation ${I.chev}</span></div>
+    <div class="banner"><button class="bpill" id="link-dz">Relie Deezer</button><p>Relie ton compte Deezer pour voir ce que vos écoutes racontent de vous deux.</p></div>
+    <header class="phead"><h1>${esc(f.prenom)}</h1><span class="new">Nouveau membre</span><span class="undo">${I.undo}</span>
+      <details class="more"><summary aria-label="Plus d'options">${I.dots}</summary>
+        <div class="menu"><button id="regen" class="regen">${I.regen}Régénérer les textes</button></div></details></header>
+    <p class="pron">${f.pronoms ? `${esc(f.pronoms)} · ` : ''}Actif aujourd'hui</p>
+    ${photo(1)}${answers[0] || ''}${dzc(0)}${photo(2)}${answers[1] || ''}${dzc(1)}${answers[2] || ''}${dzc(2)}${dzc(3)}
+    <div class="float"><button class="fb" id="rewind" aria-label="Revenir">${I.rewind}</button><button class="fb" aria-label="Passer">${I.x}</button></div>`;
   $('regen').onclick = () => load(true);
-  const top = $('view').querySelector('.topbar');  // le nom n'apparaît dans la barre qu'une fois le grand titre passé
-  $('view').onscroll = () => top.classList.toggle('scrolled', $('view').scrollTop > 70);
+  $('link-dz').onclick = () => $('view').querySelector('.dzc')?.scrollIntoView({behavior: smooth(), block: 'start'});
+  $('rewind').onclick = () => $('view').scrollTo({top: 0, behavior: smooth()});
   $('view').querySelectorAll('[data-song]').forEach(b => b.onclick = () => {
     const p = $('player'), id = b.dataset.song;
     if (playing === id) { p.pause(); playing = null; } else { p.src = '/api/preview/' + id; p.play().catch(() => {}); playing = id; }
-    b.innerHTML = playing === id ? I.pause : I.play;
+    b.firstElementChild.outerHTML = playing === id ? I.pause : I.play;
   });
 }
-const SIT = {matin: 'le matin', trajet: 'en transport', voiture: 'en voiture', travail: 'au taf', sport: 'au sport', soir: 'le soir',
-  dormir: 'pour dormir', fete: 'en soirée', fidelite: 'découvertes', intensite: 'le son', epoque: 'époque', humeur: 'humeur', fan: 'artistes', temps: 'écoute'};
+
+function standouts() {
+  const f = D.b.features, c = (D.texte.cards_b || []).slice().sort((x, y) => x.texte.length - y.texte.length)[0];
+  likeables = {st: {titre: 'Et si je te disais que', texte: c?.texte}};
+  $('view').innerHTML = `<header class="thead"><h1>Standouts</h1>${I.info}<span class="roses">${I.rose}Roses (0)</span></header>
+    <div class="caro" id="caro"><div class="scard ghost"></div>
+      <article class="scard" id="st">${ph('b', 1, `Photo de ${f.prenom}`)}<h2>${esc(f.prenom)}${I.badge}</h2>
+        ${c ? `<div class="spanel"><p class="q">Et si je te disais que</p><p class="a">${esc(c.texte)}</p>
+          <button class="rose" data-like="st" aria-label="Envoyer une rose">${I.rose}</button></div>` : ''}</article>
+      <div class="scard ghost"></div><div class="scard ghost"></div></div>`;
+  const sc = $('caro'), st = $('st');  // on ouvre centré sur la carte de D.b, ses voisines neutres dépassent de chaque côté
+  sc.scrollLeft = st.offsetLeft - (sc.clientWidth - st.offsetWidth) / 2;
+}
+
+const empty = (illu, text) => `<div class="void"><img class="illu" src="/illu-${illu}.svg" alt=""><p class="vt">${text}</p>
+  <button class="bt dark" data-go="profil">Modifie le profil</button><button class="bt line">${I.sparkle}Passer à HingeX</button></div>`;
+
+function telike() {
+  const c = liked?.card;
+  $('view').innerHTML = `<header class="thead"><h1>Te like</h1></header>` + (liked
+    ? `<button class="lcard" data-go="chat"><span class="lbub">${esc(liked.comment || (c ? `Tu as liké « ${c.texte} »` : 'Tu as liké sa photo'))}</span>
+        <span class="lname">${esc(them())}</span>${ph('b', liked.photo || 1, `Photo de ${them()}`)}</button>`
+    : empty('telike', 'Complète ton profil pour commencer à recevoir des Likes'));
+}
+
+// Kiddy est déjà un match au lancement de la démo : la ligne existe d'emblée, le parcours like → match reste possible
+function matches() {
+  $('view').innerHTML = `<header class="thead"><h1>Matches</h1></header>
+    <button class="conv" data-go="chat">${ph('b', 1)}<span><b>${esc(them())}</b><small>${esc(msgs.at(-1)?.texte || 'À toi de jouer')}</small></span></button>`;
+}
+
+function profil() {
+  // fr-FR ne groupe qu'à partir de 5 chiffres (minimumGroupingDigits = 2) : on force l'espace fine dès 1 000
+  const f = D.a.features, h = f.habitudes || {}, nb = n => Number(n).toLocaleString('fr-FR').replace(/^(\d)(\d{3})(?!\d)/, '$1\u202f$2');
+  // chiffres réels de son compte, ceux que le serveur fournit
+  const stats = [[h.playlists, 'playlists'], [h.mois_couverts, 'mois'], [h.titres_favoris, 'favoris'],
+    [h.artistes_decouverts_mois, 'artistes/mois']].filter(s => s[0] != null).slice(0, 3);
+  $('view').innerHTML = `<header class="prhead"><span class="hlogo" role="img" aria-label="Hinge"><img src="/brand/hinge-logo.svg" alt=""></span><span class="prics">${I.sliders}${I.gear}</span></header>
+    <div class="avr"><svg class="ring" viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="54"/><circle class="arc" cx="56" cy="56" r="54" pathLength="100" stroke-dasharray="57 100" transform="rotate(90 56 56)"/></svg>
+      ${ph('a', 1, `Photo de ${f.prenom}`)}<span class="pen">${I.pen}</span><span class="pct">57&#8239;%</span></div>
+    <h1 class="prname">${esc(f.prenom)}${I.badge}</h1><p class="prsub">Profil incomplet</p>
+    <div class="prtabs"><span>Obtenir plus</span><span>Sécurité</span><span class="on">Mon Hinge<i></i></span></div>
+    <div class="pc hero"><span class="cic">${HMARK}<i class="bang" aria-hidden="true">!</i></span><h3>Complète ton profil</h3>
+      <p>Tu y es presque : encore quelques détails à ajouter pour commencer à matcher.</p><button class="bo">Modifie le profil</button></div>
+    <div class="pc row"><span class="cic">${I.note}</span><div><h3 class="dzt"><span class="dzword" role="img" aria-label="Deezer"></span> relié</h3>
+      <p>${stats.length ? stats.map(([n, l]) => `${esc(nb(n))} ${l}`).join(' · ') : 'Tes écoutes nourrissent tes Data Cards.'}</p></div></div>
+    <div class="pc row"><span class="cic">?</span><div><h3>Centre d'aide</h3><p>Sûreté, sécurité et plus encore</p></div></div>`;
+}
 
 // la meilleure question : album différent, puis ouverture de style, puis premier contraste de situation
 function bestIce() {
-  const qs = D.texte.icebreakers, rank = q => q.situation === 'album' ? 0 : q.situation === 'ouverture' ? 1 : 2;
+  const qs = D.texte.icebreakers || [], rank = q => q.situation === 'album' ? 0 : q.situation === 'ouverture' ? 1 : 2;
   return qs.slice().sort((x, y) => rank(x) - rank(y))[0]?.question || '';
 }
-const CTA_LABEL = {mix: 'écouter ensemble', concert: 'sortir ensemble', album: 'à écouter', abonnement: 'sur Deezer'};
-const dzCard = (label, text, attrs) => `<button type="button" class="dzice" ${attrs}><span class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">${esc(label)}</span></span><span class="iq">${esc(text)}</span></button>`;
-const dzIce = q => dzCard('pour lancer la conversation', q, 'data-ice');
+const dzIce = q => `<button type="button" class="dzice" data-ice><span class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">pour lancer la conversation</span></span><span class="iq">${esc(q)}</span></button>`;
 
 function openLike(key) {
-  const c = likeables[key] || {};
-  const best = bestIce();
+  const c = likeables[key] || {}, best = c.reaction || bestIce();
   $('sheet').innerHTML = `<div class="who">${esc(them())}</div><div class="panel">
-    ${c.photo ? `<div class="photo ${esc(c.photo)}" style="height:240px;margin:0 0 6px"></div>` : `<div class="prompt"><div class="q">${esc(c.titre)}</div><div class="a">${esc(c.texte)}</div></div>`}
+    ${c.photo ? ph('b', c.photo) : `<div class="prompt"><div class="q">${esc(c.titre)}</div><div class="a">${esc(c.texte)}</div></div>`}
     ${best ? dzIce(best) : ''}
     <input id="comment" placeholder="Ajouter un commentaire" aria-label="Commentaire">
     <button class="primary" id="send">Matcher avec ${esc(them())}</button>
@@ -98,49 +148,59 @@ function openLike(key) {
   $('sheet').querySelectorAll('[data-ice]').forEach(b => b.onclick = () => { $('comment').value = best; });
   $('cancel').onclick = () => { $('sheet').hidden = true; };
   $('send').onclick = () => {
-    liked = {key, card: c.texte ? c : null, comment: $('comment').value.trim()};
-    if (liked.comment) sent.push(liked.comment);
-    $('sheet').hidden = true; badges(); show('chat');
+    liked = {key, photo: c.photo, card: c.texte ? c : null, comment: $('comment').value.trim()};
+    if (liked.comment) say(liked.comment);
+    $('sheet').hidden = true; show('matches');
   };
 }
 
-function likes() {
-  const alb = D.commun.meme_artiste_album_different[0];
-  $('view').innerHTML = `<div class="h1">Tes likes <span class="pill">⚡ Boost</span></div><span class="select">Récents ▾</span>
-    <button class="likecard" id="lk"><span class="bubble">${esc(alb ? `team ${alb.b} ou team ${alb.a} ?` : 'on écoute pareil')}</span>
-      <div class="who">${esc(them())}</div><div class="photo p1 mini"></div></button>
-    <div class="grid2"><div class="likecard"><span class="small">a liké ta playlist</span><div class="who" style="font-size:18px">${esc(them())}</div></div>
-    <div class="likecard"><span class="small">même pont sonore</span><div class="who" style="font-size:18px">${esc(D.commun.pont_sonore?.b.playlist || '')}</div></div></div>`;
-  $('lk').onclick = () => show('decouvrir');
+const hhmm = () => new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+const say = texte => msgs.push({de: 'a', texte, heure: hhmm()});
+
+// Rangée d'icebreakers Deezer au-dessus de la saisie : accroches (D.texte.icebreakers), invitation dans le Flow, puis CTA
+function ideas() {
+  const ctas = D.texte.cta || D.exploration?.cta || [], show1 = D.commun.concerts?.[0];
+  const card = (kind, label, texte, action = '') => used.has(texte) ? '' :
+    `<div class="dzice ice ${kind}" role="button" tabindex="0" data-txt="${esc(texte)}"><span class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">d'après vos écoutes</span><span class="kind">${label}</span></span><span class="iq">${esc(texte)}</span>${action}</div>`;
+  const ACT = {mix: ['Mix', '<button class="act" data-mix>Lancer le mix</button>'],
+    concert: ['Concert', `<a class="act" href="#" data-fake title="Lien affilié Deezer factice pour la démo">Réserver</a>`],
+    album: ['Album', '<button class="act" data-album>Écouter</button>'], abonnement: ['Deezer', '']};
+  return [...(D.texte.icebreakers || []).map(q => card('hook', 'Accroche', q.question)),
+    card('flow', 'Invite dans ton Flow', 'Je t\'invite dans mon Flow, dis-moi ce que t\'en penses', '<span class="flowdot">Flow</span>'),
+    ...ctas.map(c => card('cta', (ACT[c.type] || ['Deezer'])[0], c.texte, (ACT[c.type] || [])[1] || ''))].join('');
 }
 
 function chat() {
-  const best = bestIce();
-  const msgs = [];
-  if (liked && liked.card) msgs.push(`<div class="liked-ref"><span>a liké</span>${esc(liked.card.texte)}</div>`);
-  sent.forEach(m => msgs.push(`<div class="bub me">${esc(m)}</div>`));
-  $('view').classList.add('chatview');
+  const thread = msgs.map((m, i) => {
+    const next = msgs[i + 1], last = !next || next.de !== m.de, time = next && m.heure !== msgs[i - 1]?.heure;  // heure à chaque nouvelle minute, « Envoyé » sous le dernier
+    return `${m.de === 'b' && last ? `<div class="mrow them">${ph('b', 1)}` : `<div class="mrow ${m.de === 'a' ? 'me' : 'them'}">`}<div class="bub ${m.de === 'a' ? 'me' : 'them'}${last ? ' end' : ''}">${esc(m.texte)}</div></div>
+      ${m.de === 'a' && time ? `<p class="mtime">${esc(m.heure)}</p>` : ''}`;
+  }).join('') + (msgs.at(-1)?.de === 'a' ? '<p class="mtime">Envoyé</p>' : '');
+  const open = !msgs.length || iceOpen;
   $('view').innerHTML = `
-    <header class="topbar"><button class="ic" data-go="likes" aria-label="Retour">${I.back}</button>
-      <div class="tname">${esc(them())} ${I.badge}</div><div class="tright"><button class="ic" aria-label="Plus">${I.more}</button></div></header>
-    <nav class="ctabs"><button aria-current="page">Chat</button><button data-go="decouvrir">Profil</button></nav>
-    <div class="thread">${msgs.length ? msgs.join('') : `<p class="hint">like un élément du profil de ${esc(them())} pour commencer</p>`}</div>
-    <div class="dock">
-      <p class="hint">double tape pour liker un message</p>
-      <div class="ideas">${best && !sent.includes(best) ? dzIce(best) : ''}${D.texte.cta.map(c => dzCard(CTA_LABEL[c.type] || 'sur Deezer', c.texte, `data-cta="${esc(c.type)}"`)).join('')}</div>
-      <form class="send" id="compose"><input id="txt" placeholder="Envoyer un message" aria-label="Message"><button class="mic" aria-label="Envoyer"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form>
-    </div>`;
-  $('view').querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
-  $('view').querySelectorAll('[data-ice]').forEach(b => b.onclick = () => { $('txt').value = best; $('txt').focus(); });
-  $('compose').onsubmit = e => { e.preventDefault(); const t = $('txt').value.trim(); if (t) { sent.push(t); chat(); } };
-  $('view').querySelectorAll('.bub').forEach(b => b.ondblclick = () => b.classList.toggle('loved'));
-  $('view').querySelectorAll('[data-cta]').forEach(b => b.onclick = () => {
-    const t = b.dataset.cta, alb = D.commun.meme_artiste_album_different[0];
-    if (t === 'mix') return show('mix');
-    if (t === 'concert' && D.commun.concerts[0]) window.open(D.commun.concerts[0].sources.defaultUrl, '_blank', 'noopener');
-    if (t === 'album' && alb) window.open('https://www.deezer.com/search/' + encodeURIComponent(alb.artiste + ' ' + alb.b), '_blank', 'noopener');
+    <header class="chead"><button class="back" data-go="matches" aria-label="Retour aux matches">${I.chevl}</button><h1>${esc(them())}</h1>
+      <span class="cics">${I.phone}${I.video}${I.dots}</span></header>
+    <nav class="ctabs2"><button aria-current="page">Chat</button><i aria-hidden="true"></i><button data-go="explorer">Profil</button></nav>
+    <div class="thread2">${liked?.card ? `<div class="liked-ref"><span>a liké</span>${esc(liked.card.texte)}</div>` : ''}${msgs.length ? thread
+      : `<div class="matched">${ph('b', 1, `Photo de ${them()}`)}<p>Vous avez matché avec ${esc(them())}</p><small>Lance la conversation avec un icebreaker Deezer</small></div>`}</div>
+    ${msgs.length >= 4 && !duoClosed ? `<div class="duo"><span class="dzword" role="img" aria-label="Deezer"></span><p>Passez à Deezer Duo : un abonnement pour vous deux</p><button id="duo-x" aria-label="Fermer">${I.x}</button></div>` : ''}
+    <div class="ices"${open ? '' : ' hidden'}>${ideas()}</div>
+    <form class="compose2" id="compose">${msgs.length ? `<button type="button" class="icebtn" id="icebtn" aria-expanded="${open}">Icebreakers</button>` : ''}
+      <input id="txt" placeholder="Envoie un message" aria-label="Message" autocomplete="off"><button class="sendb" id="sendb" aria-label="Micro">${I.mic}</button></form>`;
+  const txt = $('txt'), btn = $('sendb');
+  const sync = () => { const on = !!txt.value.trim(); btn.classList.toggle('on', on); btn.innerHTML = on ? I.up : I.mic; btn.setAttribute('aria-label', on ? 'Envoyer' : 'Micro'); };
+  txt.oninput = sync;
+  $('compose').onsubmit = e => { e.preventDefault(); const t = txt.value.trim(); if (t) { say(t); iceOpen = false; chat(); } };
+  $('view').querySelectorAll('.ice').forEach(c => c.onclick = e => {
+    if (e.target.closest('[data-mix]')) return show('mix');
+    if (e.target.closest('[data-fake]')) return e.preventDefault();  // lien affilié factice
+    if (e.target.closest('[data-album]')) { const alb = D.commun.meme_artiste_album_different?.[0]; return alb && window.open('https://www.deezer.com/search/' + encodeURIComponent(alb.artiste + ' ' + alb.b), '_blank', 'noopener'); }
+    used.add(c.dataset.txt); txt.value = c.dataset.txt; c.remove(); sync(); txt.focus();  // l'utilisatrice garde la main : rien n'est envoyé
   });
-  const th = $('view').querySelector('.thread'); th.scrollTop = th.scrollHeight;
+  if ($('icebtn')) $('icebtn').onclick = () => { iceOpen = !iceOpen; chat(); $('txt').focus(); };
+  if ($('duo-x')) $('duo-x').onclick = () => { duoClosed = true; chat(); };
+  $('view').querySelectorAll('.bub').forEach(b => b.ondblclick = () => b.classList.toggle('loved'));
+  const th = $('view').querySelector('.thread2'); th.scrollTop = th.scrollHeight;
 }
 
 function initMix() {
@@ -159,7 +219,8 @@ const REACT = {
 };
 function mixView() {
   $('view').classList.add('dark');
-  $('view').innerHTML = `<div class="mut">mix à deux · extraits Deezer</div><div class="mixh">${esc(me())} × ${esc(them())}</div>
+  $('view').innerHTML = `<button class="ic mback" data-go="chat" aria-label="Retour">${I.back}</button>
+    <div class="mut">mix à deux · extraits Deezer</div><div class="mixh">${esc(me())} × ${esc(them())}</div>
     <div class="why">${esc(why)}</div>
     <div class="react"><button data-r="calme">plus calme</button><button data-r="energie">plus d'énergie</button><button data-r="a">plus de ${esc(me())}</button><button data-r="b">plus de ${esc(them())}</button><button data-r="ban">pas celui-là</button></div>
     ${mix.slice(0, 15).map((t, i) => `<div class="trk${playing === t.id ? ' on' : ''}"><button class="play" data-p="${i}" aria-label="Écouter ${esc(t.titre)}">${playing === t.id ? '❚❚' : '▶'}</button>
@@ -172,31 +233,33 @@ function mixView() {
   });
 }
 
-function badges() {
-  $('badge-likes').hidden = false; $('badge-likes').textContent = '1';
-  $('badge-chat').hidden = !liked; $('badge-chat').textContent = '1';
-}
+const TAB = {chat: 'matches', mix: 'matches'};  // écrans poussés : l'onglet parent reste allumé
 function show(v) {
   view = v;
-  $('view').onscroll = null;
-  $('view').classList.remove('dark', 'chatview');
-  document.querySelector('meta[name=theme-color]').content = v === 'mix' ? '#121216' : '#fefcfb';
-  document.querySelectorAll('.tabbar button').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  if (v === 'chat') $('badge-chat').hidden = true;
-  ({decouvrir, likes, chat, mix: mixView})[v]();
+  document.querySelector('.app').dataset.v = v;
+  $('view').className = 'view ' + v;
+  document.querySelector('meta[name=theme-color]').content = v === 'mix' ? '#121216' : '#fdfbfa';
+  document.querySelectorAll('.tabbar button').forEach(b => b.dataset.v === (TAB[v] || v) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  ({explorer, standouts, telike, matches, profil, chat, mix: mixView})[v]();
   $('view').scrollTop = 0;
 }
 document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => show(b.dataset.v));
+$('view').addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'), lk = e.target.closest('[data-like]');
+  if (go) show(go.dataset.go); else if (lk) openLike(lk.dataset.like);
+});
 
-// pour la démo : le bouton de l'en-tête relance toute la chaîne (qualification et rédaction LLM) et repart de zéro
+// pour la démo : « Régénérer les textes » (menu ⋯ d'Explorer) relance toute la chaîne côté serveur et repart de zéro
 async function load(refresh) {
-  const btn = document.getElementById('regen');
+  const btn = $('regen');
   if (btn) { btn.classList.add('spin'); btn.disabled = true; }
   try {
     const r = await fetch('/api/demo' + (refresh ? '?refresh=1' : ''));
     if (!r.ok) throw r.status;
     D = await r.json();
-    liked = null; sent = []; playing = null; $('player').pause(); initMix(); badges(); show(view);
+    liked = null; msgs = []; used = new Set(); iceOpen = false; duoClosed = false; playing = null; $('player').pause(); initMix();
+    $('tab-av').innerHTML = ph('a', 1);
+    show(view);
   } catch (e) {
     if (btn) { btn.classList.remove('spin'); btn.disabled = false; }
     if (!D) $('view').innerHTML = '<p class="empty">Le serveur ne répond pas.</p>';

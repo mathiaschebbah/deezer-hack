@@ -1,4 +1,4 @@
-"""Backend de la démo : profils synthétiques -> features -> LLM -> JSON pour la maquette. python demo/server.py"""
+"""Backend de la démo : vrais comptes Deezer (dump Pipe) -> features -> LLM -> JSON pour l'appli. python demo/server.py"""
 import json
 import sys
 import urllib.request
@@ -8,13 +8,12 @@ from flask import Flask, jsonify, redirect, request, send_from_directory
 
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT))
-from features import commun, features  # noqa: E402
+from features import commun, concerts, features, profile  # noqa: E402
 import insights  # noqa: E402
 from explore import explore  # noqa: E402
 from concurrent.futures import ThreadPoolExecutor  # noqa: E402
 
-DATA, CACHE = ROOT / 'data' / 'profiles.json', ROOT / 'data' / 'demo.json'
-A, B = 'synth-lea', 'synth-sami'
+CACHE = ROOT / 'data' / 'demo.json'
 app = Flask(__name__, static_folder=None)
 
 # Mot de passe devant le site : APP_PASSWORD vient des secrets Nerdit, jamais du dépôt.
@@ -38,52 +37,32 @@ def gate():
 
 
 def build():
-    d = json.loads(DATA.read_text(encoding='utf-8'))
-    me_a, me_b = d['profiles'][A]['me'], d['profiles'][B]['me']
-    fa, fb = features(me_a, d['audio']), features(me_b, d['audio'])
-    common = commun(me_a, me_b, fa, fb, d['concerts'])
+    pa, pb = profile('a'), profile('b')
+    fa, fb = features(pa), features(pb)
+    shows = concerts(pa, pb)
+    common = commun(pa, pb, fa, fb, shows)
     with ThreadPoolExecutor(2) as ex:  # l'exploration (gros appel) et les infos du profil tournent en parallèle
-        fut_x = ex.submit(explore, me_a, me_b, d['audio'], d['concerts'])
+        fut_x = ex.submit(explore, pa, pb, shows, common)
         fut_q = ex.submit(insights.qualify, fb)
         (x, mx), (lb, rb, mb) = fut_x.result(), fut_q.result()
-    text = {'cards_b': [{'titre': i['titre'], 'texte': i['card'], 'type': i['type'],
-                         'base': [proof_label(d, p) for p in i['preuves'][:3]]}
-                        for i in x['insights'][:4]],
-            'icebreakers': [{'question': i['question'], 'situation': i['type']} for i in x['insights']],
+    text = {'cards_b': [{'titre': i['prompt'], 'texte': i['card'], 'type': i['type'], 'reaction': i['reaction']} for i in x['insights']],
+            'icebreakers': [{'question': i['reaction'], 'situation': i['type']} for i in x['insights']],
             'cta': x['cta']}
     pool = []
-    for key, me in (('a', me_a), ('b', me_b)):
-        for e in me['playlists']['edges']:
-            for t in e['node']['tracks']['edges']:
-                n = t['node']
-                pool.append({'id': n['id'], 'titre': n['title'], 'artiste': n['contributors']['edges'][0]['node']['name'],
-                             'de': key, 'playlist': e['node']['title'], **d['audio'].get(n['id'], {})})
-    return {'note': d['_note'], 'a': {'features': fa}, 'b': {'features': fb, 'labels': lb, 'rejets': rb},
+    for key, p in (('a', pa), ('b', pb)):
+        seen = set()
+        for pl in p['playlists'][:40]:
+            for tid in pl['titres'][:12]:
+                t = p['tracks'].get(tid)
+                if t and tid not in seen:
+                    seen.add(tid)
+                    pool.append({'id': tid, 'titre': t['titre'], 'artiste': t['artiste'], 'de': key, 'playlist': pl['titre'],
+                                 'lufs': t['volume'], 'tempo_bpm': t['bpm']})
+    note = (f"Vrais comptes Deezer : {pa['prenom']} ({len(pa['playlists'])} playlists, {fa['habitudes']['mois_couverts']} mois de stats) "
+            f"et {pb['prenom']} ({len(pb['playlists'])} playlists, {fb['habitudes']['mois_couverts']} mois de stats), lus dans le dump Pipe.")
+    return {'note': note, 'a': {'features': fa}, 'b': {'features': fb, 'labels': lb, 'rejets': rb},
             'commun': common, 'texte': text, 'mix': pool, 'exploration': x,
             'metriques': {'modele': insights.MODEL, 'exploration': mx, 'infos_profil': mb}}
-
-
-STAT_WORDS = {'NIGHT': 'écoute la nuit', 'MORNING': 'écoute le matin', 'AFTERNOON': "écoute l'après-midi",
-              'EVENING': 'écoute le soir', 'moods_pct': 'humeurs', 'periodes_pct': "moments d'écoute",
-              'genres_minutes': 'genres', 'decouvertes': 'découvertes', 'fandom': 'fandom'}
-
-
-def proof_label(d, p):
-    if p['kind'] == 'titre':
-        return f"titre « {title_of(d, p['ref'])} »"
-    if p['kind'] == 'stat':  # clé brute type stats.periodes_pct.NIGHT -> mot lisible
-        last = p['ref'].split('.')[-1]
-        return f"stat « {STAT_WORDS.get(last, last.replace('_', ' ').lower())} »"
-    return f"{p['kind']} « {p['ref']} »"
-
-
-def title_of(d, track_id):
-    for p in d['profiles'].values():
-        for e in p['me']['playlists']['edges']:
-            for t in e['node']['tracks']['edges']:
-                if t['node']['id'] == track_id:
-                    return t['node']['title']
-    return track_id
 
 
 @app.get('/api/demo')

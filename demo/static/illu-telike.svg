@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 200" fill="none" stroke="#1d1d1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Illustration originale Écho : un vinyle et un casque, aplats pastel décalés derrière le trait -->
+  <path fill="#e8def2" stroke="none" d="M34 112c-6-42 24-80 70-86 42-6 72 12 82 42 8 28-4 58-32 74-32 18-80 20-104 0-9-8-14-18-16-30z"/>
+  <circle cx="200" cy="132" r="44" fill="#f9dcc9" stroke="none"/>
+  <path fill="#d4ebde" stroke="none" d="M200 22c12-6 28 0 30 12s-6 22-18 22-24-6-22-17c1-7 4-13 10-17z"/>
+  <circle cx="108" cy="108" r="62" fill="#fdfbfa"/>
+  <path d="M64.7 133A50 50 0 0 1 90.9 61M125.1 61A50 50 0 0 1 151.3 83M149.4 115.3A42 42 0 0 1 93.6 147.5M74.5 102.1A34 34 0 0 1 102.1 74.5"/>
+  <path stroke-width="3" d="M127.2 55.4A56 56 0 0 1 150.9 72"/>
+  <circle cx="108" cy="108" r="19" fill="#f4b8b0"/>
+  <circle cx="108" cy="108" r="3" fill="#1d1d1d" stroke="none"/>
+  <path d="M158 132c0-36 19-62 42-62s42 26 42 62"/>
+  <path d="M166 130c0-29 15-50 34-50s34 21 34 50"/>
+  <rect x="148" y="122" width="24" height="46" rx="11" fill="#fdfbfa"/>
+  <rect x="228" y="122" width="24" height="46" rx="11" fill="#fdfbfa"/>
+  <path d="M166 130v30M234 130v30"/>
+  <ellipse cx="34" cy="56" rx="7" ry="5" transform="rotate(-20 34 56)" fill="#1d1d1d"/>
+  <path d="M40.5 54V28c5 3 11 6 11 15"/>
+  <ellipse cx="66" cy="34" rx="5.5" ry="4" transform="rotate(-20 66 34)" fill="#1d1d1d"/>
+  <path d="M71 32.5V14l12-3v18.5"/>
+  <ellipse cx="78.5" cy="31" rx="5.5" ry="4" transform="rotate(-20 78.5 31)" fill="#1d1d1d"/>
+  <path d="M71 19l12-3"/>
+  <path d="M228 60q1 7 8 8q-7 1-8 8q-1-7-8-8q7-1 8-8zM22 150q.8 5 6 6q-5.2 1-6 6q-.8-5-6-6q5.2-1 6-6z"/>
+  <path d="M38 188h120M176 188h64"/>
+</svg>

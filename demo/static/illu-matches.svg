@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 200" fill="none" stroke="#1d1d1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Illustration originale Écho : deux notes qui s'envolent d'une radio cassette, aplats pastel décalés -->
+  <circle cx="186" cy="74" r="50" fill="#f9dcc9" stroke="none"/>
+  <path fill="#d4ebde" stroke="none" d="M20 154c0-24 24-40 62-40s76 12 80 36-24 40-68 40-74-12-74-36z"/>
+  <path fill="#e8def2" stroke="none" d="M224 16c10-4 22 2 22 12s-8 16-18 15-16-7-14-15c1-5 4-10 10-12z"/>
+  <path d="M62 118v-12a6 6 0 0 1 6-6h56a6 6 0 0 1 6 6v12"/>
+  <path d="M46 118l-12-34"/>
+  <circle cx="33" cy="81" r="3"/>
+  <rect x="34" y="118" width="124" height="62" rx="10"/>
+  <circle cx="62" cy="152" r="18" fill="#fdfbfa"/>
+  <circle cx="62" cy="152" r="7"/>
+  <circle cx="130" cy="152" r="18" fill="#fdfbfa"/>
+  <circle cx="130" cy="152" r="7"/>
+  <rect x="84" y="132" width="24" height="15" rx="3"/>
+  <path d="M90.5 139.5h.01M101.5 139.5h.01" stroke-width="4"/>
+  <path d="M44 126h8M88 126h16M48 180v5M144 180v5"/>
+  <path stroke-dasharray="2 6" d="M104 110c8-16 20-26 36-30M118 106c22-36 52-56 84-62"/>
+  <ellipse cx="150" cy="80" rx="7" ry="5" transform="rotate(-20 150 80)" fill="#1d1d1d"/>
+  <path d="M156.5 78V52c5 3 11 6 11 15"/>
+  <path d="M156 62c-5-8-14-11-21-8M157 58c3-9 11-14 19-13"/>
+  <ellipse cx="212" cy="46" rx="5.5" ry="4" transform="rotate(-20 212 46)" fill="#1d1d1d"/>
+  <path d="M217 44.5V25c4 2.5 9 5 9 12"/>
+  <path d="M216.5 33c-4-6-11-8-16-6M217.5 30c2-7 8-11 14-10"/>
+  <path d="M244 92q1 7 8 8q-7 1-8 8q-1-7-8-8q7-1 8-8zM108 34q.8 5 6 6q-5.2 1-6 6q-.8-5-6-6q5.2-1 6-6z"/>
+  <path d="M20 190h160M196 190h40"/>
+</svg>

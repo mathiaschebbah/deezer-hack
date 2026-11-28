@@ -7,6 +7,7 @@ Utilisable hors du starter :
 Le jeton d'accès expire vite ; le jeton de renouvellement (environ un mois) sert à en obtenir un neuf,
 et les nouvelles valeurs sont réécrites dans .env pour que le starter et les scripts partagent les mêmes.
 """
+import base64
 import json
 import os
 import re
@@ -19,6 +20,17 @@ ENV = Path(__file__).resolve().parent / '.env'
 TOKEN_URL = 'https://oauth.deezer.com/token'
 PIPE_URL = 'https://pipe.deezer.com/api'
 SLOTS = ('a', 'b')
+
+
+def jwt_exp(token):
+    """Date d'expiration écrite dans le jeton (claim exp), ou None si ce n'est pas un JWT lisible.
+    Elle fait foi : Deezer annonce environ une heure dans expires_in mais le jeton n'en vit que six minutes."""
+    try:
+        payload = token.split('.')[1]
+        payload += '=' * (-len(payload) % 4)
+        return float(json.loads(base64.urlsafe_b64decode(payload))['exp'])
+    except (IndexError, ValueError, KeyError, TypeError):
+        return None
 
 
 def key(slot, field):
@@ -67,7 +79,7 @@ def _post(url, payload, headers=None):
         return json.load(response)
 
 
-def access_token(slot, path=ENV, now=time.time, post=_post):
+def access_token(slot, path=ENV, now=time.time, post=_post, force=False):
     """Jeton d'accès valide pour le compte A ou B, renouvelé et réécrit dans .env s'il expire dans moins de 30 s."""
     if slot not in SLOTS:
         raise ValueError('compte inconnu : ' + slot)
@@ -75,13 +87,18 @@ def access_token(slot, path=ENV, now=time.time, post=_post):
     access, refresh = env.get(key(slot, 'ACCESS_TOKEN'), ''), env.get(key(slot, 'REFRESH_TOKEN'), '')
     if not refresh:
         raise RuntimeError(f'Compte {slot.upper()} non connecté : connecte-le depuis http://localhost:3000')
-    if access and float(env.get(key(slot, 'TOKEN_EXPIRES_AT') or 0)) > now() + 30:
+    expires = float(env.get(key(slot, 'TOKEN_EXPIRES_AT') or 0))
+    if jwt_exp(access):
+        expires = min(expires, jwt_exp(access))
+    if access and not force and expires > now() + 30:
         return access
     data = post(TOKEN_URL, {'grant_type': 'refresh_token', 'client_id': env.get('DEEZER_CLIENT_ID', ''), 'refresh_token': refresh})
     if not data.get('access_token') or not data.get('expires_in'):
         raise RuntimeError(f'Renouvellement refusé pour le compte {slot.upper()} : reconnecte-le depuis http://localhost:3000')
-    save_slot(slot, env.get(key(slot, 'NAME'), ''), data['access_token'], data.get('refresh_token') or refresh,
-              now() + float(data['expires_in']), path)
+    expires = now() + float(data['expires_in'])
+    if jwt_exp(data['access_token']):
+        expires = min(expires, jwt_exp(data['access_token']))
+    save_slot(slot, env.get(key(slot, 'NAME'), ''), data['access_token'], data.get('refresh_token') or refresh, expires, path)
     return data['access_token']
 
 

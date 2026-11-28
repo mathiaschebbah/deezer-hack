@@ -166,6 +166,8 @@ def create_app(config=None, *, transport=upstream_transport, media_transport=fet
             raise UpstreamError()
         session.access, session.refresh = access, refresh
         session.token_expires = now() + expiry
+        if accounts.jwt_exp(access):  # le jeton Deezer vit 6 min alors que expires_in annonce environ une heure
+            session.token_expires = min(session.token_expires, accounts.jwt_exp(access))
 
     def ensure_token(session, force=False):
         if not active(session) or not session.access:

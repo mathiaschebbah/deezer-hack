@@ -29,3 +29,7 @@ demo/static/brand/
 
 # Historique de rotation des insights, réécrit à chaque régénération
 demo/data/history.json
+
+# Dump Pipe des comptes A et B (données personnelles) + schéma et index Pipe (réservés aux participants)
+demo/data/pipe/
+demo/static/photos/

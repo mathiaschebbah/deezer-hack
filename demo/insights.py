@@ -95,6 +95,6 @@ def qualify(feat):
 
 def fix_case(text, names):
     """Le ton met les phrases en minuscules : on rend leur casse exacte aux noms propres connus, puis la minuscule initiale."""
-    for n in names:
+    for n in (n for n in names if len(n) >= 3):  # "T" ou "L" comme nom d'artiste casserait t'a, l'écoutes
         text = re.sub(r'(?<![\w])' + re.escape(n) + r'(?![\w])', n, text, flags=re.IGNORECASE)
     return text
