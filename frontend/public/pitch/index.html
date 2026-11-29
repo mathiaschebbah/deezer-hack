@@ -47,6 +47,11 @@ html,body{height:100%;overflow:hidden;background:#000}
 .nav:hover{opacity:1}
 #prev{right:90px}#next{right:22px}
 #count{position:fixed;bottom:36px;right:162px;z-index:10;font:700 15px DzP;color:#fff;opacity:.35;mix-blend-mode:difference}
+#qr{position:fixed;right:6vw;top:50%;transform:translateY(-50%);z-index:5;display:none;flex-direction:column;align-items:center;gap:18px;
+  width:min(22vw,340px);padding:28px;border-radius:28px;background:var(--ink);color:#fff;text-align:center}
+#qr img{width:100%;background:#fff;border-radius:16px;padding:16px}
+#qr b{font:700 clamp(18px,1.6vw,30px)/1.1 DzH}
+#qr span{font:500 clamp(12px,.9vw,16px) DzP;opacity:.7}
 </style></head><body>
 <div id="stage">
 
@@ -268,6 +273,7 @@ html,body{height:100%;overflow:hidden;background:#000}
 
 </div>
 <iframe id="demo" title="Démo Crossfade"></iframe>
+<div id="qr"><img src="qr-demo.svg" alt="QR code vers la démo en ligne"><b>Testez la démo</b><span>Scannez avec votre téléphone</span></div>
 <button class="nav" id="prev" aria-label="Précédent">‹</button>
 <button class="nav" id="next" aria-label="Suivant">›</button>
 <div id="count"></div>
@@ -288,9 +294,9 @@ function show() {
   const st = steps[i];
   if (st.demo) {
     if (!demo.src) demo.src = '/';
-    demo.style.display = 'block'; stage.style.display = 'none';
+    demo.style.display = 'block'; stage.style.display = 'none'; document.getElementById('qr').style.display = 'flex';
   } else {
-    st.el.classList.add('on'); demo.style.display = 'none'; stage.style.display = 'block';
+    st.el.classList.add('on'); demo.style.display = 'none'; stage.style.display = 'block'; document.getElementById('qr').style.display = 'none';
   }
   count.textContent = st.demo ? 'démo' : `${i + 1} / ${steps.length}`;
   history.replaceState(null, '', '#' + (i + 1));
