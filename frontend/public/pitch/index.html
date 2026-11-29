@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Deezer Crossfade · pitch</title>
+<style>
+@font-face{font-family:DzH;src:url(../fonts/DeezerHeadline-VF.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:DzP;src:url(../fonts/DeezerProduct-Medium.woff2) format('woff2');font-weight:500}
+@font-face{font-family:DzP;src:url(../fonts/DeezerProduct-Bold.woff2) format('woff2');font-weight:700}
+:root{--p:#a238ff;--pl:#c58bff;--ink:#0f0d13;--card:#1b1621;--line:#e6e2ec;--dline:#2b2633}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:DzP;color:var(--ink)}
+.s{width:1920px;height:1080px;position:relative;overflow:hidden;display:none;background:#fff}
+.s.on{display:block}
+.dark{background:var(--ink);color:#fff}
+.purple{background:var(--p);color:#fff}
+.a{position:absolute}
+.eb{font:700 22px DzP;letter-spacing:.08em;color:var(--p)}
+.dark .eb{color:var(--pl)}
+.purple .eb{color:#fff;opacity:.85}
+.t{font:700 80px/1.05 DzH;letter-spacing:-.01em;white-space:nowrap}
+.hd{font:700 34px/1.15 DzH}
+.bd{font:500 24px/1.42 DzP}
+.mut{opacity:.7}
+.bar{position:absolute;width:6px;background:var(--p)}
+.dark .bar{background:var(--pl)}
+.card{position:absolute;border-radius:24px;padding:36px 38px}
+.cd{background:var(--card);color:#fff}
+.purple .cd{background:var(--ink)}
+.cw{background:#fff;color:var(--ink)}
+.cp{background:var(--p);color:#fff}
+.wave{position:absolute;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.foot{position:absolute;left:129px;top:968px;display:flex;align-items:center;gap:14px;font:700 15px/1.15 DzP;letter-spacing:.06em}
+.foot img{height:34px}
+.foot .u{margin-left:46px}
+.dark .foot img,.purple .foot img{filter:none}
+.purple .foot img{filter:brightness(0) invert(1)}
+.note{position:absolute;border:3px dashed currentColor;border-radius:18px;display:flex;align-items:center;justify-content:center;font:700 26px DzP;opacity:.8;background:rgba(127,127,127,.18)}
+.row{position:absolute;left:129px;width:1190px;border-top:2px solid var(--dline)}
+table{border-collapse:collapse;width:100%;font:500 21px DzP}
+th{font:700 20px DzP;text-align:left;padding:12px 16px;background:var(--p);color:#fff}
+td{padding:11px 16px;border-bottom:1px solid var(--dline)}
+td.n,th.n{text-align:right}
+
+html,body{height:100%;overflow:hidden;background:#000}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#demo{position:fixed;inset:0;border:0;width:100vw;height:100vh;display:none;background:#fff}
+.nav{position:fixed;bottom:22px;z-index:10;width:56px;height:56px;border-radius:50%;border:0;background:rgba(15,13,19,.75);color:#fff;
+  font:700 26px DzP;cursor:pointer;opacity:.35;transition:opacity .2s}
+.nav:hover{opacity:1}
+#prev{right:90px}#next{right:22px}
+#count{position:fixed;bottom:36px;right:162px;z-index:10;font:700 15px DzP;color:#fff;opacity:.35;mix-blend-mode:difference}
+</style></head><body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="s purple" id="s1">
+  <div class="a" style="left:129px;top:86px;display:flex;align-items:center;gap:16px"><img src="assets/heart.svg" style="height:44px;filter:brightness(0) invert(1)"><div style="height:20px;width:156px;background:#fff;-webkit-mask:url(assets/wordmark.svg) no-repeat center/contain;mask:url(assets/wordmark.svg) no-repeat center/contain"></div></div>
+  <div class="a" style="left:129px;top:230px;font:700 150px/1 DzH;letter-spacing:-.03em;white-space:nowrap">DEEZER CROSSFADE</div>
+  <div class="wave" style="left:0;top:547px;width:1920px;height:200px;background:#fff;opacity:.9;-webkit-mask-image:url(assets/wave1.png);mask-image:url(assets/wave1.png)"></div>
+  <div class="a" style="left:1373px;top:442px;width:441px;height:150px;background:var(--ink);color:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;font:700 44px DzH;transform:rotate(-4deg)">PITCH 6 MIN</div>
+  <div class="a" style="left:129px;top:810px;font:700 34px DzH">TROUVER SA MUSIQUE. TROUVER SA PERSONNE.</div>
+  <div class="a bd" style="left:129px;top:866px;font-size:22px;opacity:.85">Track 1 · hyper-personnalisation · deux fonctionnalités Deezer dans Hinge</div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 2 -->
+<section class="s dark" id="s2">
+  <div class="a eb" style="left:129px;top:106px">01 · LE CONSTAT</div>
+  <div class="a" style="left:129px;top:160px;font:700 330px/1 DzH;letter-spacing:-.04em;color:var(--pl)">62%</div>
+  <div class="a" style="left:129px;top:528px;width:826px;font:700 40px/1.15 DzH">DES JEUNES FRANÇAIS DE LA GEN Z SE DISENT SEULS</div>
+  <div class="a bd mut" style="left:129px;top:691px;width:826px;font-size:21px">Ipsos, 2025. Près d’1 sur 3 n’ose pas appeler un ami quand ça ne va pas.</div>
+  <div class="bar" style="left:1075px;top:221px;height:499px"></div>
+  <div class="a" style="left:1114px;top:221px;width:691px;font:700 56px/1.1 DzH;color:var(--pl)">JAMAIS AUSSI CONNECTÉS. JAMAIS AUSSI SEULS.</div>
+  <div class="a bd" style="left:1114px;top:528px;width:672px;font-size:26px">La musique crée du lien. Elle s’écoute encore seul, dans son casque.</div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 3 -->
+<section class="s" id="s3">
+  <div class="a t" style="left:129px;top:157px">Chiffre du report</div>
+  <div class="a" style="left:129px;top:380px;width:780px;border-top:2px solid var(--line);padding-top:40px">
+    <div style="font:700 220px/1 DzH;letter-spacing:-.04em;color:var(--p)">2x</div>
+    <div class="hd" style="margin-top:28px;font-size:40px">de moins de free users que Spotify en France en 2026</div>
+    <div class="eb" style="margin-top:26px">(recrutement)</div>
+  </div>
+  <div class="a" style="left:1019px;top:380px;width:780px;border-top:2px solid var(--line);padding-top:40px">
+    <div style="font:700 220px/1 DzH;letter-spacing:-.04em;color:var(--p)">4</div>
+    <div class="hd" style="margin-top:28px;font-size:40px">utilisateurs sur 10 sont inactifs au moins 7 jours</div>
+    <div class="eb" style="margin-top:26px">(engagement)</div>
+  </div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 4 -->
+<section class="s dark" id="s4">
+  <div class="a" style="left:372px;top:96px;width:1167px;height:84px;background:var(--p);color:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font:700 34px DzH">L’hyper personnalisation comme solution</div>
+  <div class="a" style="left:129px;top:260px;width:1670px;font:700 72px/1.08 DzH;letter-spacing:-.01em">Sur Daily Mix, des titres écrits par un LLM ont changé les usages.</div>
+  <div class="a" style="left:129px;top:520px;display:flex;gap:90px">
+    <div><div style="font:700 96px/1 DzH;letter-spacing:-.02em;color:var(--pl)">+24,9 %</div><div class="bd mut" style="font-size:28px;margin-top:8px">d'adoption</div></div>
+    <div><div style="font:700 96px/1 DzH;letter-spacing:-.02em;color:var(--pl)">+16,9 %</div><div class="bd mut" style="font-size:28px;margin-top:8px">de reconnexion</div></div>
+    <div><div style="font:700 96px/1 DzH;letter-spacing:-.02em;color:var(--pl)">+11,5 %</div><div class="bd mut" style="font-size:28px;margin-top:8px">de satisfaction</div></div>
+  </div>
+  <div class="a bd" style="left:129px;top:740px;width:1670px;font-size:28px;border-top:2px solid var(--dline);padding-top:32px">Notre hypothèse est le même effet entre deux personnes. Un A/B test le mesure sur quatre indicateurs, le taux de like, les matchs qui deviennent une conversation, le délai avant le premier message et le taux de réponse.</div>
+  <div class="a bd mut" style="left:129px;top:960px;font-size:21px">Deezer Research, 2026. Mêmes recommandations dans les deux groupes, millions d'utilisateurs, p &lt; 0,01.</div>
+</section>
+
+<!-- 5 -->
+<section class="s purple" id="s5">
+  <div class="a eb" style="left:129px;top:106px">02 · LE PRODUIT</div>
+  <div class="a t" style="left:129px;top:157px">CROSSFADE</div>
+  <img class="a" src="assets/illu-produit.png" style="left:1402px;top:67px;width:403px;height:286px">
+  <div class="card cd" style="left:129px;top:374px;width:528px;height:480px"><div class="hd" style="font-size:44px">DATA CARD</div><div class="bd" style="position:absolute;left:38px;top:260px;width:452px">Sur le profil, ce qui distingue deux écoutes.</div></div>
+  <div class="card cw" style="left:695px;top:374px;width:528px;height:480px"><div class="hd" style="font-size:44px">ICE BREAKER</div><div class="bd" style="position:absolute;left:38px;top:260px;width:452px">Une phrase prête et un lien vers un concert ou un presave.</div></div>
+  <div class="card cd" style="left:1261px;top:374px;width:528px;height:480px"><div class="hd" style="font-size:44px">DÉMO</div><div class="bd" style="position:absolute;left:38px;top:260px;width:452px">Case-Study sur un partenaire potentiel : Hinge</div></div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 6 -->
+<section class="s dark" id="s6">
+  <div class="a eb" style="left:129px;top:106px">LA DATA CARD</div>
+  <div class="a t" style="left:129px;top:157px">CE QUI VOUS REND DIFFÉRENTS</div>
+  <div class="bar" style="left:129px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:163px;top:355px;width:490px">DÉCOUVERTE CROISÉE</div>
+  <div class="a bd mut" style="left:163px;top:451px;width:490px">Un album que Selim adore et que Léa ne connaît pas encore.</div>
+  <div class="bar" style="left:695px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:730px;top:355px;width:490px">RYTHMES DE VIE</div>
+  <div class="a bd mut" style="left:730px;top:451px;width:490px">Léa écoute avant de dormir, Selim au réveil.</div>
+  <div class="bar" style="left:1261px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:1296px;top:355px;width:490px">UNE ACCROCHE</div>
+  <div class="a bd mut" style="left:1296px;top:451px;width:490px">De quoi écrire un premier message qu’aucun autre profil ne permet.</div>
+  <div class="wave" style="left:129px;top:682px;width:1670px;height:173px;background:var(--p);-webkit-mask-image:url(assets/wave2.png);mask-image:url(assets/wave2.png)"></div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 7 -->
+<section class="s dark" id="s7">
+  <div class="a eb" style="left:129px;top:106px">LES ICE BREAKERS</div>
+  <div class="a t" style="left:129px;top:157px">UNE BULLE AU-DESSUS DU CLAVIER</div>
+  <div class="row" style="top:330px"></div>
+  <div class="a hd" style="left:129px;top:352px;font-size:44px;color:var(--pl)">01</div>
+  <div class="a hd" style="left:278px;top:356px;width:1037px;font-size:30px">Une phrase prête sur un artiste ou un groupe, à envoyer telle quelle.</div>
+  <div class="row" style="top:468px"></div>
+  <div class="a hd" style="left:129px;top:490px;font-size:44px;color:var(--pl)">02</div>
+  <div class="a hd" style="left:278px;top:494px;width:1037px;font-size:30px">Un concert à réserver (lien affilié Deezer) ou un son à presaver.</div>
+  <div class="row" style="top:607px"></div>
+  <div class="a hd" style="left:129px;top:629px;font-size:44px;color:var(--pl)">03</div>
+  <div class="a hd" style="left:278px;top:633px;width:1037px;font-size:30px">Pas de compte Deezer : création en un clic, import du profil d’une autre appli.</div>
+  <div class="row" style="top:745px"></div>
+  <div class="a hd" style="left:129px;top:767px;font-size:44px;color:var(--pl)">04</div>
+  <div class="a hd" style="left:278px;top:771px;width:1037px;font-size:30px">La conversation dure : on propose l’offre Duo.</div>
+  <img class="a" src="assets/illu-icebreakers.png" style="left:1382px;top:298px;width:422px;height:576px">
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 8 -->
+<section class="s purple" id="s8">
+  <div class="a eb" style="left:129px;top:106px">06 · ACTIVATION</div>
+  <div class="a t" style="left:129px;top:157px">DEUX TEMPS FORTS</div>
+  <img class="a" src="assets/illu-activation.png" style="left:1478px;top:58px;width:298px;height:403px">
+  <div class="card cw" style="left:129px;top:480px;width:634px;height:374px">
+    <div style="font:700 20px DzP;letter-spacing:.06em;color:var(--p)">MI-JANVIER → 15 FÉVRIER</div>
+    <div class="hd" style="font-size:40px;margin-top:16px">TROUVE TA VALENTINE</div>
+    <div class="bd" style="margin-top:28px">Campagne sur l’app et site sans compte Deezer pour tester à deux.</div>
+  </div>
+  <div class="card cd" style="left:801px;top:480px;width:634px;height:374px">
+    <div style="font:700 20px DzP;letter-spacing:.06em;color:var(--pl)">MAI → FIN JUILLET</div>
+    <div class="hd" style="font-size:40px;margin-top:16px">DEEZER FEST MATCH</div>
+    <div class="bd" style="margin-top:28px">Test de compatibilité en vrai dans les festivals partenaires de Deezer.</div>
+  </div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 9 -->
+<section class="s" id="s9">
+  <div class="a eb" style="left:129px;top:106px">04 · BUSINESS MODEL</div>
+  <div class="a t" style="left:129px;top:157px">TROIS LEVIERS DE REVENU</div>
+  <div class="bar" style="left:129px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:163px;top:355px;width:490px">ABONNEMENTS TRACKÉS</div>
+  <div class="a bd mut" style="left:163px;top:451px;width:490px">Nouveaux abonnés Deezer, Duo compris, venus de l’app de rencontre.</div>
+  <div class="a hd" style="left:163px;top:590px;color:var(--p)">Long terme</div>
+  <div class="bar" style="left:695px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:730px;top:355px;width:490px">MERCH ET LIVE</div>
+  <div class="a bd mut" style="left:730px;top:451px;width:490px">Commission sur billets, merch et albums vendus depuis une conversation : 3 à 7 %.</div>
+  <div class="a hd" style="left:730px;top:590px;color:var(--p)">Récurrent</div>
+  <div class="bar" style="left:1261px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:1296px;top:355px;width:490px">MISE EN AVANT</div>
+  <div class="a bd mut" style="left:1296px;top:451px;width:490px">Les labels paient pour placer un son, un album ou un concert chez les super-fans.</div>
+  <div class="a hd" style="left:1296px;top:590px;color:var(--p)">Moyen terme</div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 10 -->
+<section class="s dark" id="s10">
+  <div class="a eb" style="left:129px;top:106px">05 · LES PARTENAIRES</div>
+  <div class="a t" style="left:129px;top:157px">DEUX INTÉRÊTS ALIGNÉS</div>
+  <div class="card cp" style="left:129px;top:346px;width:816px;height:509px;padding:44px 48px">
+    <div class="hd" style="font-size:40px">APPS DE RENCONTRE</div>
+    <ul class="bd" style="margin-top:34px;padding-left:28px;display:flex;flex-direction:column;gap:16px">
+      <li>Une donnée qu’elles n’ont pas : la compatibilité musicale réelle.</li>
+      <li>Du contenu pour l’onboarding et la rétention, sans coût de production.</li>
+      <li>Une commission sur les call-to-action.</li>
+    </ul>
+  </div>
+  <div class="card cw" style="left:983px;top:346px;width:816px;height:509px;padding:44px 48px">
+    <div class="hd" style="font-size:40px">LABELS ET ARTISTES</div>
+    <ul class="bd" style="margin-top:34px;padding-left:28px;display:flex;flex-direction:column;gap:16px">
+      <li>Un canal de découverte hors des playlists.</li>
+      <li>De la visibilité ciblée sur les super-fans.</li>
+      <li>Un complément au plan marketing Deezer.</li>
+    </ul>
+  </div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 11 -->
+<section class="s dark" id="s11">
+  <div class="a eb" style="left:129px;top:106px">03 · LE CONTEXTE</div>
+  <div class="a t" style="left:129px;top:157px">DEEZER DOIT RECRUTER</div>
+  <div class="bar" style="left:129px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:163px;top:355px;width:490px">AMÉRIQUE DU NORD</div>
+  <div class="a bd mut" style="left:163px;top:451px;width:490px">Marché saturé : un nouveau canal doit apporter autre chose que le prix.</div>
+  <div class="bar" style="left:695px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:730px;top:355px;width:490px">AMÉRIQUE DU SUD</div>
+  <div class="a bd mut" style="left:730px;top:451px;width:490px">Moins en développement : une vraie fenêtre chez les 18-30 ans.</div>
+  <div class="bar" style="left:1261px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:1296px;top:355px;width:500px">OPPORTUNITÉ ARPU</div>
+  <div class="a bd mut" style="left:1296px;top:451px;width:500px">Les télécoms apportent du volume à faible ARPU. Le Duo part plus haut, et un couple qui se sépare garde deux comptes.</div>
+  <div class="a bd" style="left:129px;top:760px;width:1670px;font-size:24px;opacity:.85;border-top:2px solid var(--dline);padding-top:24px">Hinge sert d’exemple (France, Amériques, lancement au Mexique et au Brésil). Le modèle s’adapte à la plateforme dominante de chaque marché.</div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 12 -->
+<section class="s dark" id="s12">
+  <div class="a eb" style="left:129px;top:106px">07 · BUSINESS PLAN</div>
+  <div class="a t" style="left:129px;top:157px">FRANCE D’ABORD</div>
+  <div class="bar" style="left:129px;top:355px;height:230px"></div>
+  <div class="a" style="left:163px;top:340px;font:700 76px/1 DzH;color:var(--pl);white-space:nowrap">536 K€</div>
+  <div class="a" style="left:163px;top:470px;width:360px;font:700 20px/1.3 DzP;letter-spacing:.05em">DÉPENSÉS DE JANVIER À JUILLET</div>
+  <div class="bar" style="left:555px;top:355px;height:230px"></div>
+  <div class="a" style="left:589px;top:340px;font:700 76px/1 DzH;color:var(--pl);white-space:nowrap">15 008</div>
+  <div class="a" style="left:589px;top:470px;width:360px;font:700 20px/1.3 DzP;letter-spacing:.05em">ABONNÉS PAYANTS</div>
+  <div class="bar" style="left:982px;top:355px;height:230px"></div>
+  <div class="a" style="left:1016px;top:340px;font:700 76px/1 DzH;color:var(--pl);white-space:nowrap">92 K€</div>
+  <div class="a" style="left:1016px;top:470px;width:360px;font:700 20px/1.3 DzP;letter-spacing:.05em">DE REVENU MENSUEL EN JUILLET</div>
+  <div class="bar" style="left:1407px;top:355px;height:230px"></div>
+  <div class="a" style="left:1441px;top:340px;font:700 76px/1 DzH;color:var(--pl);white-space:nowrap">36 €</div>
+  <div class="a" style="left:1441px;top:470px;width:360px;font:700 20px/1.3 DzP;letter-spacing:.05em">PAR ABONNÉ RECRUTÉ</div>
+  <div class="a bd mut" style="left:129px;top:682px;width:1670px;font-size:21px">Hypothèses : CPM 12 €, clic 1,4 %, compte 20 %, abonnement 8 %, ARPU 14 €, sans churn. 56% reversement ayants droit. Détail en annexe.</div>
+  <div class="wave" style="left:129px;top:778px;width:1670px;height:134px;background:var(--p);-webkit-mask-image:url(assets/wave3.png);mask-image:url(assets/wave3.png)"></div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 13 -->
+<section class="s" id="s13">
+  <div class="a eb" style="left:129px;top:106px">ET MAINTENANT</div>
+  <div class="a t" style="left:129px;top:157px">TIMELINE</div>
+  <div class="bar" style="left:129px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:163px;top:355px;width:490px">UN PILOTE</div>
+  <div class="a bd mut" style="left:163px;top:451px;width:490px">En France, sur Trouve ta Valentine.</div>
+  <div class="bar" style="left:695px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:730px;top:355px;width:490px">UNE INTRO</div>
+  <div class="a bd mut" style="left:730px;top:451px;width:490px">Auprès des partenariats de Hinge.</div>
+  <div class="bar" style="left:1261px;top:355px;height:192px"></div>
+  <div class="a hd" style="left:1296px;top:355px;width:490px">UN AVIS DATA</div>
+  <div class="a bd mut" style="left:1296px;top:451px;width:490px">Sur le suivi des conversions.</div>
+  <img class="a" src="assets/illu-timeline.png" style="left:1075px;top:586px;width:730px;height:419px">
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 14 -->
+<section class="s dark" id="s14">
+  <div class="a eb" style="left:129px;top:106px">ANNEXE · CAMPAGNE</div>
+  <div class="a t" style="left:129px;top:157px;font-size:68px">TROUVE TA VALENTINE : 180 K€</div>
+  <div class="a" style="left:129px;top:298px;width:1670px">
+    <table>
+      <tr><th>Semaine</th><th>Phase</th><th>Budget</th><th>Canaux</th></tr>
+      <tr><td>12-18 jan</td><td>Teasing</td><td>27 000 €</td><td>Social organique, influence</td></tr>
+      <tr><td>19-25 jan</td><td>Lancement</td><td>45 000 €</td><td>Paid social, UGC créateurs</td></tr>
+      <tr><td>26 jan-1 fév</td><td>Montée</td><td>54 000 €</td><td>Paid social intensif</td></tr>
+      <tr><td>2-15 fév</td><td>Pic Valentine</td><td>45 000 €</td><td>Paid social, conversion</td></tr>
+      <tr><td>16-22 fév</td><td>Bilan</td><td>9 000 €</td><td>Retargeting</td></tr>
+    </table>
+  </div>
+  <div class="a bd mut" style="left:129px;top:778px;width:1670px;font-size:21px">Paid social 55 %, influence 30 %, RP et ASO 15 %. CPM social France ≈ 12 €, hypothèse à affiner avec le marketing Deezer.</div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+<!-- 15 -->
+<section class="s dark" id="s15">
+  <div class="a eb" style="left:129px;top:106px">ANNEXE · MÉTHODE</div>
+  <div class="a t" style="left:129px;top:157px;font-size:68px">D’OÙ VIENNENT LES CHIFFRES</div>
+  <div class="a" style="left:129px;top:288px;width:1670px">
+    <table>
+      <tr><th>Mois</th><th class="n">Dépenses</th><th class="n">Clics</th><th class="n">Comptes</th><th class="n">Abonnés</th><th class="n">Revenu mensuel</th></tr>
+      <tr><td>Janv.</td><td class="n">126 k€</td><td class="n">147 000</td><td class="n">29 400</td><td class="n">3 528</td><td class="n">22 k€</td></tr>
+      <tr><td>Fév.</td><td class="n">54 k€</td><td class="n">63 000</td><td class="n">12 600</td><td class="n">1 512</td><td class="n">31 k€</td></tr>
+      <tr><td>Mars</td><td class="n">18 k€</td><td class="n">21 000</td><td class="n">4 200</td><td class="n">504</td><td class="n">34 k€</td></tr>
+      <tr><td>Avr.</td><td class="n">18 k€</td><td class="n">21 000</td><td class="n">4 200</td><td class="n">504</td><td class="n">37 k€</td></tr>
+      <tr><td>Mai</td><td class="n">48 k€</td><td class="n">56 000</td><td class="n">11 200</td><td class="n">1 344</td><td class="n">45 k€</td></tr>
+      <tr><td>Juin</td><td class="n">144 k€</td><td class="n">168 000</td><td class="n">33 600</td><td class="n">4 032</td><td class="n">70 k€</td></tr>
+      <tr><td>Juil.</td><td class="n">128 k€</td><td class="n">149 333</td><td class="n">29 867</td><td class="n">3 584</td><td class="n">92 k€</td></tr>
+    </table>
+  </div>
+  <div class="a bd mut" style="left:129px;top:800px;width:1670px;font-size:21px">Fest Match : 320 k€ répartis 15/45/40 % sur mai, juin, juillet. Mars-avril : 18 k€/mois d’entretien. Reversion ayants droit 56 % (marge nette 44 %). Marge nette cumulée, sans churn.</div>
+  <div class="foot"><img src="assets/heart.svg"><span>HACKATHON<br>DEEZER</span><span class="u">UNAITE ×</span></div>
+</section>
+
+</div>
+<iframe id="demo" title="Démo Crossfade"></iframe>
+<button class="nav" id="prev" aria-label="Précédent">‹</button>
+<button class="nav" id="next" aria-label="Suivant">›</button>
+<div id="count"></div>
+<script>
+// La démo (l'app elle-même) passe juste après la slide 5.
+const slides = [...document.querySelectorAll('.s')];
+const steps = slides.map(el => ({el}));
+steps.splice(5, 0, {demo: true});
+const stage = document.getElementById('stage'), demo = document.getElementById('demo'), count = document.getElementById('count');
+let i = Math.min(Math.max(parseInt(location.hash.slice(1)) - 1 || 0, 0), steps.length - 1);
+
+function fit() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `scale(${k}) translate(-50%, -50%)`;
+}
+function show() {
+  slides.forEach(el => el.classList.remove('on'));
+  const st = steps[i];
+  if (st.demo) {
+    if (!demo.src) demo.src = '/';
+    demo.style.display = 'block'; stage.style.display = 'none';
+  } else {
+    st.el.classList.add('on'); demo.style.display = 'none'; stage.style.display = 'block';
+  }
+  count.textContent = st.demo ? 'démo' : `${i + 1} / ${steps.length}`;
+  history.replaceState(null, '', '#' + (i + 1));
+}
+function go(d) { i = Math.min(Math.max(i + d, 0), steps.length - 1); show(); }
+function onKey(e) {
+  const t = e.target && e.target.tagName;
+  if (t === 'INPUT' || t === 'TEXTAREA') return;
+  if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !steps[i].demo)) { e.preventDefault(); go(1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(-1); }
+  else if (e.key === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+}
+addEventListener('keydown', onKey);
+demo.addEventListener('load', () => { try { demo.contentWindow.addEventListener('keydown', onKey); } catch (_) {} });
+document.getElementById('next').onclick = () => go(1);
+document.getElementById('prev').onclick = () => go(-1);
+addEventListener('resize', fit);
+if (location.search.includes('print')) document.querySelectorAll('.nav,#count').forEach(e => e.remove());
+fit(); show();
+</script>
+</body></html>
