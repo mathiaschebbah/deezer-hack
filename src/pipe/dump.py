@@ -14,7 +14,6 @@ locale, hors git ; jetons et signatures sont masqués avant stockage.
 import http.client
 import json
 import re
-import sqlite3
 import sys
 import threading
 import time
@@ -26,6 +25,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
 from deezer import accounts
+from sqlalchemy.dialects.postgresql import insert
+
+import models
+from database import engine
 
 DIR = HERE / 'data' / 'pipe'
 SCHEMA = json.loads((DIR / 'schema.json').read_text(encoding='utf-8'))
@@ -181,39 +184,25 @@ DB_LOCK = threading.Lock()
 
 
 def db():
-    import db as dbm
-    con = dbm.connect()
-    con.executescript('''
-    PRAGMA journal_mode=WAL;
-    CREATE TABLE IF NOT EXISTS schema_index(kind TEXT, parent TEXT, name TEXT, args TEXT, type TEXT, deprecated INT,
-        description TEXT, PRIMARY KEY(kind, parent, name));
-    CREATE TABLE IF NOT EXISTS calls(id INTEGER PRIMARY KEY, account TEXT, endpoint TEXT, variant TEXT, page INT,
-        variables TEXT, query TEXT, http INT, ok INT, errors TEXT, cost TEXT, ms INT, at TEXT);
-    CREATE TABLE IF NOT EXISTS raw(call_id INT PRIMARY KEY, account TEXT, endpoint TEXT, variant TEXT, page INT, data TEXT);
-    CREATE TABLE IF NOT EXISTS entities(type TEXT, id TEXT, data TEXT, accounts TEXT, PRIMARY KEY(type, id));
-    CREATE TABLE IF NOT EXISTS relations(account TEXT, relation TEXT, parent_type TEXT, parent_id TEXT, child_type TEXT,
-        child_id TEXT, position INT, meta TEXT, PRIMARY KEY(account, relation, parent_id, child_type, child_id, position));
-    CREATE TABLE IF NOT EXISTS endpoint_status(account TEXT, endpoint TEXT, variant TEXT, ok INT, depth INT, pages INT,
-        items INT, error TEXT, PRIMARY KEY(account, endpoint, variant));
-    CREATE TABLE IF NOT EXISTS simple_album(id TEXT PRIMARY KEY, data TEXT);
-    CREATE INDEX IF NOT EXISTS rel_child ON relations(child_type, child_id);
-    CREATE INDEX IF NOT EXISTS rel_rel ON relations(account, relation);
-    ''')
-    return con
+    return engine.connect().execution_options(isolation_level='AUTOCOMMIT')
+
+
+def sql(stmt, params=()):
+    return CON.exec_driver_sql(stmt, tuple(params))
+
+
+def upsert(model, rows):
+    table = model.__table__
+    rows = [dict(zip(table.columns.keys(), r)) for r in rows]
+    if rows:
+        keys = [c.name for c in table.primary_key]
+        stmt = insert(table)
+        CON.execute(stmt.on_conflict_do_update(index_elements=keys, set_={c: stmt.excluded[c] for c in rows[0] if c not in keys}), rows)
 
 
 CON = None
 
 
-def retry_locked(fn, *a):
-    """Plusieurs processus écrivent dans la même base : un verrou fait attendre puis réessayer, jamais planter."""
-    for attempt in range(30):
-        try:
-            return fn(*a)
-        except sqlite3.OperationalError as e:
-            if 'locked' not in str(e) or attempt == 29:
-                raise
-            time.sleep(2 + attempt)
 
 
 def redact(o):
@@ -244,10 +233,6 @@ def raw_child(key):
 
 
 def store(account, node, root=None, keep_entities=True, dry=False):
-    return retry_locked(_store, account, node, root, keep_entities, dry)
-
-
-def _store(account, node, root=None, keep_entities=True, dry=False):
     """Range chaque objet identifié dans entities et chaque lien (liste, connexion, liste brute) dans relations."""
     ents, rels = {}, []
 
@@ -303,17 +288,16 @@ def _store(account, node, root=None, keep_entities=True, dry=False):
         return rels
     with DB_LOCK:
         for (typ, eid), data in (ents.items() if keep_entities else ()):
-            row = CON.execute('SELECT data, accounts FROM entities WHERE type=? AND id=?', (typ, eid)).fetchone()
+            row = sql('SELECT data, accounts FROM entities WHERE type=%s AND id=%s', (typ, eid)).fetchone()
             if row:
                 merged = json.loads(row[0])
                 merged.update(data)
                 accs = ''.join(sorted(set(row[1]) | {account}))
-                CON.execute('UPDATE entities SET data=?, accounts=? WHERE type=? AND id=?',
+                sql('UPDATE entities SET data=%s, accounts=%s WHERE type=%s AND id=%s',
                             (json.dumps(merged, ensure_ascii=False), accs, typ, eid))
             else:
-                CON.execute('INSERT INTO entities VALUES (?,?,?,?)', (typ, eid, json.dumps(data, ensure_ascii=False), account))
-        CON.executemany('INSERT OR REPLACE INTO relations VALUES (?,?,?,?,?,?,?,?)', rels)
-        CON.commit()
+                sql('INSERT INTO entities VALUES (%s,%s,%s,%s)', (typ, eid, json.dumps(data, ensure_ascii=False), account))
+        upsert(models.Relation, rels)
     return len(ents)
 
 
@@ -357,24 +341,19 @@ def gql(slot, query, variables=None):
     return 0, {'errors': [{'message': 'réseau'}]}
 
 
-def log_call(*a):
-    return retry_locked(_log_call, *a)
-
-
-def _log_call(account, endpoint, variant, page, variables, query, http, res, ms):
+def log_call(account, endpoint, variant, page, variables, query, http, res, ms):
     errors = res.get('errors')
     ok = int(http == 200 and res.get('data') is not None)
     with DB_LOCK:
-        cur = CON.execute('INSERT INTO calls(account, endpoint, variant, page, variables, query, http, ok, errors, cost, ms, at) '
-                          'VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+        call_id = sql('INSERT INTO calls(account, endpoint, variant, page, variables, query, http, ok, errors, cost, ms, at) '
+                      'VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id',
                           (account, endpoint, variant, page, json.dumps(variables, ensure_ascii=False), query, http, ok,
                            json.dumps(errors, ensure_ascii=False) if errors else None,
                            json.dumps(res.get('extensions')) if res.get('extensions') else None, ms,
-                           datetime.now(timezone.utc).isoformat()))
+                           datetime.now(timezone.utc).isoformat())).scalar_one()
         if res.get('data') is not None:
-            CON.execute('INSERT INTO raw VALUES (?,?,?,?,?,?)', (cur.lastrowid, account, endpoint, variant, page,
+            sql('INSERT INTO raw VALUES (%s,%s,%s,%s,%s,%s)', (call_id, account, endpoint, variant, page,
                                                                 json.dumps(redact(res['data']), ensure_ascii=False)))
-        CON.commit()
 
 
 def dig(data, path):
@@ -401,7 +380,7 @@ def run(account, endpoint, variant, chain, overrides=None, ladder=LADDER, pagina
     if paginate and is_conn(base(f_target['type'])['name']) and ladder is LADDER:
         ladder = [(1, 100, True), (1, 100, False), (0, 100, False)]
     with DB_LOCK:
-        prev = CON.execute('SELECT ok, error, pages FROM endpoint_status WHERE account=? AND endpoint=? AND variant=?',
+        prev = sql('SELECT ok, error, pages FROM endpoint_status WHERE account=%s AND endpoint=%s AND variant=%s',
                            (account, endpoint, variant)).fetchone()
     if prev and prev[0] == 1:
         return None
@@ -501,15 +480,9 @@ def run(account, endpoint, variant, chain, overrides=None, ladder=LADDER, pagina
     return None
 
 
-def set_status(*a):
-    return retry_locked(_set_status, *a)
-
-
-def _set_status(account, endpoint, variant, ok, depth, pages, items, error):
+def set_status(account, endpoint, variant, ok, depth, pages, items, error):
     with DB_LOCK:
-        CON.execute('INSERT OR REPLACE INTO endpoint_status VALUES (?,?,?,?,?,?,?,?)',
-                    (account, endpoint, variant, ok, depth, pages, items, error))
-        CON.commit()
+        upsert(models.EndpointStatus, [(account, endpoint, variant, ok, depth, pages, items, error)])
 
 
 def satisfiable(f, overrides=None):
@@ -579,9 +552,9 @@ def settle(job):
         print(f"[{datetime.now().strftime('%H:%M:%S')}] tâche abandonnée : {type(e).__name__} {str(e)[:120]}", flush=True)
 
 
-def ids(sql, *params):
+def ids(stmt, *params):
     with DB_LOCK:
-        return [r[0] for r in CON.execute(sql, params).fetchall()]
+        return [r[0] for r in sql(stmt, params).fetchall()]
 
 
 def batched(xs, n):
@@ -595,7 +568,7 @@ def one(account, root, variant, args, extra_chain=None, **kw):
 
 def stage_combos(account, other):
     q = lambda sql, *p: ids(sql, *p)
-    me_ids = {s: q("SELECT id FROM entities WHERE type='User' AND accounts LIKE ? ORDER BY length(data) DESC LIMIT 1", f'%{s}%')
+    me_ids = {s: q("SELECT id FROM entities WHERE type='User' AND accounts LIKE %s ORDER BY length(data) DESC LIMIT 1", f'%{s}%')
               for s in (account, other)}
     user_ids = [x[0] for x in me_ids.values() if x]
     pool = ThreadPoolExecutor(WORKERS)
@@ -611,7 +584,7 @@ def stage_combos(account, other):
     for j in jobs:
         settle(j)
     jobs = []
-    scope_pl = ("SELECT DISTINCT child_id FROM relations WHERE account=? AND child_type='Playlist' AND (relation LIKE 'PrivateUser.%' "
+    scope_pl = ("SELECT DISTINCT child_id FROM relations WHERE account=%s AND child_type='Playlist' AND (relation LIKE 'PrivateUser.%%' "
                 f"OR (relation = 'User.rawPublicPlaylists' AND parent_id IN ({','.join(repr(u) for u in user_ids) or "''"})))")
     pls = q(scope_pl, account)
     progress(account, f'combinaisons : {len(pls)} playlists')
@@ -626,14 +599,14 @@ def stage_combos(account, other):
              for s in dict.fromkeys(smart)]
     jobs += [pool.submit(one, account, 'flowConfig', f, {'flowConfigId': f})
              for f in q("SELECT DISTINCT id FROM entities WHERE type='FlowConfig'")]
-    top_art = q("SELECT child_id FROM relations WHERE account=? AND relation LIKE 'PrivateUser.usageStats%mostStreamedArtists%' "
+    top_art = q("SELECT child_id FROM relations WHERE account=%s AND relation LIKE 'PrivateUser.usageStats%%mostStreamedArtists%%' "
                 "GROUP BY child_id ORDER BY min(position) LIMIT 5", account) or \
-        q("SELECT child_id FROM relations WHERE account=? AND relation LIKE 'PrivateUser.userFavorites.rawArtists' LIMIT 5", account)
-    other_art = q("SELECT child_id FROM relations WHERE account=? AND relation LIKE 'PrivateUser.usageStats%mostStreamedArtists%' "
+        q("SELECT child_id FROM relations WHERE account=%s AND relation LIKE 'PrivateUser.userFavorites.rawArtists' LIMIT 5", account)
+    other_art = q("SELECT child_id FROM relations WHERE account=%s AND relation LIKE 'PrivateUser.usageStats%%mostStreamedArtists%%' "
                   "GROUP BY child_id ORDER BY min(position) LIMIT 3", other)
-    fav_tr = q("SELECT child_id FROM relations WHERE account=? AND relation='PrivateUser.userFavorites.rawTracks' "
+    fav_tr = q("SELECT child_id FROM relations WHERE account=%s AND relation='PrivateUser.userFavorites.rawTracks' "
                "ORDER BY position LIMIT 5", account)
-    other_tr = q("SELECT child_id FROM relations WHERE account=? AND relation='PrivateUser.userFavorites.rawTracks' "
+    other_tr = q("SELECT child_id FROM relations WHERE account=%s AND relation='PrivateUser.userFavorites.rawTracks' "
                  "ORDER BY position LIMIT 3", other)
     for label, arts in (('soi', top_art), ('A+B', top_art[:3] + other_art)):
         if arts:
@@ -659,23 +632,23 @@ def stage_combos(account, other):
         jobs.append(pool.submit(one, account, 'paywall', ctx, {'context': ctx, 'origin': 'hackathon'}))
     jobs.append(pool.submit(one, account, 'importMyLibraryRefreshInfo', '0%',
                             {'input': {'currentProgressPercentage': 0.0, 'estimatedRemainingSeconds': 0}}))
-    names = q("SELECT json_extract(data,'$.name') FROM entities e JOIN relations r ON r.child_type='Artist' AND r.child_id=e.id "
-              "AND e.type='Artist' WHERE r.account=? AND r.relation LIKE 'PrivateUser.usageStats%mostStreamedArtists%' "
+    names = q("SELECT (data::jsonb ->> 'name') FROM entities e JOIN relations r ON r.child_type='Artist' AND r.child_id=e.id "
+              "AND e.type='Artist' WHERE r.account=%s AND r.relation LIKE 'PrivateUser.usageStats%%mostStreamedArtists%%' "
               "GROUP BY e.id, e.data ORDER BY min(r.position) LIMIT 3", account)
-    hist = q("SELECT json_extract(data,'$.query') FROM entities WHERE type LIKE 'SearchHistory%' LIMIT 3")
+    hist = q("SELECT (data::jsonb ->> 'query') FROM entities WHERE type LIKE 'SearchHistory%%' LIMIT 3")
     for term in dict.fromkeys([n for n in names + hist if n]):
         jobs.append(pool.submit(one, account, 'search', term, {'query': term}))
         jobs.append(pool.submit(one, account, 'instantSearch', term, {'query': term}))
     for j in jobs:
         settle(j)
     jobs = []
-    for sid in q("SELECT DISTINCT id FROM entities WHERE type LIKE '%Section'"):
+    for sid in q("SELECT DISTINCT id FROM entities WHERE type LIKE '%%Section'"):
         jobs.append(pool.submit(one, account, 'dynamicPageSection', sid, {'sectionId': sid}))
     for cid in q("SELECT DISTINCT id FROM entities WHERE type='Channel'"):
         jobs.append(pool.submit(one, account, 'channel', cid, {'channelId': cid}))
-    for gid in q("SELECT DISTINCT child_id FROM relations WHERE account=? AND child_type='MusicTogetherGroup'", account):
+    for gid in q("SELECT DISTINCT child_id FROM relations WHERE account=%s AND child_type='MusicTogetherGroup'", account):
         jobs.append(pool.submit(one, account, 'musicTogetherGroup', gid, {'musicTogetherGroupId': gid}))
-        for mid in q("SELECT DISTINCT child_id FROM relations WHERE parent_id=? AND child_type='User'", gid):
+        for mid in q("SELECT DISTINCT child_id FROM relations WHERE parent_id=%s AND child_type='User'", gid):
             jobs.append(pool.submit(one, account, 'musicTogetherAffinity', f'{gid}/{mid}', {'musicTogetherGroupId': gid, 'memberId': mid}))
     for qid in q("SELECT DISTINCT id FROM entities WHERE type IN ('Queue', 'QueueContext')"):
         jobs.append(pool.submit(one, account, 'queueChunkByQueueId', qid, {'queueId': qid}))
@@ -685,17 +658,17 @@ def stage_combos(account, other):
         jobs.append(pool.submit(one, account, 'deezerClubItem', did, {'deezerClubItemId': did}))
     for typ, root, arg in (('Livestream', 'livestream', 'livestreamId'), ('Audiobook', 'audiobook', 'audiobookId'),
                            ('PromotionalVideo', 'promotionalVideo', 'videoId'), ('PromotedContent', 'promotedContent', 'promotedContentId')):
-        for x in q('SELECT DISTINCT id FROM entities WHERE type=? LIMIT 20', typ):
+        for x in q('SELECT DISTINCT id FROM entities WHERE type=%s LIMIT 20', typ):
             jobs.append(pool.submit(one, account, root, x, {arg: x}))
-    blind = q("SELECT id FROM entities WHERE type='Playlist' AND json_extract(data,'$.blindTestable') IS NOT NULL "
-              "AND accounts LIKE ? LIMIT 3", f'%{account}%')
+    blind = q("SELECT id FROM entities WHERE type='Playlist' AND (data::jsonb ->> 'blindTestable') IS NOT NULL "
+              "AND accounts LIKE %s LIMIT 3", f'%{account}%')
     for pid in blind:
         jobs.append(pool.submit(one, account, 'blindTest', pid, {'id': pid, 'type': 'PLAYLIST'}))
     for tid in fav_tr[:3]:
         jobs.append(pool.submit(one, account, 'trackRemixConfig', tid, {'trackId': tid}))
     sample = {}
     for typ in ('Track', 'Artist', 'Album', 'Playlist', 'User', 'Podcast', 'LiveEvent'):
-        x = q('SELECT id FROM entities WHERE type=? AND accounts LIKE ? LIMIT 1', typ, f'%{account}%')
+        x = q('SELECT id FROM entities WHERE type=%s AND accounts LIKE %s LIMIT 1', typ, f'%{account}%')
         if x:
             sample[typ] = x[0]
     for typ, x in sample.items():
@@ -707,19 +680,19 @@ def stage_combos(account, other):
                                     ('Artist', 'artistsByIds', 50, [(1, 10, True), (0, 10, False)]),
                                     ('Podcast', 'podcastsByIds', 50, [(1, 10, True)]),
                                     ('PodcastEpisode', 'podcastEpisodesByIds', 50, [(1, 10, True)])):
-        core = ("SELECT child_id FROM relations WHERE account=? AND child_type='Track' AND (relation LIKE 'PrivateUser.%' "
-                "OR relation LIKE 'SmartTracklist.%' OR relation LIKE 'FlowConfig.%' OR relation LIKE 'Flow.%' "
-                f"OR (relation = 'Playlist.rawTracks' AND parent_id IN ({scope_pl.replace('?', repr(account))})))")
+        core = ("SELECT child_id FROM relations WHERE account=%s AND child_type='Track' AND (relation LIKE 'PrivateUser.%%' "
+                "OR relation LIKE 'SmartTracklist.%%' OR relation LIKE 'FlowConfig.%%' OR relation LIKE 'Flow.%%' "
+                f"OR (relation = 'Playlist.rawTracks' AND parent_id IN ({scope_pl.replace('%s', repr(account))})))")
         if typ == 'Track':
             todo = q(core, account)
         elif typ == 'Album':
-            todo = q(f"SELECT json_extract(data, '$.album.\"$ref\"[1]') FROM entities WHERE type='Track' AND id IN ({core.replace('?', repr(account))})")
-            todo += q("SELECT child_id FROM relations WHERE account=? AND child_type='Album' AND relation LIKE 'PrivateUser.%'", account)
+            todo = q(f"SELECT (data::jsonb #>> '{{album,$ref,1}}') FROM entities WHERE type='Track' AND id IN ({core.replace('%s', repr(account))})")
+            todo += q("SELECT child_id FROM relations WHERE account=%s AND child_type='Album' AND relation LIKE 'PrivateUser.%%'", account)
         elif typ == 'Artist':
-            todo = q(f"SELECT child_id FROM relations WHERE child_type='Artist' AND relation LIKE 'Track.contributors%' AND parent_id IN ({core.replace('?', repr(account))})")
-            todo += q("SELECT child_id FROM relations WHERE account=? AND child_type='Artist' AND relation LIKE 'PrivateUser.%'", account)
+            todo = q(f"SELECT child_id FROM relations WHERE child_type='Artist' AND relation LIKE 'Track.contributors%%' AND parent_id IN ({core.replace('%s', repr(account))})")
+            todo += q("SELECT child_id FROM relations WHERE account=%s AND child_type='Artist' AND relation LIKE 'PrivateUser.%%'", account)
         else:
-            todo = q("SELECT DISTINCT child_id FROM relations WHERE account=? AND child_type=?", account, typ)
+            todo = q("SELECT DISTINCT child_id FROM relations WHERE account=%s AND child_type=%s", account, typ)
         todo = [x for x in dict.fromkeys(todo) if x]
         progress(account, f'{root} : {len(todo)} identifiants')
         for chunk in batched(todo, size):
@@ -727,8 +700,8 @@ def stage_combos(account, other):
         for j in jobs:
             settle(j)
         jobs = []
-    deep = q("SELECT DISTINCT child_id FROM relations WHERE account=? AND child_type='Artist' AND "
-             "(relation LIKE 'PrivateUser.userFavorites%' OR relation LIKE 'PrivateUser.usageStats%' OR relation LIKE 'PrivateUser.charts%')", account)
+    deep = q("SELECT DISTINCT child_id FROM relations WHERE account=%s AND child_type='Artist' AND "
+             "(relation LIKE 'PrivateUser.userFavorites%%' OR relation LIKE 'PrivateUser.usageStats%%' OR relation LIKE 'PrivateUser.charts%%')", account)
     for aid in deep[:200]:
         jobs.append(pool.submit(one, account, 'artist', aid, {'artistId': aid}, ladder=[(2, 25, True), (1, 25, False)],
                                 paginate=False, heavy=True))
@@ -748,7 +721,7 @@ def stage_library(account):
     Requête écrite à la main : la passe profonde générique dépassait la limite de complexité (25 000) et retombait sans liens."""
     from listening.profile import profile
     tids = list(profile(account)['tracks'])
-    done = set(ids("SELECT variant FROM endpoint_status WHERE account=? AND endpoint='bibliotheque' AND ok=1", account))
+    done = set(ids("SELECT variant FROM endpoint_status WHERE account=%s AND endpoint='bibliotheque' AND ok=1", account))
     chunks = [c for c in batched(tids, 25) if 'lot ' + c[0] not in done]
     progress(account, f'bibliothèque : {len(tids)} titres, {len(chunks)} lots de 25 à faire')
 
@@ -768,7 +741,7 @@ def stage_deep(account, other):
     """Passe profonde : ce qui coûte cher, sur ce qui compte le plus pour ce compte."""
     q = lambda sql, *p: ids(sql, *p)
     pool = ThreadPoolExecutor(WORKERS)
-    other_id = q("SELECT id FROM entities WHERE type='User' AND accounts LIKE ? ORDER BY length(data) DESC LIMIT 1", f'%{other}%')
+    other_id = q("SELECT id FROM entities WHERE type='User' AND accounts LIKE %s ORDER BY length(data) DESC LIMIT 1", f'%{other}%')
     jobs = []
     if other_id:
         jobs.append(pool.submit(run, account, 'me.recommendations.favoriteTracksFromUser', other_id[0],
@@ -782,9 +755,9 @@ def stage_deep(account, other):
     for j in jobs:
         settle(j)
     jobs = []
-    tracks = q("SELECT child_id FROM relations WHERE account=? AND child_type='Track' AND (relation LIKE 'PrivateUser.userFavorites%' "
-               "OR relation LIKE 'PrivateUser.usageStats%' OR relation LIKE 'PrivateUser.listeningHistory%' OR relation LIKE 'PrivateUser.charts%' "
-               "OR relation LIKE 'PrivateUser.recentlyPlayed%') GROUP BY child_id ORDER BY min(position)", account)
+    tracks = q("SELECT child_id FROM relations WHERE account=%s AND child_type='Track' AND (relation LIKE 'PrivateUser.userFavorites%%' "
+               "OR relation LIKE 'PrivateUser.usageStats%%' OR relation LIKE 'PrivateUser.listeningHistory%%' OR relation LIKE 'PrivateUser.charts%%' "
+               "OR relation LIKE 'PrivateUser.recentlyPlayed%%') GROUP BY child_id ORDER BY min(position)", account)
     progress(account, f'profond : {len(tracks)} titres')
     for chunk in batched(tracks, 10):
         jobs.append(pool.submit(one, account, 'tracksByIds', 'profond ' + ','.join(chunk), {'ids': chunk},
@@ -792,22 +765,22 @@ def stage_deep(account, other):
     for j in jobs:
         settle(j)
     jobs = []
-    done = set(q("SELECT variant FROM endpoint_status WHERE account=? AND endpoint='artist' AND ok=1", account))
-    arts = q("SELECT child_id FROM relations WHERE account=? AND child_type='Artist' GROUP BY child_id ORDER BY count(*) DESC", account)
+    done = set(q("SELECT variant FROM endpoint_status WHERE account=%s AND endpoint='artist' AND ok=1", account))
+    arts = q("SELECT child_id FROM relations WHERE account=%s AND child_type='Artist' GROUP BY child_id ORDER BY count(*) DESC", account)
     arts = [a for a in arts if a not in done][:150]
     progress(account, f'profond : {len(arts)} pages artistes')
     for aid in arts:
         jobs.append(pool.submit(one, account, 'artist', aid, {'artistId': aid}, ladder=[(2, 25, True), (1, 25, False)],
                                 paginate=False, heavy=True))
-    for alb in q("SELECT child_id FROM relations WHERE account=? AND child_type='Album' AND relation LIKE 'PrivateUser.userFavorites%'", account):
+    for alb in q("SELECT child_id FROM relations WHERE account=%s AND child_type='Album' AND relation LIKE 'PrivateUser.userFavorites%%'", account):
         jobs.append(pool.submit(one, account, 'album', alb, {'albumId': alb}, ladder=[(2, 50, True), (1, 50, False)],
                                 paginate=False, heavy=True))
-    for pid in q("SELECT child_id FROM relations WHERE account=? AND child_type='Playlist' AND relation='PrivateUser.playlists'", account):
+    for pid in q("SELECT child_id FROM relations WHERE account=%s AND child_type='Playlist' AND relation='PrivateUser.playlists'", account):
         jobs.append(pool.submit(one, account, 'playlist', 'profond ' + pid, {'playlistId': pid}, ladder=[(1, 50, True), (0, 50, False)],
                                 paginate=False, heavy=True))
-    terms = q("SELECT json_extract(e.data,'$.name') FROM relations r JOIN entities e ON e.type='Artist' AND e.id=r.child_id "
-              "WHERE r.account=? AND r.child_type='Artist' GROUP BY r.child_id, e.data ORDER BY count(*) DESC LIMIT 10", account)
-    for row in CON.execute("SELECT data FROM raw WHERE account=? AND endpoint LIKE 'me.usageStats%' LIMIT 40", (account,)).fetchall():
+    terms = q("SELECT (e.data::jsonb ->> 'name') FROM relations r JOIN entities e ON e.type='Artist' AND e.id=r.child_id "
+              "WHERE r.account=%s AND r.child_type='Artist' GROUP BY r.child_id, e.data ORDER BY count(*) DESC LIMIT 10", account)
+    for row in sql("SELECT data FROM raw WHERE account=%s AND endpoint LIKE 'me.usageStats%%' LIMIT 40", (account,)).fetchall():
         terms += re.findall(r'"genre": "([^"]+)"', row[0])
     for term in list(dict.fromkeys(t for t in terms if t))[:20]:
         jobs.append(pool.submit(one, account, 'search', 'profond ' + term, {'query': term}, ladder=[(2, 50, True), (1, 50, False)]))
@@ -819,15 +792,12 @@ def stage_deep(account, other):
 def stage_lyrics():
     """Table lyrics : texte, lignes synchronisées, auteurs et copyright de chaque titre dont Pipe a renvoyé les paroles."""
     with DB_LOCK:
-        CON.executescript('''CREATE TABLE IF NOT EXISTS lyrics(track_id TEXT PRIMARY KEY, lyrics_id TEXT, text TEXT,
-            synchronized_lines TEXT, word_by_word TEXT, writers TEXT, copyright TEXT, licence TEXT);
-            DELETE FROM lyrics;''')
-        CON.execute('''INSERT INTO lyrics SELECT t.id, l.id, json_extract(l.data,'$.text'), json_extract(l.data,'$.synchronizedLines'),
-            json_extract(l.data,'$.synchronizedWordByWordLines'), json_extract(l.data,'$.writers'), json_extract(l.data,'$.copyright'),
-            json_extract(l.data,'$.licence') FROM entities t JOIN entities l ON l.type='Lyrics'
-            AND l.id = json_extract(t.data, '$.lyrics."$ref"[1]') WHERE t.type='Track' ''')
-        CON.commit()
-        print('paroles :', CON.execute('SELECT count(*), count(text), count(synchronized_lines) FROM lyrics').fetchone(), flush=True)
+        sql('DELETE FROM lyrics')
+        sql('''INSERT INTO lyrics SELECT t.id, l.id, (l.data::jsonb ->> 'text'), (l.data::jsonb ->> 'synchronizedLines'),
+            (l.data::jsonb ->> 'synchronizedWordByWordLines'), (l.data::jsonb ->> 'writers'), (l.data::jsonb ->> 'copyright'),
+            (l.data::jsonb ->> 'licence') FROM entities t JOIN entities l ON l.type='Lyrics'
+            AND l.id = (t.data::jsonb #>> '{lyrics,$ref,1}') WHERE t.type='Track' ''')
+        print('paroles :', sql('SELECT count(*), count(text), count(synchronized_lines) FROM lyrics').fetchone(), flush=True)
 
 
 def stage_reprocess():
@@ -837,23 +807,22 @@ def stage_reprocess():
         _, res = gql(acc, '{ me { id } }')
         me_id[acc] = str(((res.get('data') or {}).get('me') or {}).get('id'))
     with DB_LOCK:
-        CON.execute('DELETE FROM relations')
-        CON.commit()
-        ids_ = [r[0] for r in CON.execute('SELECT call_id FROM raw ORDER BY call_id')]
+        sql('DELETE FROM relations')
+        ids_ = [r[0] for r in sql('SELECT call_id FROM raw ORDER BY call_id')]
     for chunk in batched(ids_, 300):
         with DB_LOCK:
-            rows = CON.execute(f"SELECT account, endpoint, variant, data FROM raw WHERE call_id IN ({','.join(map(str, chunk))})").fetchall()
+            rows = sql(f"SELECT account, endpoint, variant, data FROM raw WHERE call_id IN ({','.join(map(str, chunk))})").fetchall()
         for account, endpoint, variant, data in rows:
             d = json.loads(data)
             if isinstance(d, dict) and isinstance(d.get('me'), dict):
                 d['me'].setdefault('__typename', 'PrivateUser')
                 d['me'].setdefault('id', me_id[account])
             store(account, d, ('Query', f'{endpoint}|{variant}'), keep_entities=False)
-    print('liens reconstruits :', CON.execute('SELECT count(*) FROM relations').fetchone()[0], flush=True)
+    print('liens reconstruits :', sql('SELECT count(*) FROM relations').fetchone()[0], flush=True)
 
 
 def stage_relink(account_filter=None, prefix=None):
-    """Recalcule les liens de toutes les réponses brutes en mémoire, puis les écrit par lots courts (INSERT OR REPLACE,
+    """Recalcule les liens de toutes les réponses brutes en mémoire, puis les écrit par lots courts (upsert,
     rien n'est effacé) : les autres processus n'attendent jamais plus d'une seconde le verrou de la base."""
     me_id = {}
     for acc in accounts.SLOTS:
@@ -861,11 +830,11 @@ def stage_relink(account_filter=None, prefix=None):
         me_id[acc] = str(((res.get('data') or {}).get('me') or {}).get('id'))
     where, params = [], []
     if account_filter:
-        where.append('account=?'); params.append(account_filter)
+        where.append('account=%s'); params.append(account_filter)
     if prefix:
-        where.append('endpoint LIKE ?'); params.append(prefix + '%')
+        where.append('endpoint LIKE %s'); params.append(prefix + '%')
     with DB_LOCK:
-        ids_ = [r[0] for r in CON.execute('SELECT call_id FROM raw' + (' WHERE ' + ' AND '.join(where) if where else '')
+        ids_ = [r[0] for r in sql('SELECT call_id FROM raw' + (' WHERE ' + ' AND '.join(where) if where else '')
                                           + ' ORDER BY call_id', params)]
     buf, total = [], 0
 
@@ -873,13 +842,12 @@ def stage_relink(account_filter=None, prefix=None):
         nonlocal buf, total
         for part in batched(buf, 3000):
             with DB_LOCK:
-                CON.executemany('INSERT OR REPLACE INTO relations VALUES (?,?,?,?,?,?,?,?)', part)
-                CON.commit()
+                upsert(models.Relation, part)
         total += len(buf)
         buf = []
     for chunk in batched(ids_, 200):
         with DB_LOCK:
-            rows = CON.execute(f"SELECT account, endpoint, variant, data FROM raw WHERE call_id IN ({','.join(map(str, chunk))})").fetchall()
+            rows = sql(f"SELECT account, endpoint, variant, data FROM raw WHERE call_id IN ({','.join(map(str, chunk))})").fetchall()
         for account, endpoint, variant, data in rows:
             d = json.loads(data)
             if isinstance(d, dict) and isinstance(d.get('me'), dict):
@@ -894,7 +862,7 @@ def stage_relink(account_filter=None, prefix=None):
 
 def stage_index():
     with DB_LOCK:
-        CON.execute('DELETE FROM schema_index')
+        sql('DELETE FROM schema_index')
         for t in SCHEMA['types']:
             if t['name'].startswith('__') or not t.get('fields'):
                 continue
@@ -902,10 +870,9 @@ def stage_index():
             for f in t['fields']:
                 args = ', '.join(f"{a['name']}: {gtype(a['type'])}" + (f" = {a['defaultValue']}" if a['defaultValue'] else '')
                                  for a in f['args'])
-                CON.execute('INSERT INTO schema_index VALUES (?,?,?,?,?,?,?)', (kind, t['name'], f['name'], args,
+                sql('INSERT INTO schema_index VALUES (%s,%s,%s,%s,%s,%s,%s)', (kind, t['name'], f['name'], args,
                             gtype(f['type']), int(f['isDeprecated']), f.get('description')))
-        CON.commit()
-    print('index :', CON.execute("SELECT kind, count(*) FROM schema_index GROUP BY kind").fetchall())
+    print('index :', sql("SELECT kind, count(*) FROM schema_index GROUP BY kind").fetchall())
 
 
 def stage_simple():
@@ -922,11 +889,8 @@ def stage_simple():
             continue
         d.pop('tracks', None)
         with DB_LOCK:
-            CON.execute('INSERT OR REPLACE INTO simple_album VALUES (?,?)', (aid, json.dumps(d, ensure_ascii=False)))
-            if i % 50 == 0:
-                CON.commit()
+            upsert(models.SimpleAlbum, [(aid, json.dumps(d, ensure_ascii=False))])
         time.sleep(0.12)
-    CON.commit()
     print('albums Simple API :', len(todo))
 
 
@@ -952,7 +916,7 @@ def main():
             stage_library(s)
             stage_deep(s, other)
             stage_combos(s, other)
-            progress(s, 'fini : ' + str(CON.execute('SELECT count(*), sum(ok) FROM endpoint_status WHERE account=?', (s,)).fetchone()))
+            progress(s, 'fini : ' + str(sql('SELECT count(*), sum(ok) FROM endpoint_status WHERE account=%s', (s,)).fetchone()))
         workers = [th.Thread(target=pipeline, args=(s,)) for s in accounts.SLOTS] + [th.Thread(target=stage_simple)]
         for w in workers:
             w.start()
@@ -971,20 +935,20 @@ def main():
         for s in [x for x in sys.argv[2:] if x in accounts.SLOTS] or list(accounts.SLOTS):
             stage_deep(s, next(o for o in accounts.SLOTS if o != s))
             stage_lyrics()
-            print(s, 'profond :', CON.execute('SELECT count(*), sum(ok) FROM endpoint_status WHERE account=?', (s,)).fetchone(), flush=True)
+            print(s, 'profond :', sql('SELECT count(*), sum(ok) FROM endpoint_status WHERE account=%s', (s,)).fetchone(), flush=True)
     elif cmd in ('dump', 'me', 'root', 'combos'):
         slots = [s for s in sys.argv[2:] if s in accounts.SLOTS] or list(accounts.SLOTS)
         for s in slots:
             if cmd in ('dump', 'me'):
                 stage_me(s)
-                print(s, 'profil :', CON.execute('SELECT count(*), sum(ok) FROM endpoint_status WHERE account=?', (s,)).fetchone())
+                print(s, 'profil :', sql('SELECT count(*), sum(ok) FROM endpoint_status WHERE account=%s', (s,)).fetchone())
             if cmd in ('dump', 'root'):
                 stage_root(s)
-                print(s, 'racine :', CON.execute('SELECT count(*), sum(ok) FROM endpoint_status WHERE account=?', (s,)).fetchone())
+                print(s, 'racine :', sql('SELECT count(*), sum(ok) FROM endpoint_status WHERE account=%s', (s,)).fetchone())
         for s in slots:
             if cmd in ('dump', 'combos'):
                 stage_combos(s, next(o for o in accounts.SLOTS if o != s))
-                print(s, 'combinaisons :', CON.execute('SELECT count(*), sum(ok) FROM endpoint_status WHERE account=?', (s,)).fetchone())
+                print(s, 'combinaisons :', sql('SELECT count(*), sum(ok) FROM endpoint_status WHERE account=%s', (s,)).fetchone())
 
 
 if __name__ == '__main__':

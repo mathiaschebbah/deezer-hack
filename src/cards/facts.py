@@ -7,7 +7,11 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from sqlalchemy import BigInteger, cast, func, select
+from sqlalchemy.dialects.postgresql import JSONB
+
 from listening.profile import stats
+from models import Entity, Relation
 
 PARIS = ZoneInfo('Europe/Paris')
 JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
@@ -50,13 +54,15 @@ def _index(p):
     return arts, where
 
 
-def commun(pa, pb, con):
+def commun(pa, pb, s):
     """Points communs RARES : artiste peu suivi sur Deezer présent chez les deux, même son liké par les deux."""
     A, _ = _index(pa)
     B, _ = _index(pb)
-    fans = {n: int(f) for n, f in con.execute(
-        "SELECT json_extract(data,'$.name'), max(CAST(json_extract(data,'$.fansCount') AS BIGINT)) FROM entities WHERE type='Artist' "
-        "AND json_extract(data,'$.fansCount') IS NOT NULL GROUP BY json_extract(data,'$.name')").fetchall() if n and f}
+    data = cast(Entity.data, JSONB)
+    name = data['name'].astext
+    fans = {n: int(f) for n, f in s.execute(
+        select(name, func.max(cast(data['fansCount'].astext, BigInteger))).where(Entity.type == 'Artist', data['fansCount'].astext.is_not(None))
+        .group_by(name)).all() if n and f}
     out = []
     for x in sorted((x for x in A if x in B and fans.get(x, 10 ** 9) < 500_000 and x.lower() != 'remastered'), key=lambda x: fans[x])[:5]:
         out.append(fact('commun', f"on a tous les deux {x} ({len(A[x]['tracks'])} titres chez toi, {len(B[x]['tracks'])} chez moi), "
@@ -148,11 +154,11 @@ def moi(pa, pb):
     return out
 
 
-def horodatages(pa, pb, con):
+def horodatages(pa, pb, s):
     """Quand chacun écoute et like : la nuit, l'heure de pointe, la dernière écoute nocturne de MOI (heure et jour, jamais la date)."""
     def stamps(account, etype, field):
-        rows = con.execute("SELECT e.id, e.data FROM relations r JOIN entities e ON e.type=? AND e.id=r.child_id WHERE r.account=?",
-                           (etype, account)).fetchall()
+        rows = s.execute(select(Entity.id, Entity.data).join(Relation, Relation.child_id == Entity.id)
+                         .where(Entity.type == etype, Relation.account == account)).all()
         out = {}
         for tid, d in rows:
             d = json.loads(d) if isinstance(d, str) else d
@@ -183,11 +189,11 @@ def horodatages(pa, pb, con):
     return out
 
 
-def raw_lists(account, p, con):
+def raw_lists(account, p, s):
     """Les petites listes très parlantes, données telles quelles au LLM pour qu'il y trouve l'insolite."""
     def tracks(rel):
-        rows = con.execute("SELECT e.data FROM relations r JOIN entities e ON e.type='Track' AND e.id=r.child_id "
-                           "WHERE r.account=? AND r.relation=? ORDER BY r.position", (account, rel)).fetchall()
+        rows = s.execute(select(Entity.data).join(Relation, Relation.child_id == Entity.id)
+                         .where(Entity.type == 'Track', Relation.account == account, Relation.relation == rel).order_by(Relation.position)).all()
         out = []
         for (d,) in rows:
             d = json.loads(d) if isinstance(d, str) else d
@@ -196,8 +202,8 @@ def raw_lists(account, p, con):
             if item and item not in out:
                 out.append(item)
         return out
-    pods = con.execute("SELECT DISTINCT e.data FROM relations r JOIN entities e ON e.type='Podcast' AND e.id=r.child_id "
-                       "WHERE r.account=? AND r.relation LIKE 'PrivateUser.userFavorites%'", (account,)).fetchall()
+    pods = s.execute(select(Entity.data).distinct().join(Relation, Relation.child_id == Entity.id)
+                     .where(Entity.type == 'Podcast', Relation.account == account, Relation.relation.like('PrivateUser.userFavorites%'))).all()
     return {'playlists': [pl['titre'] for pl in p['playlists'] if pl['titre'] and not GENERIC_PL.search(pl['titre'])][:90],
             'bannis_des_recos': tracks('PrivateUser.bannedFromRecommendation.tracks')[:30],
             'song_catcher': tracks('PrivateUser.songCatcherHistory.tracks')[:20],
@@ -240,8 +246,8 @@ def shortlist(facts):
     return {f'f{i}': f for i, f in enumerate(keep, 1)}
 
 
-def mine(pa, pb, con):
+def mine(pa, pb, s):
     """Les faits retenus pour le LLM et les listes brutes de chacun."""
-    raw = {'a': raw_lists('a', pa, con), 'b': raw_lists('b', pb, con)}
-    facts = shortlist(commun(pa, pb, con) + debats(pa, pb) + moi(pa, pb) + horodatages(pa, pb, con) + insolite(pa, pb, raw))
+    raw = {'a': raw_lists('a', pa, s), 'b': raw_lists('b', pb, s)}
+    facts = shortlist(commun(pa, pb, s) + debats(pa, pb) + moi(pa, pb) + horodatages(pa, pb, s) + insolite(pa, pb, raw))
     return facts, raw

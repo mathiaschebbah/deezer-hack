@@ -14,7 +14,10 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-import db
+from sqlalchemy import func, select
+
+from database import Session
+from models import Entity, Raw, Relation
 PERSONNES = {'a': {'prenom': os.environ.get('CROSSFADE_PRENOM_A', 'Nawilo'), 'pronoms': os.environ.get('CROSSFADE_PRONOMS_A', '')},
              'b': {'prenom': os.environ.get('CROSSFADE_PRENOM_B', 'Kiddy'), 'pronoms': os.environ.get('CROSSFADE_PRONOMS_B', '')}}
 
@@ -50,23 +53,26 @@ def chunks(xs, n=500):
 
 def profile(account):
     """Tout ce qu'on sait d'un compte, lu dans la base : playlists, titres, favoris, mois de stats, top perso, Flow."""
-    con = db.connect()
-    q = lambda sql, *p: con.execute(sql, p).fetchall()
+    s = Session()
+    q = lambda stmt: s.execute(stmt).all()
 
     def raw(endpoint, variant=None):
-        sql = 'SELECT variant, data FROM raw WHERE account=? AND endpoint=?' + (' AND variant=?' if variant is not None else '')
-        return [(v, json.loads(d)) for v, d in q(sql + ' ORDER BY call_id', account, endpoint, *([variant] if variant is not None else []))]
+        stmt = select(Raw.variant, Raw.data).where(Raw.account == account, Raw.endpoint == endpoint)
+        if variant is not None:
+            stmt = stmt.where(Raw.variant == variant)
+        return [(v, json.loads(d)) for v, d in q(stmt.order_by(Raw.call_id))]
 
     def ents(typ, ids):
         out = {}
         for c in chunks([str(i) for i in ids if i]):
-            for i, d in q(f"SELECT id, data FROM entities WHERE type=? AND id IN ({','.join('?' * len(c))})", typ, *c):
+            for i, d in q(select(Entity.id, Entity.data).where(Entity.type == typ, Entity.id.in_(c))):
                 out[i] = json.loads(d)
         return out
 
     def rel(relation, child_type):
-        return q('SELECT min(parent_id), child_id, min(position), min(meta) FROM relations WHERE relation=? AND account=? AND child_type=? '
-                 'GROUP BY child_id ORDER BY min(position)', relation, account, child_type)
+        return q(select(func.min(Relation.parent_id), Relation.child_id, func.min(Relation.position), func.min(Relation.meta))
+                 .where(Relation.relation == relation, Relation.account == account, Relation.child_type == child_type)
+                 .group_by(Relation.child_id).order_by(func.min(Relation.position)))
 
     me = next((d['me'] for _, d in reversed(raw('me'))), {})
     user = next((d['me']['user'] for _, d in reversed(raw('me.user'))), {})
@@ -74,8 +80,9 @@ def profile(account):
     pls = ents('Playlist', pl_ids)
     content = defaultdict(list)
     for c in chunks(pl_ids):
-        for parent, child, _, _ in q(f"SELECT parent_id, child_id, min(position), min(meta) FROM relations WHERE relation='Playlist.rawTracks' "
-                                     f"AND parent_id IN ({','.join('?' * len(c))}) GROUP BY parent_id, child_id ORDER BY parent_id, min(position)", *c):
+        for parent, child in q(select(Relation.parent_id, Relation.child_id)
+                               .where(Relation.relation == 'Playlist.rawTracks', Relation.parent_id.in_(c))
+                               .group_by(Relation.parent_id, Relation.child_id).order_by(Relation.parent_id, func.min(Relation.position))):
             content[parent].append(child)
     fav = {k: [c for _, c, _, _ in rel(f'PrivateUser.userFavorites.{k}', t)] for k, t in (('rawTracks', 'Track'), ('rawAlbums', 'Album'), ('rawArtists', 'Artist'))}
     top = {k: [c for _, c, _, _ in rel(f'PrivateUser.charts.{k}', t)] for k, t in (('tracks', 'Track'), ('artists', 'Artist'))}
@@ -83,8 +90,9 @@ def profile(account):
     tracks = ents('Track', track_ids)
     contributors = defaultdict(list)
     for c in chunks(list(tracks)):
-        for parent, child in q(f"SELECT parent_id, child_id FROM relations WHERE relation LIKE 'Track.contributors%' "
-                               f"AND parent_id IN ({','.join('?' * len(c))}) GROUP BY parent_id, child_id ORDER BY min(position)", *c):
+        for parent, child in q(select(Relation.parent_id, Relation.child_id)
+                               .where(Relation.relation.like('Track.contributors%'), Relation.parent_id.in_(c))
+                               .group_by(Relation.parent_id, Relation.child_id).order_by(func.min(Relation.position))):
             contributors[parent].append(child)
     artists = ents('Artist', {a for xs in contributors.values() for a in xs} | set(fav['rawArtists']) | set(top['artists']))
     album_ids = {(t.get('album') or {}).get('$ref', [None, None])[1] for t in tracks.values()} | set(fav['rawAlbums'])
@@ -116,7 +124,7 @@ def profile(account):
         refs |= {str(a.get('id')) for g in m.get('mostStreamedGenres') or [] for a in g.get('artists') or [] if isinstance(a, dict)}
     noms = {i: d.get('name') for i, d in ents('Artist', refs - {'None'}).items() if d.get('name')}
     flow = {k: [(ents('FlowConfig', [c]).get(c) or {}).get('title') for _, c, _, _ in rel(f'PrivateUser.flowConfigs.{k}', 'FlowConfig')] for k in ('moods', 'genres')}
-    con.close()
+    s.close()
     return {
         'compte': account, 'prenom': PERSONNES[account]['prenom'] or user.get('name'), 'pronoms': PERSONNES[account]['pronoms'],
         'nom_deezer': user.get('name'), 'age': me.get('age'),
@@ -231,9 +239,8 @@ def artists_by_album(p):
 def concerts(pa, pb, today=None):
     """Concerts à venir repérés par Pipe dont l'affiche porte un artiste écouté par l'un des deux."""
     today = today.isoformat() if today else datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M')
-    con = db.connect()
-    rows = [json.loads(d) for (d,) in con.execute("SELECT data FROM entities WHERE type='LiveEvent'")]
-    con.close()
+    with Session() as s:
+        rows = [json.loads(d) for d in s.scalars(select(Entity.data).where(Entity.type == 'LiveEvent'))]
     names = {a.lower() for p in (pa, pb) for a in list(artists_by_album(p)) + p['favoris']['artistes'] + p['top_perso']['artistes']}
     out = []
     for e in rows:

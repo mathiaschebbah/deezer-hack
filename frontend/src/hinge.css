@@ -318,3 +318,4 @@ h1,h2,h3,p{margin:0}
 .sbar .sb-icons{position:absolute;top:24.67px;right:34.67px;width:80px;height:15.33px}
 .app[data-v=mix] .sbar{color:#fff}
 .app[data-v=mix] .sb-icons{filter:invert(1) hue-rotate(180deg)}
+.menu button.err{white-space:normal;max-width:260px;text-align:left}

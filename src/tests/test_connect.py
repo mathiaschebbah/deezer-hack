@@ -6,6 +6,8 @@ from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qs, urlparse
 
+from fastapi.testclient import TestClient
+
 from connect.app import create_app
 from deezer import accounts
 
@@ -28,7 +30,7 @@ class Connect(unittest.TestCase):
         environ.start()
         self.addCleanup(environ.stop)
         self.app = create_app({'DEEZER_CLIENT_ID': 'cid'}, transport=self.transport, now=lambda: self.now, env=self.env)
-        self.client = self.app.test_client()
+        self.client = TestClient(self.app, base_url=ORIGIN, follow_redirects=False)
 
     def transport(self, url, payload, headers):
         self.calls.append((url, payload, headers))
@@ -36,22 +38,22 @@ class Connect(unittest.TestCase):
         return 200, json.dumps(body).encode()
 
     def csrf(self):
-        return self.client.get('/api/session', base_url=ORIGIN).get_json()['csrf']
+        return self.client.get('/api/session').json()['csrf']
 
     def login(self, slot='a'):
-        response = self.client.post('/login', base_url=ORIGIN, data={'csrf': self.csrf(), 'slot': slot}, headers={'Origin': ORIGIN})
+        response = self.client.post('/login', data={'csrf': self.csrf(), 'slot': slot}, headers={'Origin': ORIGIN})
         self.assertEqual(response.status_code, 303)
-        return parse_qs(urlparse(response.location).query)
+        return parse_qs(urlparse(response.headers['location']).query)
 
     def test_pkce_login_saves_the_slot_without_exposing_tokens(self):
         params = self.login('b')
         self.assertEqual((params['scope'], params['code_challenge_method'], params['redirect_uri']), (['all'], ['S256'], [ORIGIN + '/callback']))
-        self.assertEqual(self.client.get('/callback?state=' + params['state'][0] + '&code=c', base_url=ORIGIN).status_code, 303)
+        self.assertEqual(self.client.get('/callback?state=' + params['state'][0] + '&code=c').status_code, 303)
         self.assertNotIn('verifier', json.dumps(params))
         self.assertIn('code_verifier', self.calls[0][1])
-        session = self.client.get('/api/session', base_url=ORIGIN)
-        self.assertEqual(session.get_json()['slots']['b'], {'connected': True, 'name': 'mimi'})
-        self.assertNotIn('access-1', session.get_data(as_text=True))
+        session = self.client.get('/api/session')
+        self.assertEqual(session.json()['slots']['b'], {'connected': True, 'name': 'mimi'})
+        self.assertNotIn('access-1', session.text)
         values = accounts.read_env(self.env)
         self.assertEqual((values['DEEZER_SLOT_B_REFRESH_TOKEN'], values['SECRET']), ('refresh-1', 'private'))
         self.assertEqual(oct(self.env.stat().st_mode & 0o777), '0o600')
@@ -59,42 +61,41 @@ class Connect(unittest.TestCase):
     def test_callback_state_is_single_use_bound_to_cookie_and_expires(self):
         state = self.login()['state'][0]
         callback = '/callback?state=' + state + '&code=c'
-        self.assertEqual(self.app.test_client().get(callback, base_url=ORIGIN).status_code, 400)
+        self.assertEqual(TestClient(self.app, base_url=ORIGIN, follow_redirects=False).get(callback).status_code, 400)
         for query in ('', '?state=' + state, '?state=wrong&code=c', '?state=' + state + '&state=' + state + '&code=c'):
-            self.assertEqual(self.client.get('/callback' + query, base_url=ORIGIN).status_code, 400)
-        self.assertEqual(self.client.get(callback, base_url=ORIGIN).status_code, 400)
+            self.assertEqual(self.client.get('/callback' + query).status_code, 400)
+        self.assertEqual(self.client.get(callback).status_code, 400)
         state = self.login()['state'][0]
         self.now += 601
-        self.assertEqual(self.client.get('/callback?state=' + state + '&code=c', base_url=ORIGIN).status_code, 400)
+        self.assertEqual(self.client.get('/callback?state=' + state + '&code=c').status_code, 400)
         self.assertEqual(self.calls, [])
 
     def test_host_origin_and_csrf_are_enforced(self):
-        self.assertEqual(self.client.get('/api/session', base_url='http://evil.test:3000').status_code, 403)
+        self.assertEqual(TestClient(self.app, base_url='http://evil.test:3000').get('/api/session').status_code, 403)
         csrf = self.csrf()
         for headers in ({}, {'Origin': ORIGIN}, {'Origin': 'http://evil.test', 'X-CSRF-Token': csrf}, {'Origin': ORIGIN, 'X-CSRF-Token': 'x'}):
-            self.assertEqual(self.client.post('/api/slot/a/logout', base_url=ORIGIN, headers=headers).status_code, 403)
-        self.assertEqual(self.client.post('/api/slot/a/logout', base_url=ORIGIN, headers={'Origin': ORIGIN, 'X-CSRF-Token': csrf}).status_code, 200)
+            self.assertEqual(self.client.post('/api/slot/a/logout', headers=headers).status_code, 403)
+        self.assertEqual(self.client.post('/api/slot/a/logout', headers={'Origin': ORIGIN, 'X-CSRF-Token': csrf}).status_code, 200)
 
     def test_logout_clears_the_slot(self):
         params = self.login()
-        self.client.get('/callback?state=' + params['state'][0] + '&code=c', base_url=ORIGIN)
-        out = self.client.post('/api/slot/a/logout', base_url=ORIGIN, headers={'Origin': ORIGIN, 'X-CSRF-Token': self.csrf()})
-        self.assertFalse(out.get_json()['slots']['a']['connected'])
+        self.client.get('/callback?state=' + params['state'][0] + '&code=c')
+        out = self.client.post('/api/slot/a/logout', headers={'Origin': ORIGIN, 'X-CSRF-Token': self.csrf()})
+        self.assertFalse(out.json()['slots']['a']['connected'])
 
     def test_malformed_token_reply_is_refused(self):
         self.reply = {'access_token': 'a', 'expires_in': 60}
         params = self.login()
-        self.assertEqual(self.client.get('/callback?state=' + params['state'][0] + '&code=c', base_url=ORIGIN).status_code, 502)
+        self.assertEqual(self.client.get('/callback?state=' + params['state'][0] + '&code=c').status_code, 502)
         self.assertFalse(accounts.read_env(self.env).get('DEEZER_SLOT_A_REFRESH_TOKEN'))
 
     def test_only_the_page_assets_are_served_with_security_headers(self):
         for path in ('/', '/app.js', '/styles.css'):
-            response = self.client.get(path, base_url=ORIGIN)
+            response = self.client.get(path)
             self.assertEqual(response.status_code, 200, path)
             self.assertIn("frame-ancestors 'none'", response.headers['Content-Security-Policy'])
-            response.close()
         for path in ('/.env', '/app.py', '/public/../app.py'):
-            self.assertEqual(self.client.get(path, base_url=ORIGIN).status_code, 404, path)
+            self.assertEqual(self.client.get(path).status_code, 404, path)
 
 
 class Accounts(unittest.TestCase):

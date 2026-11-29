@@ -23,13 +23,15 @@ __pycache__/
 dist/
 
 
-# Polices Deezer autorisées pour le hackathon uniquement : pas de redistribution publique
-src/static/fonts/
-src/static/brand/
-
 # Historique de rotation des insights, réécrit à chaque régénération
 src/data/history.json
 
 # Dump Pipe des comptes A et B (données personnelles) + schéma et index Pipe (réservés aux participants)
-src/data/pipe/
-src/static/photos/
+src/data/pipe
+
+# Frontend Vite : dépendances et build ; liens vers les assets privés (polices Deezer du hackathon, marque, photos), jamais redistribués
+frontend/node_modules/
+frontend/dist/
+frontend/public/photos
+frontend/public/fonts
+frontend/public/brand

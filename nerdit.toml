@@ -1,7 +1,7 @@
 [deploy]
 name = "echo"
 port = 8000
-start = "python server.py"
+start = "gunicorn -k uvicorn.workers.UvicornWorker -w 2 -b 0.0.0.0:8000 main:app"
 health = "/health"
 auto_deploy = true
 forward_authorization = true

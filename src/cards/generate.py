@@ -9,7 +9,7 @@ import re
 import os
 from pathlib import Path
 
-import db
+from database import Session
 from cards.checks import check, key, markers, opening
 from cards.cta import targets
 from cards.facts import RAW_KIND, mine
@@ -46,9 +46,8 @@ SCHEMA = {
 
 
 def generate(pa, pb, concerts, history=HISTORY):
-    con = db.connect()
-    facts, raw = mine(pa, pb, con)
-    con.close()
+    with Session() as s:
+        facts, raw = mine(pa, pb, s)
     path, history = Path(history), {'seen': [], 'cartes': []}
     if path.is_file():
         history.update(json.loads(path.read_text()))

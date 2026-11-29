@@ -24,11 +24,12 @@ Pipe (GraphQL Deezer) ──► pipe/dump.py ──► Postgres
                               │
                     cards/cta.py                 chaque CTA relié à un id Deezer réel, sinon retiré
                               │
-                    build.py ──► data/demo.json ──► server.py ──► static/ (maquette)
-                                                        │
-                                              deezer/actions.py   mutations Pipe au clic : musicTogetherCreateGroup,
-                                                                  musicTogetherJoinGroup, addTracksToPlaylist,
-                                                                  addAlbumToFavorite, subscribeToLiveEventNotification
+                    build.py ──► table generations (tâche de fond) ──► FastAPI ──► frontend Vite (maquette)
+                                                                       │
+                                              deezer/actions.py   mutations Pipe au clic, gardées dans cta_actions :
+                                                                  musicTogetherCreateGroup, musicTogetherJoinGroup,
+                                                                  addTracksToPlaylist, addAlbumToFavorite,
+                                                                  subscribeToLiveEventNotification
 ```
 
 Le LLM ne calcule ni ne compare rien : il choisit un angle parmi des faits déjà vérifiés et l'écrit. Le code revérifie
@@ -38,8 +39,12 @@ chaque carte (chiffres, noms, personnes, longueur) et ne redemande que les secti
 
 | Chemin | Rôle |
 |---|---|
-| `src/server.py` | Flask : maquette, `/api/demo`, `/api/cta/<i>`, `/api/preview/<id>`, `/health` |
-| `src/build.py` | assemble profils, cartes, infos du profil et mix dans `data/demo.json` |
+| `src/main.py` | application FastAPI : API, mot de passe optionnel (`APP_PASSWORD`), frontend construit |
+| `src/routes.py` | `/api/demo`, `/api/generations`, `/api/cta/<i>`, `/api/preview/<id>` |
+| `src/generations.py` | générations en tâche de fond dans Postgres ; `data/demo.json` sert d'instantané sans base |
+| `src/database.py`, `src/models.py` | moteur SQLAlchemy et modèles des 10 tables |
+| `src/migrations/` | migrations Alembic : tables du dump (0001), générations et actions CTA (0002) |
+| `src/build.py` | assemble profils, cartes, infos du profil et mix |
 | `src/prompts.py` | tous les prompts, en sections XML |
 | `src/llm.py` | appel OpenRouter en sortie structurée |
 | `src/cards/` | faits, génération, vérifications et CTA des Data Cards |
@@ -47,27 +52,29 @@ chaque carte (chiffres, noms, personnes, longueur) et ne redemande que les secti
 | `src/deezer/` | jetons OAuth des deux comptes et actions Deezer |
 | `src/pipe/dump.py` | dump exhaustif des deux comptes via Pipe, vers Postgres |
 | `src/evals/` | banc d'évaluation du prompt des cartes |
-| `src/static/` | la maquette (HTML, CSS et JS, sans build) |
-| `src/tests/` | tests unitaires : cartes, base, connexion OAuth, jetons |
+| `frontend/` | la maquette, construite par Vite (`npm run build` produit `frontend/dist`) |
+| `src/tests/` | tests unitaires : cartes, connexion OAuth, jetons |
 | `src/connect/` | connexion OAuth PKCE des comptes A et B sur `localhost:3000`, dérivée du kit du hackathon (MIT) |
 
 ## Lancer en local
 
-Python 3.12, Docker pour Postgres.
+Python 3.12, Node 22, Docker pour Postgres.
 
 ```sh
 uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r requirements.txt
+uv pip install --python .venv/bin/python -r requirements-dev.txt
+(cd frontend && npm ci && npm run build)
 docker run -d --name echo-pg -p 127.0.0.1:54329:5432 -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=deezer \
   -v echo-pg-data:/var/lib/postgresql/data postgres:16-alpine
 ```
 
-1. Copier `.env.example` en `.env` à la racine et le remplir. Lancer `.venv/bin/python src/connect/app.py`
-   et connecter les comptes A et B sur http://localhost:3000.
-2. Remplir la base : `cd src && ../.venv/bin/python -m pipe.dump all`. Le dump écrit dans Postgres pour
-   paralléliser les appels.
-3. Lancer l'appli : `.venv/bin/python src/server.py`, puis ouvrir http://localhost:5050. Le menu ⋯ d'Explorer
-   régénère tout (environ 75 s et 0,11 $ avec Opus 5.5).
+1. Copier `.env.example` en `.env` à la racine et le remplir. Créer les tables : `.venv/bin/alembic upgrade head`.
+2. Connecter les comptes A et B : `cd src && ../.venv/bin/uvicorn connect.app:app --port 3000`, puis
+   http://localhost:3000.
+3. Remplir la base : `cd src && ../.venv/bin/python -m pipe.dump all`.
+4. Lancer l'appli : `cd src && ../.venv/bin/uvicorn main:app --port 8000`, puis http://localhost:8000. En
+   développement du frontend, `cd frontend && npm run dev` relaie `/api` vers le port 8000. Le menu ⋯ d'Explorer
+   lance une génération en tâche de fond (environ 70 s et 0,06 $ avec Opus 5.5) et suit son statut.
 
 Tests : `cd src && ../.venv/bin/python -m unittest discover -s tests -t .`
 

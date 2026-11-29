@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 let D, view = 'explorer', liked = null, msgs = [], used = new Set(), iceOpen = false, duoClosed = false, mix = [], playing = null, why = '', likeables = {}, ptab = 'mon';
+let gen = null; // régénération : null au repos, 'running' pendant le job, sinon le message d'erreur
 const me = () => D.a.features.prenom, them = () => D.b.features.prenom;
 const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
@@ -87,7 +88,7 @@ function explorer() {
     ${photo(1)}${answers[0] || ''}${vitals}${dzc(0)}${photo(2, 'Bande-son de cette photo')}${answers[1] || ''}${dzc(1)}${answers[2] || ''}${dzc(2)}${dzc(3)}${dzc(4)}
     <div class="float"><button class="fb" id="rewind" aria-label="Revenir">${I.rewind}</button><button class="fb" aria-label="Passer">${I.x}</button></div>`;
   $('view').insertAdjacentHTML('afterbegin', `<div class="topbar xbar"><div><h2>${esc(f.prenom)}</h2><span class="xdots">${I.dots}</span></div></div>`);
-  $('regen').onclick = () => load(true);
+  $('regen').onclick = regen; paintRegen();
   $('rewind').onclick = () => $('view').scrollTo({top: 0, behavior: smooth()});
   $('view').querySelectorAll('[data-song]').forEach(b => b.onclick = () => {
     const p = $('player'), id = b.dataset.song;
@@ -305,20 +306,40 @@ $('view').addEventListener('click', e => {
   if (go) show(go.dataset.go); else if (lk) openLike(lk.dataset.like);
 });
 
-async function load(refresh) {
-  const btn = $('regen');
-  if (btn) { btn.classList.add('spin'); btn.disabled = true; }
+async function load() {
   try {
-    const r = await fetch('/api/demo' + (refresh ? '?refresh=1' : ''));
+    const r = await fetch('/api/demo');
     if (!r.ok) throw r.status;
     D = await r.json();
     liked = null; msgs = []; used = new Set(); iceOpen = false; duoClosed = false; playing = null; $('player').pause(); initMix();
     $('tab-av').innerHTML = ph('a', 1);
     show(view);
   } catch (e) {
-    if (btn) { btn.classList.remove('spin'); btn.disabled = false; }
     if (!D) $('view').innerHTML = '<p class="empty">Le serveur ne répond pas.</p>';
   }
 }
-load(false);
+load();
+
+// Régénération : POST lance le job, on interroge son statut toutes les 2 s, puis on recharge /api/demo.
+function paintRegen() {
+  const b = $('regen');
+  if (!b) return;
+  b.classList.toggle('spin', gen === 'running'); b.classList.toggle('err', !!gen && gen !== 'running');
+  b.disabled = gen === 'running';
+  b.innerHTML = I.regen + (gen === 'running' ? 'Génération en cours…' : gen ? esc('Échec : ' + gen) : 'Régénérer les textes');
+}
+async function regen() {
+  const get = async (url, opt) => { const r = await fetch(url, opt); if (!r.ok) throw 'erreur ' + r.status; return r.json(); };
+  gen = 'running'; paintRegen();
+  try {
+    let job = await get('/api/generations', {method: 'POST'});
+    while (job.status === 'running') {
+      await new Promise(ok => setTimeout(ok, 2000));
+      job = await get('/api/generations/' + job.id);
+    }
+    if (job.status !== 'done') throw job.error || 'génération échouée';
+    gen = null; await load();
+  } catch (e) { gen = typeof e === 'string' ? e : 'serveur injoignable'; }
+  paintRegen();
+}
 }
