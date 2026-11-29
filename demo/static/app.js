@@ -84,19 +84,16 @@ function explorer() {
   const rows = [[I.casque, f.top_artistes?.[0] && `Top artiste : ${f.top_artistes[0]}`], [I.heart, hb.fandom_artiste && `Fan de ${hb.fandom_artiste}`],
     [I.liste, hb.playlists && `${hb.playlists} playlists`]].filter(v => v[1]);
   const vitals = `<div class="vit"><div class="vrow">${vit.map(([ic, t]) => `<span>${ic}${esc(t)}</span>`).join('')}</div>${rows.map(([ic, t]) => `<p>${ic}${esc(t)}</p>`).join('')}</div>`;
-  const banner = id => `<div class="banner"><button class="bpill"${id ? ` id="${id}"` : ''} data-dz>Relie Deezer</button><p>Relie ton compte Deezer pour voir ce que vos écoutes racontent de vous deux.</p></div>`;
   $('view').innerHTML = `
     <div class="filters">${I.sliders}<span class="chip">Signals</span><span class="chip on">Âge ${I.chev}</span><span class="chip">Taille ${I.chev}</span><span class="chip">Type de relation recherché ${I.chev}</span><span class="chip">Actif·ve aujourd'hui</span><span class="chip">Nouveau membre</span><span class="chip more2">Afficher plus</span></div>
-    ${banner('link-dz')}
     <header class="phead"><h1>${esc(f.prenom)}</h1><span class="new">Nouveau membre</span><span class="undo">${I.undo}</span>
       <details class="more"><summary aria-label="Plus d'options">${I.dots}</summary>
         <div class="menu"><button id="regen" class="regen">${I.regen}Régénérer les textes</button></div></details></header><i class="sent" aria-hidden="true"></i>
     <p class="pron">${f.pronoms ? `${esc(f.pronoms)} · ` : ''}Actif aujourd'hui</p>
     ${photo(1)}${answers[0] || ''}${vitals}${dzc(0)}${photo(2, 'Bande-son de cette photo')}${answers[1] || ''}${dzc(1)}${answers[2] || ''}${dzc(2)}${dzc(3)}${dzc(4)}
     <div class="float"><button class="fb" id="rewind" aria-label="Revenir">${I.rewind}</button><button class="fb" aria-label="Passer">${I.x}</button></div>`;
-  $('view').insertAdjacentHTML('afterbegin', `<div class="topbar xbar"><div><h2>${esc(f.prenom)}</h2><span class="xdots">${I.dots}</span>${banner()}</div></div>`);
+  $('view').insertAdjacentHTML('afterbegin', `<div class="topbar xbar"><div><h2>${esc(f.prenom)}</h2><span class="xdots">${I.dots}</span></div></div>`);
   $('regen').onclick = () => load(true);
-  $('view').querySelectorAll('[data-dz]').forEach(b => b.onclick = () => $('view').querySelector('.dzc')?.scrollIntoView({behavior: smooth(), block: 'start'}));
   $('rewind').onclick = () => $('view').scrollTo({top: 0, behavior: smooth()});
   $('view').querySelectorAll('[data-song]').forEach(b => b.onclick = () => {
     const p = $('player'), id = b.dataset.song;

@@ -70,9 +70,6 @@ h1,h2,h3,p{margin:0}
 .chip{flex:none;display:inline-flex;align-items:center;gap:4px;height:33.5px;padding:0 15.4px;border:1px solid #ccc;border-radius:17px;font:400 14px var(--sf);white-space:nowrap}
 .chip .i{width:13px;height:13px;stroke-width:3.2}
 .chip.on{background:var(--hinge-black);border-color:var(--hinge-black);color:#fff}
-.banner{display:flex;align-items:center;gap:12.7px;min-height:101.3px;margin:21.3px 20px 0;padding:0 12px 0 8px;border-radius:12px;background:#ece1dc}
-.bpill{flex:none;width:129px;height:40px;border-radius:20px;background:#fff;color:var(--plum);font:700 13.2px var(--sf);white-space:nowrap}
-.banner p{font:400 14px/20px var(--sf)}
 .phead{position:relative;display:flex;align-items:center;gap:10px;height:34px;margin:17px 18px 0 20px}
 .phead h1{font:700 28px/34px var(--sf);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .new{flex:none;align-self:flex-start;margin-top:8.5px;height:20.3px;padding:0 8px;border-radius:10px;background:var(--plum);color:#fff;font:700 11.25px/20.3px var(--sf);white-space:nowrap}
@@ -336,4 +333,13 @@ h1,h2,h3,p{margin:0}
 .xbar h2{top:78.1px}
 .xdots{position:absolute;right:18px;top:67px;width:44px;height:44px;display:grid;place-items:center}
 .xdots .i{width:23.5px;height:23.5px;stroke-width:4.4}
-.xbar .banner{position:absolute;left:24px;right:24px;top:128.33px;margin:0}
+
+/* Barre d'état iOS, mesurée sur IMG_6011 : heure à gauche (x 44, capitales de y 26 à 38), réseau, wifi et batterie à droite */
+.sbar{position:absolute;z-index:60;top:0;left:0;right:0;height:54px;pointer-events:none;color:var(--hinge-black)}
+/* heure en SF Pro (system-ui : -apple-system n'est pas reconnu partout et retombait sur Modern Era) ;
+   taille optique 20 : « 21:52 » y fait 41,7 pt d'encre, contre 41 sur IMG_6011 (Display 38,5, Text 42,7) */
+.sbar .sb-time{position:absolute;left:44px;top:22px;font:600 17px/1 system-ui,-apple-system,sans-serif;font-optical-sizing:none;font-variation-settings:'opsz' 20}
+/* icônes détourées de IMG_6011 (3x), calées sur le bord droit comme sur iOS */
+.sbar .sb-icons{position:absolute;top:24.67px;right:34.67px;width:80px;height:15.33px}
+.app[data-v=mix] .sbar{color:#fff}
+.app[data-v=mix] .sb-icons{filter:invert(1) hue-rotate(180deg)}

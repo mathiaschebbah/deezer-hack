@@ -12,6 +12,10 @@
 </head>
 <body>
 <div class="app">
+  <div class="sbar" aria-hidden="true">
+    <span class="sb-time" id="sb-time">9:41</span>
+    <img class="sb-icons" src="/img/ios-status-icons.png" alt="">
+  </div>
   <main id="view" class="view"><p class="empty">Chargement…</p></main>
   <nav class="tabbar" aria-label="Navigation">
     <button data-v="explorer"><span class="tic tmk" aria-hidden="true"><img src="/brand/hinge-h.svg" alt="" onerror="this.remove()"><svg class="tic i" viewBox="0 0 60 60" aria-hidden="true"><path d="M15.5 14v32M34 14v32" stroke-width="4.6" stroke-linecap="butt"/><path d="M15.5 34.5c1.2-2.8 3.5-4 6.5-4h19c2.6 0 4.4-1.3 6-4.3"/></svg></span><span>Explorer</span></button>
@@ -25,5 +29,10 @@
 <audio id="player" preload="none"></audio>
 <script src="/app.js"></script>
 <script src="/liquid-glass.js"></script>
+<script>
+  // heure réelle dans la barre d'état, au format iPhone (21:52)
+  const clock = () => { const d = new Date(); document.getElementById('sb-time').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  clock(); setInterval(clock, 10000);
+</script>
 </body>
 </html>
