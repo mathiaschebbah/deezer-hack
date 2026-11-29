@@ -2,10 +2,10 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 let D, view = 'explorer', liked = null, msgs = [], used = new Set(), iceOpen = false, duoClosed = false, mix = [], playing = null, why = '', likeables = {}, ptab = 'mon';
-let gen = null;
 const me = () => D.a.features.prenom, them = () => D.b.features.prenom;
 const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
+const WAVE = [6,11,17,9,14,20,12,7,16,22,13,8,18,11,6,15,20,10,14,8,12,17,9,5].map(h => `<i style="height:${h}px"></i>`).join('');
 const svg = (d, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const ROSETTE = 'M14.38 3.11A2.6 2.6 0 0 1 18.51 5.49A2.6 2.6 0 0 1 20.89 9.62A2.6 2.6 0 0 1 20.89 14.38A2.6 2.6 0 0 1 18.51 18.51A2.6 2.6 0 0 1 14.38 20.89A2.6 2.6 0 0 1 9.62 20.89A2.6 2.6 0 0 1 5.49 18.51A2.6 2.6 0 0 1 3.11 14.38A2.6 2.6 0 0 1 3.11 9.62A2.6 2.6 0 0 1 5.49 5.49A2.6 2.6 0 0 1 9.62 3.11A2.6 2.6 0 0 1 14.38 3.11z';
 const I = {
@@ -27,7 +27,6 @@ const I = {
   pen: svg('M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'),
   gear: svg('M10.1 5L10.5 2.5L13.5 2.5L13.9 5L15.6 5.8L17.6 4.2L19.8 6.4L18.2 8.4L19 10.1L21.5 10.5L21.5 13.5L19 13.9L18.2 15.6L19.8 17.6L17.6 19.8L15.6 18.2L13.9 19L13.5 21.5L10.5 21.5L10.1 19L8.4 18.2L6.4 19.8L4.2 17.6L5.8 15.6L5 13.9L2.5 13.5L2.5 10.5L5 10.1L5.8 8.4L4.2 6.4L6.4 4.2L8.4 5.8zM12 9a3 3 0 1 1 0 6a3 3 0 1 1 0-6z'),
   note: svg('M9 18V6l10-2v12M9 18a2 2 0 1 1-4 0a2 2 0 1 1 4 0zM19 16a2 2 0 1 1-4 0a2 2 0 1 1 4 0z'),
-  regen: svg('M20 12a8 8 0 1 1-2.3-5.7M20 4v4.5h-4.5'),
   phone: svg('M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'),
   video: svg('M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 10l5-3v10l-5-3'),
   mic: svg('M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21'),
@@ -67,7 +66,7 @@ function explorer() {
     .filter(a => a[1]).map(([titre, texte, s], i) => {
       likeables['r' + i] = {titre, texte};
       return `<div class="ans"><p class="q">${esc(titre)}</p><p class="a">${esc(texte)}${s ? '' : ' <i class="sp"></i>'}</p>
-        ${s ? `<button class="listen" data-song="${esc(s.id)}">${playing === s.id ? I.pause : I.play}<span>Écouter l'extrait</span></button>` : ''}${like('r' + i)}</div>`;
+        ${s ? `<button class="listen" data-song="${esc(s.id)}" aria-label="Écouter l'extrait">${playing === s.id ? I.pause : I.play}<span class="wf" aria-hidden="true">${WAVE}</span><span class="dur">0:30</span></button>` : ''}${like('r' + i)}</div>`;
     });
   const dzc = i => cards[i] ? `<div class="prompt dzc"><div class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">d'après mes écoutes</span></div>
     <div class="q">${esc(cards[i].titre)}</div><div class="a">${esc(cards[i].texte)}</div>${heart('c' + i)}</div>` : '';
@@ -82,13 +81,11 @@ function explorer() {
   $('view').innerHTML = `
     <div class="filters">${I.sliders}<span class="chip">Signals</span><span class="chip on">Âge ${I.chev}</span><span class="chip">Taille ${I.chev}</span><span class="chip">Type de relation recherché ${I.chev}</span><span class="chip">Actif·ve aujourd'hui</span><span class="chip">Nouveau membre</span><span class="chip more2">Afficher plus</span></div>
     <header class="phead"><h1>${esc(f.prenom)}</h1><span class="new">Nouveau membre</span><span class="undo">${I.undo}</span>
-      <details class="more"><summary aria-label="Plus d'options">${I.dots}</summary>
-        <div class="menu"><button id="regen" class="regen">${I.regen}Régénérer les textes</button></div></details></header><i class="sent" aria-hidden="true"></i>
+      <details class="more"><summary aria-label="Plus d'options">${I.dots}</summary></details></header><i class="sent" aria-hidden="true"></i>
     <p class="pron">${f.pronoms ? `${esc(f.pronoms)} · ` : ''}Actif aujourd'hui</p>
     ${photo(1)}${answers[0] || ''}${vitals}${dzc(0)}${photo(2, 'Bande-son de cette photo')}${answers[1] || ''}${dzc(1)}${answers[2] || ''}${dzc(2)}${dzc(3)}${dzc(4)}
     <div class="float"><button class="fb" id="rewind" aria-label="Revenir">${I.rewind}</button><button class="fb" aria-label="Passer">${I.x}</button></div>`;
   $('view').insertAdjacentHTML('afterbegin', `<div class="topbar xbar"><div><h2>${esc(f.prenom)}</h2><span class="xdots">${I.dots}</span></div></div>`);
-  $('regen').onclick = regen; paintRegen();
   $('rewind').onclick = () => $('view').scrollTo({top: 0, behavior: smooth()});
   $('view').querySelectorAll('[data-song]').forEach(b => b.onclick = () => {
     const p = $('player'), id = b.dataset.song;
@@ -320,25 +317,4 @@ async function load() {
 }
 load();
 
-function paintRegen() {
-  const b = $('regen');
-  if (!b) return;
-  b.classList.toggle('spin', gen === 'running'); b.classList.toggle('err', !!gen && gen !== 'running');
-  b.disabled = gen === 'running';
-  b.innerHTML = I.regen + (gen === 'running' ? 'Génération en cours…' : gen ? esc('Échec : ' + gen) : 'Régénérer les textes');
-}
-async function regen() {
-  const get = async (url, opt) => { const r = await fetch(url, opt); if (!r.ok) throw 'erreur ' + r.status; return r.json(); };
-  gen = 'running'; paintRegen();
-  try {
-    let job = await get('/api/generations', {method: 'POST'});
-    while (job.status === 'running') {
-      await new Promise(ok => setTimeout(ok, 2000));
-      job = await get('/api/generations/' + job.id);
-    }
-    if (job.status !== 'done') throw job.error || 'génération échouée';
-    gen = null; await load();
-  } catch (e) { gen = typeof e === 'string' ? e : 'serveur injoignable'; }
-  paintRegen();
-}
 }

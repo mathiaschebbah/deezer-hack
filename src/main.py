@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 from routes import router
@@ -44,4 +44,9 @@ def health():
 
 app.include_router(router)
 if FRONTEND.is_dir():
+    @app.get('/demo', include_in_schema=False)
+    def demo_page():
+        """L'adresse du QR code du pitch : l'app elle-même."""
+        return FileResponse(FRONTEND / 'index.html')
+
     app.mount('/', StaticFiles(directory=FRONTEND, html=True), name='frontend')

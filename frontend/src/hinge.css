@@ -82,8 +82,11 @@ h1,h2,h3,p{margin:0}
 .ans .q{font:700 16px/20px var(--sf);margin-bottom:10px}
 .ans .a{font:400 30px/1.12 var(--serif)}
 .sp{display:inline-block;width:42px}
-.listen{display:inline-flex;align-items:center;gap:7px;margin-top:15px;height:36px;padding:0 15px 0 8px;border-radius:18px;background:#f1ece8;font:500 13.5px var(--sf)}
-.listen svg{width:21px;height:21px}
+.listen{display:flex;align-items:center;gap:12px;margin-top:16px;width:calc(100% - 64px);height:52px;padding:0 16px 0 6px;border-radius:26px;background:#f1ece8;font:500 13px var(--sf);color:#5b5552}
+.listen svg{width:40px;height:40px;padding:10px;border-radius:50%;background:#1d1a19;fill:#fff;color:#fff;flex:none}
+.listen .wf{flex:1;display:flex;align-items:center;gap:3px;height:24px}
+.listen .wf i{display:block;width:3px;border-radius:2px;background:#1d1a19;opacity:.8}
+.listen .dur{flex:none;font-variant-numeric:tabular-nums}
 .explorer .dzc{margin:22px 20px 0;border:0;border-radius:11px;padding:28px 24px 66px}
 .explorer .heart{right:10px;bottom:10px;width:48px;height:48px}
 .explorer .heart svg{width:23px;height:23px}
