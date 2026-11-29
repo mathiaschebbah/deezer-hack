@@ -302,7 +302,7 @@ function show() {
   slides.forEach(el => el.classList.remove('on'));
   const st = steps[i];
   if (st.demo) {
-    if (!demo.src) demo.src = '/';
+    if (!demo.src) demo.src = '/?vue=profil';
     demo.style.display = 'block'; stage.style.display = 'none'; document.getElementById('qr').style.display = 'flex';
   } else {
     st.el.classList.add('on'); demo.style.display = 'none'; stage.style.display = 'block'; document.getElementById('qr').style.display = 'none';
