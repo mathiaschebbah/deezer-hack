@@ -72,8 +72,8 @@ docker run -d --name echo-pg -p 127.0.0.1:54329:5432 -e POSTGRES_HOST_AUTH_METHO
 2. Connecter les comptes A et B : `cd src && ../.venv/bin/uvicorn connect.app:app --port 3000`, puis
    http://localhost:3000.
 3. Remplir la base : `cd src && ../.venv/bin/python -m pipe.dump all`.
-4. Lancer l'appli : `cd src && ../.venv/bin/uvicorn main:app --port 8000`, puis http://localhost:8000. En
-   développement du frontend, `cd frontend && npm run dev` relaie `/api` vers le port 8000. Le menu ⋯ d'Explorer
+4. Lancer l'appli : `cd src && ../.venv/bin/uvicorn main:app --port 5050`, puis http://localhost:5050. En
+   développement du frontend, `cd frontend && npm run dev` relaie `/api` vers le port 5050. Le menu ⋯ d'Explorer
    lance une génération en tâche de fond (environ 70 s et 0,06 $ avec Opus 5.5) et suit son statut.
 
 Tests : `cd src && ../.venv/bin/python -m unittest discover -s tests -t .`

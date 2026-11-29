@@ -1,6 +1,6 @@
 """Application Crossfade : API FastAPI et frontend construit par Vite.
 
-    cd src && ../.venv/bin/uvicorn main:app --reload --port 8000
+    cd src && ../.venv/bin/uvicorn main:app --reload --port 5050
     gunicorn -k uvicorn.workers.UvicornWorker -w 2 -b 0.0.0.0:8000 main:app
 """
 import base64
