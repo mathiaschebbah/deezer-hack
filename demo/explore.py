@@ -308,7 +308,8 @@ def check(c, facts, raw, names):
         why.append('section sans le bon type de fait')
     if any(n in c['card'].lower() for n in names) or re.search(r"\b(il|elle|lui|ils|elles)\b", c['card'].lower()):
         why.append('troisième personne')
-    if len(c['card'].split()) > 14 or len(c['reaction'].split()) > 14 or len(c['ouverture'].split()) > 20:
+    limit = 12 if c['section'] == 'reve' else 10   # cartes courtes : 8 mots demandés, 10 tolérés (12 pour une scène de rêve)
+    if len(c['card'].split()) > limit or len(c['reaction'].split()) > 14 or len(c['ouverture'].split()) > 20:
         why.append('trop long')
     cited = ' '.join(f['fait'] for f in used)
     if any(n not in cited for t in (c['card'], c['reaction'], c['ouverture'])
@@ -360,14 +361,15 @@ def explore(pa, pb, concerts):
     facts = shortlist(commun(pa, pb, con) + debats(pa, pb) + moi(pa, pb) + horodatages(pa, pb, con) + insolite(pa, pb, raw))
     con.close()
     history = {'seen': [], 'cartes': [], **(json.loads(HISTORY.read_text()) if HISTORY.is_file() else {})}
-    user = json.dumps({'faits': [{'id': i, 'famille': f['famille'], 'fait': f['fait']} for i, f in facts.items()],
-                       'listes_brutes': {'TOI': raw['a'], 'MOI': raw['b']},
-                       'concerts_proches': [c['name'] for c in concerts][:8],
-                       'deja_vus': history['cartes'][-20:]}, ensure_ascii=False)
-    out, metrics = llm(DATA_CARDS, user, SCHEMA, max_tokens=6000, temperature=None, model=CARDS_MODEL, effort=CARDS_EFFORT)
+    base = {'faits': [{'id': i, 'famille': f['famille'], 'fait': f['fait']} for i, f in facts.items()],
+            'listes_brutes': {'TOI': raw['a'], 'MOI': raw['b']},
+            'concerts_proches': [c['name'] for c in concerts][:8],
+            'deja_vus': history['cartes'][-20:]}
     names = {pa['prenom'].lower(), pb['prenom'].lower()}
-    valid, rejected = [], []
-    for c in out['cartes']:
+    seen = set(history['seen'])
+    picked, rejected, used, cta, calls, written = [], [], set(), [], [], 0
+
+    def prepare(c):
         header = SECTIONS[c['section']]
         if c['card'].lower().startswith(header.lower()):   # en-tête répété : on le retire plutôt que de jeter la carte
             c['card'] = c['card'][len(header):].lstrip(' :,.-')
@@ -376,33 +378,49 @@ def explore(pa, pb, concerts):
             c['card'] = re.sub(r"\b(?:l'|le |la )(?=" + re.escape(name) + r"\b)", '', c['card'], flags=re.I)
         # pas de point : on retire les points de fin de phrase, pas ceux des noms ("Mary J. Blige", "T.O.K")
         c['card'] = re.sub(r"(?<=[a-zà-ÿ0-9)»])\.(?=\s|$)", '', c['card']).strip()
-        why = check(c, facts, raw, names)
         main = max((facts[i] for i in c['faits'] if i in facts), key=lambda f: f['force'], default=None)
-        c.update(prompt=header, genre=main['genre'] if main else 'liste', force=main['force'] if main else 2)
-        (rejected if why else valid).append({**c, 'rejet': why})
-    # classement : surprise du LLM + force du fait, cartes courtes devant ; nombre fixé par section ; jamais deux cartes sur le
-    # même fait ; les deux "embrouille" portent sur deux genres de débat différents
-    seen = set(history['seen'])
-    score = lambda c: c['surprise'] + min(c['force'], 3) - (3 if key(c) in seen else 0) - max(0, len(c['card'].split()) - 8) / 2  # noqa: E731   (court = mieux : la take nue est souvent la meilleure)
-    picked, reserve, used = [], [], set()
-    for c in sorted(valid, key=score, reverse=True):
-        anchors = set(c['faits']) | {p['ref'] for p in c['preuves']}
+        c.update(prompt=header, genre=main['genre'] if main else 'liste', force=main['force'] if main else 2,
+                 rejet=check(c, facts, raw, names))
+        return c
+
+    def anchors(c):
+        return set(c['faits']) | {p['ref'] for p in c['preuves']}
+
+    def fits(c):
+        """La carte trouve sa place dans le jeu : section pas encore pleine, fait inédit, débat d'un autre genre,
+        début de phrase et marqueurs ("change mon avis"...) pas déjà pris."""
         same = [p for p in picked if p['section'] == c['section']]
-        ok = (len(same) < PAR_SECTION[c['section']] and not anchors & used and all(p['genre'] != c['genre'] for p in same)
-              and all(opening(p) != opening(c) for p in picked)   # l'étiquette de forme du LLM n'est pas fiable : on compare les débuts
-              and not markers(c) & {m for p in picked for m in markers(p)})   # chaque marqueur une fois par jeu, sinon il devient un tic
-        (picked if ok else reserve).append(c)
-        if ok:
-            used |= anchors
-    for c in list(reserve):   # second passage : une section vide accepte une forme déjà prise plutôt que de rester vide
-        anchors = set(c['faits']) | {p['ref'] for p in c['preuves']}
-        same = [p for p in picked if p['section'] == c['section']]
-        if len(same) < PAR_SECTION[c['section']] and not anchors & used and all(p['genre'] != c['genre'] for p in same):
+        return (len(same) < PAR_SECTION[c['section']] and not anchors(c) & used and all(p['genre'] != c['genre'] for p in same)
+                and all(opening(p) != opening(c) for p in picked) and not markers(c) & {m for p in picked for m in markers(p)})
+
+    score = lambda c: c['surprise'] + min(c['force'], 3) - (3 if key(c) in seen else 0)  # noqa: E731
+    # exactement 5 cartes : une écriture, puis au plus deux reprises des seules sections encore vides, avec la raison des rejets
+    for attempt in range(3):
+        todo = {s: n - sum(p['section'] == s for p in picked) for s, n in PAR_SECTION.items()}
+        todo = {s: n for s, n in todo.items() if n > 0}
+        if not todo:
+            break
+        payload = {**base, 'a_ecrire': todo}
+        if attempt:
+            payload['deja_choisies'] = [p['card'] for p in picked]
+            payload['a_remplacer'] = [{'section': r['section'], 'card': r['card'], 'rejet': r['rejet']} for r in rejected[-6:]]
+        schema = json.loads(json.dumps(SCHEMA))
+        schema['properties']['cartes'].update(minItems=sum(todo.values()), maxItems=sum(todo.values()))
+        out, m = llm(DATA_CARDS, json.dumps(payload, ensure_ascii=False), schema, max_tokens=4000, temperature=None,
+                     model=CARDS_MODEL, effort=CARDS_EFFORT)
+        calls.append(m)
+        cta = cta or out['cta']
+        written += len(out['cartes'])
+        for c in sorted((prepare(c) for c in out['cartes']), key=score, reverse=True):
+            if not c['rejet'] and not fits(c):
+                c['rejet'] = ['ne trouve pas sa place dans le jeu']
+            if c['rejet']:
+                rejected.append(c)
+                continue
             picked.append(c)
-            reserve.remove(c)
-            used |= anchors
+            used |= anchors(c)
     picked.sort(key=lambda c: list(SECTIONS).index(c['section']))
-    for c in picked + reserve:   # casse exacte rendue aux seuls noms cités : tous les noms de la bibliothèque recasaient des mots courants
+    for c in picked:   # casse exacte rendue aux seuls noms cités : tous les noms de la bibliothèque recasaient des mots courants
         cited = {p['ref'] for i in c['faits'] if i in facts for p in facts[i]['preuves'] if p['kind'] in ('artiste', 'album', 'playlist')}
         cited = sorted(cited | {p['ref'] for p in c['preuves']}, key=len, reverse=True)
         for f in ('card', 'reaction', 'ouverture'):
@@ -411,5 +429,6 @@ def explore(pa, pb, concerts):
     seen |= {key(c) for c in picked}
     HISTORY.write_text(json.dumps({'seen': sorted(seen)[-300:], 'cartes': (history['cartes'] + [c['card'] for c in picked])[-40:]},
                                   ensure_ascii=False, indent=1), encoding='utf-8')
-    return {'insights': picked, 'reserve': reserve, 'rejetes': rejected, 'cta': out['cta'],
-            'nb_proposes': len(out['cartes']), 'nb_faits': len(facts)}, metrics
+    metrics = {'secondes': round(sum(m['secondes'] for m in calls), 1), 'cout_usd': round(sum(m['cout_usd'] or 0 for m in calls), 4),
+               'appels': len(calls)}
+    return {'insights': picked, 'reserve': [], 'rejetes': rejected, 'cta': cta, 'nb_proposes': written, 'nb_faits': len(facts)}, metrics
