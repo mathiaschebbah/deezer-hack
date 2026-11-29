@@ -219,12 +219,22 @@ function ideas() {
   const ctas = D.texte.cta || D.exploration?.cta || [], show1 = D.commun.concerts?.[0];
   const card = (kind, label, texte, action = '') => used.has(texte) ? '' :
     `<div class="dzice ice ${kind}" role="button" tabindex="0" data-txt="${esc(texte)}"><span class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">d'après vos écoutes</span><span class="kind">${label}</span></span><span class="iq">${esc(texte)}</span>${action}</div>`;
-  const ACT = {mix: ['Mix', '<button class="act" data-mix>Lancer le mix</button>'],
-    concert: ['Concert', `<a class="act" href="#" data-fake title="Lien affilié Deezer factice pour la démo">Réserver</a>`],
-    album: ['Album', '<button class="act" data-album>Écouter</button>'], abonnement: ['Deezer', '']};
+  const ACT = {mix: ['Mix', 'Créer la playlist'], concert: ['Concert', 'M\'alerter'], album: ['Album', 'Ajouter aux favoris']};
   return [...(D.texte.icebreakers || []).map(q => card('hook', 'Accroche', q.question)),
     card('flow', 'Invite dans ton Flow', 'Je t\'invite dans mon Flow, dis-moi ce que t\'en penses', '<span class="flowdot">Flow</span>'),
-    ...ctas.map(c => card('cta', (ACT[c.type] || ['Deezer'])[0], c.texte, (ACT[c.type] || [])[1] || ''))].join('');
+    ...ctas.map((c, i) => ACT[c.type] ? card('cta', ACT[c.type][0], c.texte, `<button class="act" data-cta="${i}">${ACT[c.type][1]}</button>`) : '')].join('');
+}
+
+// Le call to action agit vraiment sur le compte Deezer de l'utilisatrice (favori, playlist, alerte concert) puis donne le lien
+async function runCta(b) {
+  if (b.disabled) return;
+  if (b.dataset.url) return window.open(b.dataset.url, '_blank', 'noopener');
+  b.disabled = true; b.textContent = '…';
+  const r = await fetch('/api/cta/' + b.dataset.cta, {method: 'POST'}).then(x => x.json()).catch(() => ({error: 'Deezer injoignable'}));
+  b.disabled = !!r.etat && !r.url;
+  b.textContent = r.error ? 'Réessayer' : r.url ? 'Ouvrir dans Deezer' : r.etat;
+  b.title = r.error || r.etat;
+  if (r.url) b.dataset.url = r.url;
 }
 
 function chat() {
@@ -249,9 +259,8 @@ function chat() {
   txt.oninput = sync;
   $('compose').onsubmit = e => { e.preventDefault(); const t = txt.value.trim(); if (t) { say(t); iceOpen = false; chat(); } };
   $('view').querySelectorAll('.ice').forEach(c => c.onclick = e => {
-    if (e.target.closest('[data-mix]')) return show('mix');
-    if (e.target.closest('[data-fake]')) return e.preventDefault();  // lien affilié factice
-    if (e.target.closest('[data-album]')) { const alb = D.commun.meme_artiste_album_different?.[0]; return alb && window.open('https://www.deezer.com/search/' + encodeURIComponent(alb.artiste + ' ' + alb.b), '_blank', 'noopener'); }
+    const b = e.target.closest('[data-cta]');
+    if (b) return runCta(b);
     used.add(c.dataset.txt); txt.value = c.dataset.txt; c.remove(); sync(); txt.focus();  // l'utilisatrice garde la main : rien n'est envoyé
   });
   if ($('icebtn')) $('icebtn').onclick = () => { iceOpen = !iceOpen; chat(); $('txt').focus(); };

@@ -489,8 +489,8 @@
     "situation": "matin",
     "etiquette": "réveil énergique",
     "preuves": [
-     "contextes.reveil.tempo_bpm",
      "contextes.reveil.lufs",
+     "contextes.reveil.tempo_bpm",
      "periodes.morning_pct"
     ],
     "confiance": "moyenne"
@@ -519,7 +519,7 @@
     "etiquette": "ambianceur ou ambianceuse",
     "preuves": [
      "moods.party_pct",
-     "top_artistes"
+     "habitudes.minutes_vs_moyenne"
     ],
     "confiance": "moyenne"
    },
@@ -565,7 +565,6 @@
     "etiquette": "fan engagé d'un artiste",
     "preuves": [
      "habitudes.fandom_rang",
-     "habitudes.fandom_artiste",
      "top_artistes"
     ],
     "confiance": "moyenne"
@@ -576,7 +575,7 @@
     "preuves": [
      "habitudes.minutes_vs_moyenne"
     ],
-    "confiance": "haute"
+    "confiance": "moyenne"
    }
   ],
   "rejets": [
@@ -605,7 +604,9 @@
    {
     "situation": "dormir",
     "etiquette": "inconnu",
-    "preuves": [],
+    "preuves": [
+     "periodes.evening_pct"
+    ],
     "confiance": "basse"
    }
   ]
@@ -629,54 +630,7 @@
   },
   "concerts": [
    {
-    "name": "DJ Maphorisa with DJ Lag at Drumsheds (November 29, 2026)",
-    "cityName": "London",
-    "startDate": "2026-11-29T00:00:00.000Z",
-    "venue": "Drumsheds",
-    "artistes": [
-     "dj lag",
-     "dj maphorisa"
-    ]
-   },
-   {
-    "name": "Khalid at UOB Live (November 29, 2026)",
-    "cityName": "Bangkok",
-    "startDate": "2026-11-29T00:00:00.000Z",
-    "venue": "UOB Live",
-    "artistes": [
-     "khalid"
-    ]
-   },
-   {
-    "name": "Keyshia Cole, Tyrese, Ginuwine, 112, and 1 more… at First Horizon Coliseum (November 28, 2026)",
-    "cityName": "Greensboro",
-    "startDate": "2026-11-29T01:00:00.000Z",
-    "venue": "First Horizon Coliseum",
-    "artistes": [
-     "112",
-     "ginuwine",
-     "keyshia cole"
-    ]
-   },
-   {
-    "name": "Nicky Jam at Dunkin Donuts Center (November 28, 2026)",
-    "cityName": "Providence",
-    "startDate": "2026-11-29T01:00:00.000Z",
-    "venue": "Dunkin Donuts Center",
-    "artistes": [
-     "nicky jam"
-    ]
-   },
-   {
-    "name": "A Boogie Wit da Hoodie at Scotiabank Arena (November 28, 2026)",
-    "cityName": "Toronto",
-    "startDate": "2026-11-29T01:00:00.000Z",
-    "venue": "Scotiabank Arena",
-    "artistes": [
-     "a boogie wit da hoodie"
-    ]
-   },
-   {
+    "id": "13679812",
     "name": "Charlie Wilson and Jody Watley with Ready for the World at Texas Trust CU Theatre at Grand Prairie (November 28, 2026)",
     "cityName": "Grand Prairie",
     "startDate": "2026-11-29T02:00:00.000Z",
@@ -686,6 +640,7 @@
     ]
    },
    {
+    "id": "13367652",
     "name": "Lomiiel at Guld Lounge (November 28, 2026)",
     "cityName": "Lawrence, MA, US",
     "startDate": "2026-11-29T02:00:00.000Z",
@@ -695,6 +650,7 @@
     ]
    },
    {
+    "id": "11191311",
     "name": "Christophe Maé at Le Colisée (November 29, 2026)",
     "cityName": "Chartres",
     "startDate": "2026-11-29T17:00:00.000Z",
@@ -704,6 +660,7 @@
     ]
    },
    {
+    "id": "13507942",
     "name": "Marcus Gad at Le Chato'do (November 29, 2026)",
     "cityName": "Blois",
     "startDate": "2026-11-29T17:30:00.000Z",
@@ -713,6 +670,7 @@
     ]
    },
    {
+    "id": "7460161",
     "name": "Garou at Centre de Congrès Jean Monnier (November 29, 2026)",
     "cityName": "Angers",
     "startDate": "2026-11-29T18:00:00.000Z",
@@ -722,6 +680,7 @@
     ]
    },
    {
+    "id": "11208741",
     "name": "PLK at Zénith de Dijon (November 29, 2026)",
     "cityName": "Dijon",
     "startDate": "2026-11-29T18:00:00.000Z",
@@ -732,6 +691,7 @@
     ]
    },
    {
+    "id": "11220461",
     "name": "Beth Hart at L'Olympia (November 29, 2026)",
     "cityName": "Paris",
     "startDate": "2026-11-29T18:00:00.000Z",
@@ -741,6 +701,7 @@
     ]
    },
    {
+    "id": "12291531",
     "name": "Kehlani, Odeal, and WASEEL at Velodrom (November 29, 2026)",
     "cityName": "Berlin",
     "startDate": "2026-11-29T18:00:00.000Z",
@@ -751,6 +712,7 @@
     ]
    },
    {
+    "id": "11672761",
     "name": "DracoBoy at La Boule Noire (November 29, 2026)",
     "cityName": "Paris",
     "startDate": "2026-11-29T18:30:00.000Z",
@@ -760,6 +722,7 @@
     ]
    },
    {
+    "id": "12677941",
     "name": "Greek",
     "cityName": "PARIS",
     "startDate": "2026-11-29T19:30:00.000Z",
@@ -769,6 +732,7 @@
     ]
    },
    {
+    "id": "12692851",
     "name": "Pitbull with Lil Jon and IAmChino at Žalgirio Arena (November 30, 2026)",
     "cityName": "Kaunas",
     "startDate": "2026-11-30T00:00:00.000Z",
@@ -779,6 +743,7 @@
     ]
    },
    {
+    "id": "13498332",
     "name": "Kirk Franklin at The Truth (November 29, 2026)",
     "cityName": "Nashville",
     "startDate": "2026-11-30T02:00:00.000Z",
@@ -788,6 +753,7 @@
     ]
    },
    {
+    "id": "14048481",
     "name": "Latto and Doja Cat at NOTO Philadelphia (November 29, 2026)",
     "cityName": "Philadelphia",
     "startDate": "2026-11-30T03:00:00.000Z",
@@ -798,6 +764,7 @@
     ]
    },
    {
+    "id": "13578792",
     "name": "Mariah Carey and DJ Suss One at The O2 (November 30, 2026)",
     "cityName": "Greenwich",
     "startDate": "2026-11-30T18:30:00.000Z",
@@ -807,12 +774,64 @@
     ]
    },
    {
+    "id": "13012892",
     "name": "Jean-Nicolas Diatkine, Piano - Ravel, Beethoven, Chopin",
     "cityName": "PARIS",
     "startDate": "2026-11-30T19:00:00.000Z",
     "venue": "Salle Cortot",
     "artistes": [
      "jean"
+    ]
+   },
+   {
+    "id": "12546301",
+    "name": "MC Solaar with Youssoupha at La Grande Seine, La Seine Musicale (November 30, 2026)",
+    "cityName": "Boulogne-Billancourt",
+    "startDate": "2026-11-30T19:00:00.000Z",
+    "venue": "La Grande Seine, La Seine Musicale",
+    "artistes": [
+     "youssoupha"
+    ]
+   },
+   {
+    "id": "13603442",
+    "name": "Brent Faiyaz at United Center (November 30, 2026)",
+    "cityName": "Chicago",
+    "startDate": "2026-12-01T02:00:00.000Z",
+    "venue": "United Center",
+    "artistes": [
+     "brent faiyaz"
+    ]
+   },
+   {
+    "id": "12316731",
+    "name": "Bryson Tiller and Majid Jordan at 3Arena (December 1, 2026)",
+    "cityName": "Dublin",
+    "startDate": "2026-12-01T18:30:00.000Z",
+    "venue": "3Arena",
+    "artistes": [
+     "bryson tiller",
+     "majid jordan"
+    ]
+   },
+   {
+    "id": "11243351",
+    "name": "Zélie and Lisa Pariente at L'Olympia (December 1, 2026)",
+    "cityName": "Paris",
+    "startDate": "2026-12-01T19:00:00.000Z",
+    "venue": "L'Olympia",
+    "artistes": [
+     "lisa"
+    ]
+   },
+   {
+    "id": "12885252",
+    "name": "Zaza Fournier with Melissmell at Le Train Théâtre (December 1, 2026)",
+    "cityName": "Portes-lès-Valence",
+    "startDate": "2026-12-01T19:00:00.000Z",
+    "venue": "Le Train Théâtre",
+    "artistes": [
+     "zaza"
     ]
    }
   ]
@@ -821,69 +840,129 @@
   "cards_b": [
    {
     "titre": "On est faits pour s'entendre",
-    "texte": "General C'mamane aussi ? on est faits pour se croiser",
+    "texte": "t'as liké KITLÉ aussi ? c'est un signe",
     "type": "entendre",
-    "reaction": "je dis ça je dis rien mais on se croise quand ?"
+    "reaction": "Ino Casablanca nous a matchés avant Hinge"
    },
    {
     "titre": "On va s'embrouiller sur",
-    "texte": "Nicki Minaj 2012 >>> Nicki Minaj 2023, point",
+    "texte": "J.O.$ >>> J.000.$",
     "type": "embrouille",
-    "reaction": "2023 gagne et je le prouve avec une playlist"
+    "reaction": "J.000.$ gagne et tu le sais"
    },
    {
     "titre": "On va s'embrouiller sur",
-    "texte": "red flag si tu te dis fan de Dinos",
+    "texte": "USHER de 2014 ou rien, l'époque 2004 a vieilli",
     "type": "embrouille",
-    "reaction": "j'ai juste les bons titres, toi tu écoutes quoi de lui ?"
+    "reaction": "2004 c'est la base de USHER, désolé"
    },
    {
     "titre": "Mon rêve niche",
-    "texte": "qu'on me fasse un café en lançant ma playlist Morning",
+    "texte": "un slow sur Dance With Me de 112 à 1h un dimanche",
     "type": "reve",
-    "reaction": "je prépare le café, tu choisis le premier son"
+    "reaction": "112 à 1h du mat, j'ai rien de prévu dimanche"
    },
    {
     "titre": "La take avec laquelle je vais mourir",
-    "texte": "A7 de SCH, je la zappe et j'assume",
+    "texte": "Matuidi Charo a pris sa retraite de mes recos",
     "type": "take",
-    "reaction": "A7 est une masterclass, je m'excuserai pas non plus"
+    "reaction": "bannir Matuidi Charo, tu vas devoir t'expliquer"
    }
   ],
   "icebreakers": [
    {
-    "question": "General C'mamane chez toi aussi, tu l'as découvert comment ?",
+    "question": "KITLÉ d'Ino Casablanca, je le connais mieux que toi, parie",
     "situation": "entendre"
    },
    {
-    "question": "Nicki Minaj 2012 ou 2023, tranche, je t'écoute",
+    "question": "J.000.$ écrase J.O.$, pari un verre que je te convaincs",
     "situation": "embrouille"
    },
    {
-    "question": "c'est quoi ton Dinos préféré, pour voir si t'es vraiment fan ?",
+    "question": "USHER 2004 enterre 2014, je te fais un blind test",
     "situation": "embrouille"
    },
    {
-    "question": "ta playlist Morning, c'est quoi le premier son du matin ?",
+    "question": "slow sur Dance With Me ok, mais c'est moi qui guide",
     "situation": "reve"
    },
    {
-    "question": "A7 de SCH banni ? explique-moi ce crime",
+    "question": "Matuidi Charo en soirée tu danses, je parie un resto",
     "situation": "take"
    }
   ],
   "cta": [
    {
     "type": "mix",
-    "texte": "Lance un mix Tyler, The Creator pour trancher IGOR contre CHROMAKOPIA"
+    "cible": "Josman",
+    "texte": "crée la playlist de nos titres de Josman",
+    "track_ids": [
+     "2500843711",
+     "1684004317",
+     "2678518712",
+     "887338952",
+     "2500843661",
+     "763523882",
+     "2500843751",
+     "525056482",
+     "2561984692",
+     "1331100032",
+     "2641799092",
+     "1331100132",
+     "2669248722",
+     "1331100462",
+     "2754336681",
+     "1331100472",
+     "2735357171",
+     "1331100532",
+     "1331100552",
+     "1331100562",
+     "1331100592",
+     "1331100612",
+     "887377762",
+     "887377842",
+     "887377922",
+     "1205106262",
+     "1205106272",
+     "1205106282",
+     "1205106302",
+     "1205106312",
+     "1399682712",
+     "1684004337",
+     "1684004427",
+     "1557235202",
+     "2500843691",
+     "2500843701",
+     "2500843721",
+     "3624937512",
+     "3624937542",
+     "2500843681",
+     "3090294621",
+     "2326397475",
+     "4093787261",
+     "1684004267",
+     "2500843651",
+     "126500245",
+     "361354081",
+     "491302002",
+     "504960162",
+     "525056332"
+    ],
+    "url": null
    },
    {
     "type": "album",
-    "texte": "Réécoute CHROMAKOPIA de Tyler, The Creator"
+    "cible": "IGOR",
+    "texte": "ajoute IGOR à tes favoris et fais tes devoirs",
+    "album_id": "97140952",
+    "url": "https://www.deezer.com/album/97140952"
    },
    {
     "type": "concert",
-    "texte": "Vois Nicky Jam en concert"
+    "cible": "PLK",
+    "texte": "active l'alerte du concert de PLK à Dijon",
+    "live_event_id": "11208741",
+    "url": null
    }
   ]
  },
@@ -8264,147 +8343,51 @@
   "insights": [
    {
     "section": "entendre",
-    "fait_utilise": "on a tous les deux General C'mamane, 4 titres chez toi et 3 chez moi, 314 fans sur tout Deezer",
-    "forme": "conditionnel",
-    "card": "General C'mamane aussi ? on est faits pour se croiser",
-    "reaction": "je dis ça je dis rien mais on se croise quand ?",
-    "ouverture": "General C'mamane chez toi aussi, tu l'as découvert comment ?",
+    "fait_utilise": "Nous avons tous les deux liké « KITLÉ » de Ino Casablanca",
+    "forme": "defi",
+    "card": "t'as liké KITLÉ aussi ? c'est un signe",
+    "reaction": "Ino Casablanca nous a matchés avant Hinge",
+    "ouverture": "KITLÉ d'Ino Casablanca, je le connais mieux que toi, parie",
     "faits": [
-     "f6"
+     "f3"
     ],
     "preuves": [],
-    "surprise": 4,
+    "surprise": 3,
     "prompt": "On est faits pour s'entendre",
-    "genre": "artiste_rare",
-    "force": 2.25,
-    "rejet": [],
-    "faits_texte": [
-     "on a tous les deux General C'mamane (4 titres chez toi, 3 chez moi), 314 fans sur tout Deezer"
-    ]
-   },
-   {
-    "section": "embrouille",
-    "fait_utilise": "même artiste, autre époque : Nicki Minaj, toi 2023, moi 2012",
-    "forme": "comparatif",
-    "card": "Nicki Minaj 2012 >>> Nicki Minaj 2023, point",
-    "reaction": "2023 gagne et je le prouve avec une playlist",
-    "ouverture": "Nicki Minaj 2012 ou 2023, tranche, je t'écoute",
-    "faits": [
-     "f12"
-    ],
-    "preuves": [],
-    "surprise": 2,
-    "prompt": "On va s'embrouiller sur",
-    "genre": "epoque",
-    "force": 3.2,
-    "rejet": [],
-    "faits_texte": [
-     "même artiste, autre époque : Nicki Minaj, toi tu écoutes surtout ses titres de 2023, moi ceux de 2012"
-    ]
-   },
-   {
-    "section": "embrouille",
-    "fait_utilise": "qui est le plus fan de Dinos : moi j'ai 22 titres de Dinos, toi seulement 2",
-    "forme": "ultimatum",
-    "card": "red flag si tu te dis fan de Dinos",
-    "reaction": "j'ai juste les bons titres, toi tu écoutes quoi de lui ?",
-    "ouverture": "c'est quoi ton Dinos préféré, pour voir si t'es vraiment fan ?",
-    "faits": [
-     "f9"
-    ],
-    "preuves": [],
-    "surprise": 3,
-    "prompt": "On va s'embrouiller sur",
-    "genre": "plus_fan",
-    "force": 4.67,
-    "rejet": [],
-    "faits_texte": [
-     "qui est le plus fan de Dinos : moi j'ai 22 titres de Dinos, toi seulement 2"
-    ]
-   },
-   {
-    "section": "reve",
-    "fait_utilise": "moi j'écoute le matin pour 33 % de mon temps, et j'ai une playlist Morning",
-    "forme": "hyperbole",
-    "card": "qu'on me fasse un café en lançant ma playlist Morning",
-    "reaction": "je prépare le café, tu choisis le premier son",
-    "ouverture": "ta playlist Morning, c'est quoi le premier son du matin ?",
-    "faits": [
-     "f23",
-     "f29"
-    ],
-    "preuves": [
-     {
-      "kind": "playlist",
-      "personne": "b",
-      "ref": "Morning"
-     }
-    ],
-    "surprise": 3,
-    "prompt": "Mon rêve niche",
-    "genre": "moment",
-    "force": 3.0,
-    "rejet": [],
-    "faits_texte": [
-     "moment d'écoute : moi j'écoute le matin pour 33 % de mon temps, toi pour 3 %",
-     "j'ai une playlist « Morning » (11 titres)"
-    ]
-   },
-   {
-    "section": "take",
-    "fait_utilise": "j'ai banni de mes recommandations « A7 (SCH) », alors que SCH est dans ta bibliothèque",
-    "forme": "aveu",
-    "card": "A7 de SCH, je la zappe et j'assume",
-    "reaction": "A7 est une masterclass, je m'excuserai pas non plus",
-    "ouverture": "A7 de SCH banni ? explique-moi ce crime",
-    "faits": [
-     "f38"
-    ],
-    "preuves": [
-     {
-      "kind": "banni",
-      "personne": "b",
-      "ref": "A7 (SCH)"
-     }
-    ],
-    "surprise": 3,
-    "prompt": "La take avec laquelle je vais mourir",
-    "genre": "banni",
+    "genre": "meme_like",
     "force": 3,
     "rejet": [],
     "faits_texte": [
-     "j'ai banni de mes recommandations « A7 (SCH) », alors que SCH est dans ta bibliothèque"
+     "même son liké par les deux : « KITLÉ » de Ino Casablanca (47300 fans sur Deezer)"
     ]
-   }
-  ],
-  "reserve": [],
-  "rejetes": [
+   },
    {
     "section": "embrouille",
-    "fait_utilise": "team album sur Tyler, The Creator : toi CHROMAKOPIA, moi IGOR",
-    "forme": "defi",
-    "card": "CHROMAKOPIA mid, change mon avis",
-    "reaction": "je change ton avis en une écoute de CHROMAKOPIA",
-    "ouverture": "CHROMAKOPIA mid ? tu as 3 minutes pour t'expliquer",
+    "fait_utilise": "Sur Josman, TOI écoute surtout l'album J.000.$ et MOI surtout J.O.$",
+    "forme": "comparatif",
+    "card": "J.O.$ >>> J.000.$",
+    "reaction": "J.000.$ gagne et tu le sais",
+    "ouverture": "J.000.$ écrase J.O.$, pari un verre que je te convaincs",
     "faits": [
-     "f19"
+     "f21"
     ],
     "preuves": [],
     "surprise": 2,
     "prompt": "On va s'embrouiller sur",
     "genre": "team_album",
-    "force": 2.33,
-    "rejet": [
-     "chiffre hors des faits"
+    "force": 2.0,
+    "rejet": [],
+    "faits_texte": [
+     "team album sur Josman : toi c'est J.000.$ (3 titres), moi c'est J.O.$ (12 titres)"
     ]
    },
    {
     "section": "embrouille",
-    "fait_utilise": "même artiste, autre époque : USHER, toi tu écoutes surtout ses titres de 2004, moi ceux de 2014",
-    "forme": "comparatif",
-    "card": "USHER 2014 >>> USHER 2004, change mon avis",
-    "reaction": "USHER 2004 à vie, tu vas pas me convaincre",
-    "ouverture": "USHER 2004 ou 2014, tranche, mais attention à ta réponse",
+    "fait_utilise": "Sur USHER, TOI écoute surtout ses titres de 2004 et MOI ceux de 2014",
+    "forme": "ultimatum",
+    "card": "USHER de 2014 ou rien, l'époque 2004 a vieilli",
+    "reaction": "2004 c'est la base de USHER, désolé",
+    "ouverture": "USHER 2004 enterre 2014, je te fais un blind test",
     "faits": [
      "f14"
     ],
@@ -8413,38 +8396,167 @@
     "prompt": "On va s'embrouiller sur",
     "genre": "epoque",
     "force": 3.0,
+    "rejet": [],
+    "faits_texte": [
+     "même artiste, autre époque : USHER, toi tu écoutes surtout ses titres de 2004, moi ceux de 2014"
+    ]
+   },
+   {
+    "section": "reve",
+    "fait_utilise": "MOI a liké « Dance With Me » de 112 à 1h un dimanche",
+    "forme": "aveu",
+    "card": "un slow sur Dance With Me de 112 à 1h un dimanche",
+    "reaction": "112 à 1h du mat, j'ai rien de prévu dimanche",
+    "ouverture": "slow sur Dance With Me ok, mais c'est moi qui guide",
+    "faits": [
+     "f26"
+    ],
+    "preuves": [],
+    "surprise": 4,
+    "prompt": "Mon rêve niche",
+    "genre": "tard_likes",
+    "force": 2.3,
+    "rejet": [],
+    "faits_texte": [
+     "j'ai liké « Dance With Me » de 112 à 1h un dimanche"
+    ]
+   },
+   {
+    "section": "take",
+    "fait_utilise": "MOI a banni le titre « Matuidi Charo (PSG) » de Niska alors que Niska est dans la bibliothèque de TOI",
+    "forme": "hyperbole",
+    "card": "Matuidi Charo a pris sa retraite de mes recos",
+    "reaction": "bannir Matuidi Charo, tu vas devoir t'expliquer",
+    "ouverture": "Matuidi Charo en soirée tu danses, je parie un resto",
+    "faits": [
+     "f37"
+    ],
+    "preuves": [
+     {
+      "kind": "banni",
+      "personne": "b",
+      "ref": "Matuidi Charo (PSG) (Niska)"
+     }
+    ],
+    "surprise": 3,
+    "prompt": "La take avec laquelle je vais mourir",
+    "genre": "banni",
+    "force": 3,
+    "rejet": [],
+    "faits_texte": [
+     "j'ai banni de mes recommandations « Matuidi Charo (PSG) (Niska) », alors que Niska est dans ta bibliothèque"
+    ]
+   }
+  ],
+  "reserve": [],
+  "rejetes": [
+   {
+    "section": "entendre",
+    "fait_utilise": "MOI et TOI ont tous les deux liké « Ivoire Feeling » de Jeune Morty",
+    "forme": "defi",
+    "card": "Ivoire Feeling liké des deux côtés, je dis ça je dis rien",
+    "reaction": "Jeune Morty en commun, je note",
+    "ouverture": "Ivoire Feeling c'est mon son, tu l'as eu après moi",
+    "faits": [
+     "f1"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "prompt": "On est faits pour s'entendre",
+    "genre": "meme_like",
+    "force": 3,
     "rejet": [
-     "ne trouve pas sa place dans le jeu"
+     "trop long"
     ]
    }
   ],
   "cta": [
    {
     "type": "mix",
-    "texte": "Lance un mix Tyler, The Creator pour trancher IGOR contre CHROMAKOPIA"
+    "cible": "Josman",
+    "texte": "crée la playlist de nos titres de Josman",
+    "track_ids": [
+     "2500843711",
+     "1684004317",
+     "2678518712",
+     "887338952",
+     "2500843661",
+     "763523882",
+     "2500843751",
+     "525056482",
+     "2561984692",
+     "1331100032",
+     "2641799092",
+     "1331100132",
+     "2669248722",
+     "1331100462",
+     "2754336681",
+     "1331100472",
+     "2735357171",
+     "1331100532",
+     "1331100552",
+     "1331100562",
+     "1331100592",
+     "1331100612",
+     "887377762",
+     "887377842",
+     "887377922",
+     "1205106262",
+     "1205106272",
+     "1205106282",
+     "1205106302",
+     "1205106312",
+     "1399682712",
+     "1684004337",
+     "1684004427",
+     "1557235202",
+     "2500843691",
+     "2500843701",
+     "2500843721",
+     "3624937512",
+     "3624937542",
+     "2500843681",
+     "3090294621",
+     "2326397475",
+     "4093787261",
+     "1684004267",
+     "2500843651",
+     "126500245",
+     "361354081",
+     "491302002",
+     "504960162",
+     "525056332"
+    ],
+    "url": null
    },
    {
     "type": "album",
-    "texte": "Réécoute CHROMAKOPIA de Tyler, The Creator"
+    "cible": "IGOR",
+    "texte": "ajoute IGOR à tes favoris et fais tes devoirs",
+    "album_id": "97140952",
+    "url": "https://www.deezer.com/album/97140952"
    },
    {
     "type": "concert",
-    "texte": "Vois Nicky Jam en concert"
+    "cible": "PLK",
+    "texte": "active l'alerte du concert de PLK à Dijon",
+    "live_event_id": "11208741",
+    "url": null
    }
   ],
-  "nb_proposes": 7,
+  "nb_proposes": 6,
   "nb_faits": 42
  },
  "metriques": {
   "modele": "anthropic/claude-haiku-5.5",
   "exploration": {
-   "secondes": 15.0,
-   "cout_usd": 0.0805,
-   "appels": 3
+   "secondes": 18.6,
+   "cout_usd": 0.1093,
+   "appels": 2
   },
   "infos_profil": {
    "secondes": 3.5,
-   "cout_usd": 0.000825
+   "cout_usd": 0.00083
   }
  }
 }

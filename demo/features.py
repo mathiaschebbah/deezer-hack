@@ -11,7 +11,7 @@ import os
 import re
 import statistics as st
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import db  # noqa: E402  (base du dump : Postgres)
@@ -99,7 +99,7 @@ def profile(account):
             arts = t['contributorNames'][:1]
         alb = albums.get((t.get('album') or {}).get('$ref', [None, None])[1]) or {}
         return {'id': tid, 'titre': t.get('title'), 'artiste': arts[0] if arts else None, 'artistes': arts,
-                'album': alb.get('displayTitle'), 'annee': (t.get('releaseDate') or '')[:4] or None,
+                'album': alb.get('displayTitle'), 'album_id': alb.get('id'), 'annee': (t.get('releaseDate') or '')[:4] or None,
                 'popularite': t.get('popularity'), 'volume': volume(t.get('gain')), 'bpm': round(t['bpm']) if t.get('bpm') else None,
                 'duree_s': t.get('duration'), 'explicite': t.get('isExplicit')}
 
@@ -232,18 +232,18 @@ def artists_by_album(p):
 
 def concerts(pa, pb, today=None):
     """Concerts à venir repérés par Pipe dont l'affiche porte un artiste écouté par l'un des deux."""
-    today = (today or date.today()).isoformat()
+    today = today.isoformat() if today else datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M')   # un concert déjà commencé est passé
     con = db.connect()
     rows = [json.loads(d) for (d,) in con.execute("SELECT data FROM entities WHERE type='LiveEvent'")]
     con.close()
     names = {a.lower() for p in (pa, pb) for a in list(artists_by_album(p)) + p['favoris']['artistes'] + p['top_perso']['artistes']}
     out = []
     for e in rows:
-        if (e.get('startDate') or '')[:10] < today or not e.get('name'):
+        if (e.get('startDate') or '')[:len(today)] < today or not e.get('name'):
             continue
         hit = sorted(n for n in names if len(n) > 2 and re.search(r'(?<!\w)' + re.escape(n) + r'(?!\w)', e['name'].lower()))
         if hit:
-            out.append({'name': e['name'], 'cityName': e.get('cityName'), 'startDate': e['startDate'], 'venue': e.get('venue'),
+            out.append({'id': e['id'], 'name': e['name'], 'cityName': e.get('cityName'), 'startDate': e['startDate'], 'venue': e.get('venue'),
                         'artistes': hit})
     return sorted(out, key=lambda e: e['startDate'])[:20]
 

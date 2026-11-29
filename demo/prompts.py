@@ -82,12 +82,21 @@ Pour chaque carte, dans cet ordre :
 - "card" : la réponse écrite par MOI, adressée à TOI ("on" = les deux).
 - "reaction" : la réplique que TOI envoie à MOI en un tap pour répondre à la carte ("je" = TOI, "tu" = MOI), douze mots au
   plus, sans accord genré puisqu'on ne connaît le genre de personne.
-- "ouverture" : un premier message que TOI envoie à MOI, compréhensible sans la carte, quinze mots au plus.
+- "ouverture" : l'icebreaker, le premier message que TOI envoie à MOI dans le chat après le match ("je" = TOI, "tu" = MOI).
+  Il suit le style des cartes (dix mots au plus) et nomme l'artiste ou le titre, pour se comprendre sans la carte. TOI prend
+  parti contre MOI ou le taquine sur une donnée précise, avec un enjeu qui appelle une réplique : un pari, un défi, un gage.
+  Une question d'interview ("ton album préféré ?", "t'as écouté quoi d'autre ?") se répond en un mot et la conversation
+  meurt, alors l'ouverture affirme d'abord et ne demande qu'ensuite.
 - "faits" : les ids des faits utilisés (au moins un, sauf si la carte repose sur une liste brute de MOI).
 - "preuves" : chaque élément de liste brute cité, avec son texte exact : {"kind": "playlist|banni|songcatcher|podcast",
   "personne": "a|b", "ref": "<texte exact>"} ("a" = TOI, "b" = MOI). Vide sinon.
 - "surprise" : de 1 (attendu) à 5 (personne n'y aurait pensé).
-Ajoute 3 call to action vers Deezer (mix, concert, album ou abonnement) sur des artistes présents dans les faits.
+Ajoute 3 call to action vers Deezer, de trois types différents. Le clic agit vraiment sur le compte Deezer de TOI, donc le
+texte annonce exactement cette action, dans le style des cartes et en dix mots au plus, et "cible" reprend à l'identique un nom
+présent dans les faits :
+- mix : crée sur Deezer une playlist des titres de l'artiste que vous écoutez tous les deux ; cible = l'artiste.
+- album : ajoute l'album aux favoris Deezer ; cible = le titre de l'album.
+- concert : active l'alerte Deezer du concert ; cible = l'artiste à l'affiche d'un concert de "concerts_proches".
 </format>
 
 <exemples>
@@ -99,6 +108,11 @@ imiter, pas des tournures à recopier : une carte qui reprend un exemple mot pou
 <exemple section="embrouille">red flag si tu skip Orage</exemple>
 <exemple section="reve">qu'un inconnu me passe l'aux et mette du Orage</exemple>
 <exemple section="take">Tempête est mid, change mon avis</exemple>
+Ouvertures, écrites par TOI :
+<exemple_ouverture>Néon gagne, t'as trois messages pour me convaincre</exemple_ouverture>
+<exemple_ouverture>bannir Tempête c'est grave, j'exige des explications</exemple_ouverture>
+<exemple_ouverture>ok pour le slow sur Orage mais je choisis le son d'après</exemple_ouverture>
+<exemple_ouverture>fan club de Lune Basse validé, je gère la caisse</exemple_ouverture>
 </exemples>"""
 
 # --- Infos du profil (qualification par situation de vie) ---------------------------------------------------------

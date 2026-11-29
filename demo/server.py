@@ -72,6 +72,48 @@ def demo():
     return app.response_class(CACHE.read_text(encoding='utf-8'), mimetype='application/json')
 
 
+sys.path.insert(0, str(ROOT.parent / 'starter'))
+import accounts  # noqa: E402
+DONE = {}   # un call to action déjà exécuté renvoie son résultat : deux clics ne créent pas deux playlists
+
+
+def act(c):
+    """Exécute le call to action au nom de TOI (compte A) avec les mutations Pipe validées sur les vrais comptes."""
+    if c['type'] == 'album':
+        r = accounts.pipe('a', 'mutation($id: String!) { addAlbumToFavorite(albumId: $id) { favoritedAt } }', {'id': c['album_id']})
+        return r, {'url': c['url'], 'etat': 'Ajouté aux favoris'}
+    if c['type'] == 'concert':
+        r = accounts.pipe('a', 'mutation($id: String!) { subscribeToLiveEventNotification(liveEventId: $id) { status } }',
+                          {'id': c['live_event_id']})
+        return r, {'url': None, 'etat': 'Alerte concert activée'}
+    r = accounts.pipe('a', 'mutation($in: PlaylistCreateMutationInput!) { createPlaylist(input: $in) { playlist { id } } }',
+                      {'in': {'title': f"{c['cible']} · Écho", 'description': c['texte'], 'isPrivate': False, 'isCollaborative': True}})
+    pid = (((r.get('data') or {}).get('createPlaylist') or {}).get('playlist') or {}).get('id')
+    if pid:
+        r = accounts.pipe('a', 'mutation($in: PlaylistAddTracksMutationInput!) { addTracksToPlaylist(input: $in) { ... on PlaylistAddTracksOutput { addedTrackIds } ... on PlaylistAddTracksError { isNotAllowed } } }',
+                          {'in': {'playlistId': pid, 'trackIds': c['track_ids']}})
+    return r, {'url': pid and f'https://www.deezer.com/playlist/{pid}', 'etat': 'Playlist créée sur Deezer'}
+
+
+@app.post('/api/cta/<int:i>')
+def cta(i):
+    ctas = json.loads(CACHE.read_text(encoding='utf-8'))['texte']['cta'] if CACHE.is_file() else []
+    if not 0 <= i < len(ctas):
+        return jsonify(error='call to action inconnu'), 404
+    key = json.dumps(ctas[i], sort_keys=True)
+    if key not in DONE:
+        try:
+            res, out = act(ctas[i])
+        except (RuntimeError, OSError) as e:   # compte non connecté (aucun jeton Deezer en prod) ou Deezer injoignable
+            return jsonify(error=str(e)), 503
+        d = res.get('data') or {}
+        refused = (d.get('addTracksToPlaylist') or {}).get('isNotAllowed') or (d.get('subscribeToLiveEventNotification') or {}).get('status') is False
+        if res.get('errors') or not d or refused:   # Deezer répond status false à un concert déjà commencé
+            return jsonify(error=(res.get('errors') or [{}])[0].get('message', 'Deezer a refusé l\'action')), 502
+        DONE[key] = out
+    return jsonify(DONE[key])
+
+
 @app.get('/api/preview/<track_id>')
 def preview(track_id):
     """Les liens d'extraits expirent : on redemande un lien frais à la Simple API."""

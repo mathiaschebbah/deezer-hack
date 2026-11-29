@@ -24,11 +24,11 @@ FORMES = ['comparatif', 'defi', 'aveu', 'conditionnel', 'classement', 'ultimatum
 # les exemples du prompt : une carte qui en recopie un bout (4 mots d'affilée) est rejetée
 # les marqueurs permis ("change mon avis"...) sont retirés des exemples avant comparaison : les réutiliser est voulu
 MARQUEURS = re.compile(r"\b(change mon avis|je dis ça je dis rien|je m'excuserai pas|red flag|green flag|la base|validé|askip|mid|banni de mes recos)\b", re.I)
-EXEMPLES = [MARQUEURS.sub(' ', x.lower()) for x in re.findall(r"<exemple[^>]*>(.*?)</exemple>", DATA_CARDS)]
+EXEMPLES = [MARQUEURS.sub(' ', x.lower()) for x in re.findall(r"<exemple[^>]*>(.*?)</exemple\w*>", DATA_CARDS)]
 
 HISTORY = Path(__file__).parent / 'data' / 'history.json'
 # Sonnet 5.5 en effort low : Haiku inversait encore qui est "je" et qui est "tu" (test du 28/11), pour ~0,03 $ par génération
-CARDS_MODEL = os.environ.get('CARDS_MODEL', 'anthropic/claude-sonnet-5.5')
+CARDS_MODEL = os.environ.get('CARDS_MODEL', 'anthropic/claude-opus-5.5')
 CARDS_EFFORT = os.environ.get('CARDS_EFFORT', 'low')
 PARIS = ZoneInfo('Europe/Paris')
 JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
@@ -41,8 +41,8 @@ PERIODS = {'morning': 'le matin', 'afternoon': "l'après-midi", 'evening': 'le s
 # taille de la shortlist envoyée au LLM : par famille, puis par genre, sinon un seul genre remplit tout
 CAPS = {'commun': 6, 'debat': 16, 'moi': 12, 'insolite': 8}
 SUBCAPS = {'plus_fan': 4, 'epoque': 4, 'team_album': 4, 'meme_son': 4, 'playlist': 5, 'banni': 4, 'podcast': 1, 'catcher': 2}
-OFF_LIMITS = re.compile(r"\b(carte bancaire|argent|fric|thune|salaire|riche|pauvre|gros|grosse|moche|âge|religion|dieu|origine|"
-                        r"pays|race|malade|santé|poids|physique|régime|sexe|sexy|nu|nue|lit)\b", re.I)
+OFF_LIMITS = re.compile(r"\b(carte bancaire|argent|fric|thune|salaire|riche|pauvre|grosse|moche|religion|dieu|origine|"
+                        r"pays|race|malade|santé|poids|physique|régime|sexe|sexy|nu|nue|lit|âge(?! d'or)|gros(?! (classique|banger|son|tube|goût|morceau|fan|kif|débat)))\b", re.I)   # "gros classique", "l'âge d'or" : la musique, pas la personne
 BANNED_PHRASES = re.compile(r"colline|je parie que tu|laisse-moi deviner|je devine|biblioth[eè]que|\b(frr|wsh|sah)\b", re.I)
 RAW_KIND = {'playlist': 'playlists', 'banni': 'bannis_des_recos', 'songcatcher': 'song_catcher', 'podcast': 'podcasts'}
 
@@ -268,6 +268,28 @@ def shortlist(facts):
     return {f'f{i}': f for i, f in enumerate(keep, 1)}
 
 
+def targets(cta, pa, pb, shows):
+    """Relie chaque call to action à un objet Deezer réel ; celui dont la cible ne se retrouve pas est retiré plutôt que simulé."""
+    out = []
+    for c in cta:
+        t = c['cible'].strip().lower()
+        if c['type'] == 'album':
+            ids = {x['album_id'] for p in (pa, pb) for x in p['tracks'].values() if (x['album'] or '').lower() == t and x['album_id']}
+            c['album_id'] = min(ids) if ids else None
+            c['url'] = ids and f"https://www.deezer.com/album/{c['album_id']}"
+        elif c['type'] == 'mix':   # titres de l'artiste chez l'un puis chez l'autre, en alternance, sans doublon
+            lists = [[tid for tid, x in p['tracks'].items() if t in (a.lower() for a in x['artistes'])] for p in (pa, pb)]
+            mixed = [tid for pair in zip(*lists) for tid in pair] + [tid for l in lists for tid in l[min(map(len, lists)):]]
+            c['track_ids'] = list(dict.fromkeys(mixed))[:50]
+            c['url'] = None
+        elif c['type'] == 'concert':
+            ev = next((e for e in shows if t in e['artistes'] or t == e['name'].lower()), None)
+            c['live_event_id'], c['url'] = ev and ev['id'], None
+        if c.get('album_id') or c.get('track_ids') or c.get('live_event_id'):
+            out.append(c)
+    return out
+
+
 SCHEMA = {
     'type': 'object', 'additionalProperties': False, 'required': ['cartes', 'cta'],
     'properties': {
@@ -285,8 +307,9 @@ SCHEMA = {
                                    'personne': {'type': 'string', 'enum': ['a', 'b']}, 'ref': {'type': 'string'}}}},
                 'surprise': {'type': 'integer'}}}},
         'cta': {'type': 'array', 'items': {
-            'type': 'object', 'additionalProperties': False, 'required': ['type', 'texte'],
-            'properties': {'type': {'type': 'string', 'enum': ['mix', 'concert', 'album', 'abonnement']}, 'texte': {'type': 'string'}}}},
+            'type': 'object', 'additionalProperties': False, 'required': ['type', 'cible', 'texte'],
+            'properties': {'type': {'type': 'string', 'enum': ['mix', 'concert', 'album']}, 'cible': {'type': 'string'},
+                           'texte': {'type': 'string'}}}},
     },
 }
 # la section doit correspondre au fait : "s'entendre" s'appuie sur un point commun rare, "s'embrouiller" sur un débat
@@ -309,7 +332,7 @@ def check(c, facts, raw, names):
     if any(n in c['card'].lower() for n in names) or re.search(r"\b(il|elle|lui|ils|elles)\b", c['card'].lower()):
         why.append('troisième personne')
     limit = 12 if c['section'] == 'reve' else 10   # cartes courtes : 8 mots demandés, 10 tolérés (12 pour une scène de rêve)
-    if len(c['card'].split()) > limit or len(c['reaction'].split()) > 14 or len(c['ouverture'].split()) > 20:
+    if len(c['card'].split()) > limit or len(c['reaction'].split()) > 14 or len(c['ouverture'].split()) > 13:   # icebreaker : 10 mots demandés
         why.append('trop long')
     cited = ' '.join(f['fait'] for f in used)
     if any(n not in cited for t in (c['card'], c['reaction'], c['ouverture'])
@@ -325,8 +348,10 @@ def check(c, facts, raw, names):
         bare = re.sub(re.escape(n), 'X', bare, flags=re.I)
     if bare.count(',') > 2:
         why.append('trop de virgules')
-    words = re.findall(r"\w+", MARQUEURS.sub(' ', c['card'].lower()))
-    grams = {' '.join(words[i:i + 5]) for i in range(len(words) - 4)}   # 5 mots : 4 attrapaient des faits ("banni de mes recos")
+    grams = set()
+    for t in (c['card'], c['ouverture']):
+        words = re.findall(r"\w+", MARQUEURS.sub(' ', t.lower()))
+        grams |= {' '.join(words[i:i + 5]) for i in range(len(words) - 4)}   # 5 mots : 4 attrapaient des faits ("banni de mes recos")
     if any(g in ' '.join(re.findall(r"\w+", e)) for e in EXEMPLES for g in grams):
         why.append("recopie un exemple")
     if c['section'] != 'reve':   # un contexte de vie cité (zumba, soirée, matin...) doit venir des faits de la carte
@@ -431,4 +456,4 @@ def explore(pa, pb, concerts):
                                   ensure_ascii=False, indent=1), encoding='utf-8')
     metrics = {'secondes': round(sum(m['secondes'] for m in calls), 1), 'cout_usd': round(sum(m['cout_usd'] or 0 for m in calls), 4),
                'appels': len(calls)}
-    return {'insights': picked, 'reserve': [], 'rejetes': rejected, 'cta': cta, 'nb_proposes': written, 'nb_faits': len(facts)}, metrics
+    return {'insights': picked, 'reserve': [], 'rejetes': rejected, 'cta': targets(cta, pa, pb, concerts), 'nb_proposes': written, 'nb_faits': len(facts)}, metrics
