@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 let D, view = 'explorer', liked = null, msgs = [], used = new Set(), iceOpen = false, duoClosed = false, mix = [], playing = null, why = '', likeables = {}, ptab = 'mon';
-let gen = null; // régénération : null au repos, 'running' pendant le job, sinon le message d'erreur
+let gen = null;
 const me = () => D.a.features.prenom, them = () => D.b.features.prenom;
 const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
@@ -320,7 +320,6 @@ async function load() {
 }
 load();
 
-// Régénération : POST lance le job, on interroge son statut toutes les 2 s, puis on recharge /api/demo.
 function paintRegen() {
   const b = $('regen');
   if (!b) return;

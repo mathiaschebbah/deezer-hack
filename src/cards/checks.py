@@ -1,4 +1,4 @@
-"""Vérifications d'une carte écrite par le LLM : fidélité aux faits, voix, longueur, sujets et tournures."""
+"""Vérifie une carte écrite par le LLM : fidélité aux faits, voix, longueur, sujets et tournures."""
 import hashlib
 import re
 
@@ -15,7 +15,7 @@ SECTION_NEEDS = {'entendre': {'commun'}, 'embrouille': {'debat'}}
 
 
 def check(c, facts, raw, names):
-    """Raisons de rejeter une carte ; liste vide si elle passe."""
+    """Renvoie les raisons de rejeter une carte, ou une liste vide si elle passe."""
     why = []
     used = [facts[i] for i in c['faits'] if i in facts]
     if len(used) < len(c['faits']):
@@ -70,7 +70,7 @@ def markers(c):
 
 
 def opening(c):
-    """Les deux premiers mots de la carte, sans les noms : deux cartes qui démarrent pareil se ressemblent."""
+    """Renvoie les deux premiers mots de la carte, sans les noms propres. Deux cartes qui commencent pareil se ressemblent trop."""
     return ' '.join(re.findall(r"[a-zà-ÿ']+", c['card'].lower())[:2])
 
 

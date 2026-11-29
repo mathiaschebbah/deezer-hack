@@ -1,4 +1,4 @@
-"""Faits minés dans les deux profils : le code compte, croise, compare et date, le LLM n'en invente aucun."""
+"""Faits tirés des deux profils. Le code compte, croise, compare et date, et le LLM n'invente aucun fait."""
 import json
 import math
 import re
@@ -55,7 +55,7 @@ def _index(p):
 
 
 def commun(pa, pb, s):
-    """Points communs RARES : artiste peu suivi sur Deezer présent chez les deux, même son liké par les deux."""
+    """Points communs rares : un artiste peu suivi sur Deezer que les deux écoutent, ou un même titre liké par les deux."""
     A, _ = _index(pa)
     B, _ = _index(pb)
     data = cast(Entity.data, JSONB)
@@ -79,7 +79,7 @@ def commun(pa, pb, s):
 
 
 def debats(pa, pb):
-    """Désaccords à l'intérieur d'un goût commun : team album, autre époque, qui est le plus fan, même son dans une autre vie."""
+    """Désaccords dans un goût commun : album préféré, époque, qui est le plus fan, même titre écouté dans deux contextes."""
     A, wa = _index(pa)
     B, wb = _index(pb)
     out, sons = [], []
@@ -121,7 +121,7 @@ def signature(p):
 
 
 def moi(pa, pb):
-    """MOI se présente face à TOI : ses playlists, son rang de fan, ses moments, sa réécoute, son époque, son tempo."""
+    """Ce que MOI montre de lui face à TOI : playlists, rang de fan, moments d'écoute, réécoute, époque, tempo."""
     out = []
     sa, sb = stats(pa), stats(pb)
     for pl in pb['playlists']:
@@ -155,7 +155,7 @@ def moi(pa, pb):
 
 
 def horodatages(pa, pb, s):
-    """Quand chacun écoute et like : la nuit, l'heure de pointe, la dernière écoute nocturne de MOI (heure et jour, jamais la date)."""
+    """Quand chacun écoute et like : part de nuit, heure de pointe, dernière écoute nocturne de MOI. Jamais la date, seulement l'heure et le jour."""
     def stamps(account, etype, field):
         rows = s.execute(select(Entity.id, Entity.data).join(Relation, Relation.child_id == Entity.id)
                          .where(Entity.type == etype, Relation.account == account)).all()
@@ -190,7 +190,7 @@ def horodatages(pa, pb, s):
 
 
 def raw_lists(account, p, s):
-    """Les petites listes très parlantes, données telles quelles au LLM pour qu'il y trouve l'insolite."""
+    """Petites listes brutes (playlists, titres skip, Song Catcher, podcasts) que le LLM reçoit telles quelles pour y trouver l'insolite."""
     def tracks(rel):
         rows = s.execute(select(Entity.data).join(Relation, Relation.child_id == Entity.id)
                          .where(Entity.type == 'Track', Relation.account == account, Relation.relation == rel).order_by(Relation.position)).all()
@@ -211,7 +211,7 @@ def raw_lists(account, p, s):
 
 
 def insolite(pa, pb, raw):
-    """Aveux de MOI : un son banni alors que TOI aime l'artiste, son plus vieux favori, ses podcasts, ses sons reconnus."""
+    """Aveux de MOI : un titre retiré de ses recommandations alors que TOI écoute l'artiste, son plus vieux favori, ses podcasts, ses titres reconnus."""
     out = []
     arts_a = {t['artiste'].lower() for t in pa['tracks'].values() if t.get('artiste')}
     for item in raw['b']['bannis_des_recos']:
@@ -247,7 +247,7 @@ def shortlist(facts):
 
 
 def mine(pa, pb, s):
-    """Les faits retenus pour le LLM et les listes brutes de chacun."""
+    """Renvoie les faits retenus pour le LLM et les listes brutes de chaque compte."""
     raw = {'a': raw_lists('a', pa, s), 'b': raw_lists('b', pb, s)}
     facts = shortlist(commun(pa, pb, s) + debats(pa, pb) + moi(pa, pb) + horodatages(pa, pb, s) + insolite(pa, pb, raw))
     return facts, raw

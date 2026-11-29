@@ -1,8 +1,7 @@
-"""Data Cards de Crossfade : le code mine les deux profils, un seul appel LLM choisit les angles et écrit les cartes.
+"""Génère les Data Cards. Le code tire les faits des deux profils, puis un seul appel LLM choisit les angles et écrit les cartes.
 
-A = TOI, la personne qui lit (Nawilo). B = MOI, la personne du profil (Kiddy), qui se présente et confronte TOI.
-Le code compte, croise, compare et date ; le LLM n'invente ni chiffre ni comparaison, et le code revérifie tout.
-Le prompt est dans cards/prompts.py.
+A est TOI, la personne qui lit (Nawilo). B est MOI, la personne du profil (Kiddy), qui se présente et confronte TOI.
+Le LLM n'invente ni chiffre ni comparaison, et le code revérifie chaque carte. Les prompts sont dans prompts.py.
 """
 import json
 import re
@@ -75,8 +74,8 @@ def generate(pa, pb, concerts, history=HISTORY):
         return set(c['faits']) | {p['ref'] for p in c['preuves']}
 
     def fits(c):
-        """La carte trouve sa place dans le jeu : section pas encore pleine, fait inédit, débat d'un autre genre,
-        début de phrase et marqueurs ("change mon avis"...) pas déjà pris."""
+        """Dit si la carte a sa place dans le jeu. Sa section n'est pas pleine, son fait est nouveau, son débat est d'un autre type,
+        et ni son début de phrase ni ses marqueurs ("change mon avis"...) ne sont déjà pris."""
         same = [p for p in picked if p['section'] == c['section']]
         return (len(same) < PAR_SECTION[c['section']] and not anchors(c) & used and all(p['genre'] != c['genre'] for p in same)
                 and all(opening(p) != opening(c) for p in picked) and not markers(c) & {m for p in picked for m in markers(p)})

@@ -1,4 +1,4 @@
-"""Les call to action exécutés au nom de TOI (compte A), avec des mutations Pipe validées sur les vrais comptes."""
+"""Exécute les call to action au nom de TOI (compte A), avec des mutations Pipe testées sur les vrais comptes."""
 import time
 
 from deezer import accounts

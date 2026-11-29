@@ -1,4 +1,4 @@
-"""Banc d'essai des Data Cards : N générations sur les vrais profils, notées par le code.
+"""Banc d'évaluation des Data Cards : N générations sur les vrais profils, notées par le code.
 
     cd src && ../.venv/bin/python -m evals.cards 4 sortie.json
 """

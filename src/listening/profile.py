@@ -1,10 +1,9 @@
-"""Vrais profils Deezer -> features chiffrées, et ce qui est commun à deux personnes.
+"""Profils d'écoute lus dans la base du dump Pipe, et ce que deux personnes ont en commun.
 
-La source est le dump Pipe des deux comptes connectés (data/pipe/deezer.sqlite, rempli par pipe_dump.py) : playlists et
-leurs titres, favoris, statistiques mois par mois, top perso, Flow, concerts. Seules des déductions sortent d'ici :
-ni historique de recherche, ni horodatage brut, ni e-mail, ni famille.
-Son : Pipe donne gain et bpm par titre ; volume estimé = -18 - gain (écart moyen 1,6 dB avec nos mesures LUFS sur
-15 titres) ; un bpm à 0 veut dire inconnu.
+La base contient playlists et titres, favoris, statistiques mensuelles, top perso, Flow et concerts. Ce module n'en tire
+que des déductions : ni historique de recherche, ni horodatage brut, ni e-mail, ni famille.
+Pipe donne le gain et le bpm de chaque titre. Le volume estimé vaut -18 moins le gain, à 1,6 dB près en moyenne sur nos
+mesures LUFS de 15 titres. Un bpm à 0 veut dire inconnu.
 """
 import json
 import os
@@ -52,7 +51,7 @@ def chunks(xs, n=500):
 
 
 def profile(account):
-    """Tout ce qu'on sait d'un compte, lu dans la base : playlists, titres, favoris, mois de stats, top perso, Flow."""
+    """Tout ce qu'on sait d'un compte d'après la base : playlists, titres, favoris, mois de statistiques, top perso, Flow."""
     s = Session()
     q = lambda stmt: s.execute(stmt).all()
 
@@ -237,7 +236,7 @@ def artists_by_album(p):
 
 
 def concerts(pa, pb, today=None):
-    """Concerts à venir repérés par Pipe dont l'affiche porte un artiste écouté par l'un des deux."""
+    """Concerts à venir repérés par Pipe dont l'affiche compte un artiste écouté par l'un des deux."""
     today = today.isoformat() if today else datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M')
     with Session() as s:
         rows = [json.loads(d) for d in s.scalars(select(Entity.data).where(Entity.type == 'LiveEvent'))]

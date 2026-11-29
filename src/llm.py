@@ -1,4 +1,4 @@
-"""Appel LLM en sortie structurée (OpenRouter en local, passerelle IA de Nerdit en prod) et casse des noms propres."""
+"""Appel OpenRouter en sortie structurée, et casse des noms propres."""
 import json
 import os
 import re
@@ -43,7 +43,7 @@ def llm(system, user, schema, max_tokens=3000, temperature=None, model=None, eff
 
 
 def fix_case(text, names):
-    """Le ton met les phrases en minuscules : on rend leur casse exacte aux noms propres connus, puis la minuscule initiale."""
+    """Le ton met les cartes en minuscules. Cette fonction rend leur casse aux noms propres connus, puis met la première lettre en minuscule."""
     for n in (n for n in names if len(n) >= 3):
         text = re.sub(r'(?<![\w])' + re.escape(n) + r'(?![\w])', n, text, flags=re.IGNORECASE)
     return text

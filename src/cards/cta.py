@@ -1,8 +1,8 @@
-"""Call to action : chaque proposition du LLM est reliée à un objet Deezer réel, ou retirée."""
+"""Relie chaque call to action proposé par le LLM à un objet Deezer réel."""
 
 
 def targets(cta, pa, pb, shows):
-    """Relie chaque call to action à un objet Deezer réel ; celui dont la cible ne se retrouve pas est retiré plutôt que simulé."""
+    """Relie chaque call to action à un objet Deezer réel. Celui dont la cible est introuvable est retiré, jamais simulé."""
     out = []
     for c in cta:
         t = c['cible'].strip().lower()

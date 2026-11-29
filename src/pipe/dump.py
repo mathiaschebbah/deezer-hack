@@ -1,15 +1,15 @@
-"""Dump exhaustif de Pipe (API GraphQL Deezer) pour les comptes A et B, rangé dans la base Postgres (db.py).
+"""Dump exhaustif de Pipe (API GraphQL Deezer) pour les comptes A et B, rangé dans Postgres.
 
     cd src && ../.venv/bin/python -m pipe.dump index          # index du schéma (requêtes, mutations, champs)
     cd src && ../.venv/bin/python -m pipe.dump dump a b       # tout le profil, les requêtes racine, puis les combinaisons
     cd src && ../.venv/bin/python -m pipe.dump simple         # genres et métadonnées d'albums via la Simple API publique
 
-Le schéma est parcouru automatiquement : chaque champ est demandé avec tous ses sous-champs (profondeur adaptée à la limite
-de coût de l'API), chaque liste paginée jusqu'au bout. Les arguments obligatoires sont remplis avec les identifiants déjà
-récupérés (titres, playlists, artistes, utilisateurs...). Tables : calls (journal), raw (réponses brutes), entities
-(un objet par type et identifiant), relations (favoris, contenu des playlists, historique...), endpoint_status.
-Les paroles sont récupérées dans la passe profonde (autorisation Deezer pour le hackathon) et restent dans cette base
-locale, hors git ; jetons et signatures sont masqués avant stockage.
+Le script parcourt le schéma : il demande chaque champ avec ses sous-champs, à une profondeur adaptée à la limite de coût
+de l'API, et pagine chaque liste jusqu'au bout. Il remplit les arguments obligatoires avec les identifiants déjà récupérés
+(titres, playlists, artistes, utilisateurs...). Tables : calls (journal), raw (réponses brutes), entities (un objet par type
+et identifiant), relations (favoris, contenu des playlists, historique...), endpoint_status.
+Les paroles, récupérées avec l'autorisation de Deezer pour le hackathon, restent dans cette base locale, hors git. Le script
+masque jetons et signatures avant de stocker quoi que ce soit.
 """
 import http.client
 import json
@@ -91,7 +91,7 @@ def enum_values(name):
 
 
 def auto_arg(a, first, maximize):
-    """Valeur automatique d'un argument ; OMIT pour laisser la valeur par défaut ; NoValue si une donnée est nécessaire."""
+    """Valeur automatique d'un argument. Renvoie OMIT pour garder la valeur par défaut, et lève NoValue s'il faut une donnée qu'on n'a pas."""
     name, b = a['name'], base(a['type'])
     if name == 'first':
         return first
@@ -545,7 +545,7 @@ def stage_root(account):
 
 
 def settle(job):
-    """Attend une tâche ; une erreur (réseau coupé, DNS) est journalisée au lieu de tuer tout le fil du compte (B, 29/11)."""
+    """Attend une tâche. Une erreur réseau est journalisée au lieu d'arrêter tout le fil du compte, ce qui était arrivé à B le 29/11."""
     try:
         return job.result()
     except Exception as e:
@@ -718,7 +718,7 @@ LIB_Q = """query Bibliotheque($ids: [String!]!) { tracksByIds(ids: $ids) { __typ
 
 def stage_library(account):
     """Bibliothèque du produit : artiste, album et paroles de chaque titre que lit profile() (playlists, favoris, top).
-    Requête écrite à la main : la passe profonde générique dépassait la limite de complexité (25 000) et retombait sans liens."""
+    La requête est écrite à la main, car la passe profonde générique dépassait la limite de complexité (25 000) et perdait les liens."""
     from listening.profile import profile
     tids = list(profile(account)['tracks'])
     done = set(ids("SELECT variant FROM endpoint_status WHERE account=%s AND endpoint='bibliotheque' AND ok=1", account))
@@ -738,7 +738,7 @@ def stage_library(account):
 
 
 def stage_deep(account, other):
-    """Passe profonde : ce qui coûte cher, sur ce qui compte le plus pour ce compte."""
+    """Passe profonde : les requêtes coûteuses, sur ce qui compte le plus pour ce compte."""
     q = lambda sql, *p: ids(sql, *p)
     pool = ThreadPoolExecutor(WORKERS)
     other_id = q("SELECT id FROM entities WHERE type='User' AND accounts LIKE %s ORDER BY length(data) DESC LIMIT 1", f'%{other}%')
@@ -822,8 +822,7 @@ def stage_reprocess():
 
 
 def stage_relink(account_filter=None, prefix=None):
-    """Recalcule les liens de toutes les réponses brutes en mémoire, puis les écrit par lots courts (upsert,
-    rien n'est effacé) : les autres processus n'attendent jamais plus d'une seconde le verrou de la base."""
+    """Recalcule les liens de toutes les réponses brutes, puis les écrit par lots courts en upsert, sans rien effacer."""
     me_id = {}
     for acc in accounts.SLOTS:
         _, res = gql(acc, '{ me { id } }')

@@ -1,4 +1,4 @@
-"""Générations de cartes : lancées en tâche de fond, rangées dans Postgres, avec demo.json comme instantané de secours."""
+"""Générations de cartes, lancées en tâche de fond et rangées dans Postgres. Sans base, demo.json sert d'instantané."""
 import json
 import logging
 from datetime import datetime, timedelta, timezone
@@ -20,7 +20,7 @@ def now():
 
 
 def latest():
-    """La dernière génération réussie, ou l'instantané si la base est vide ou absente. Renvoie (id, contenu)."""
+    """Renvoie (id, contenu) de la dernière génération réussie, ou l'instantané si la base est vide ou absente."""
     try:
         with Session() as s:
             row = s.scalars(select(Generation).where(Generation.status == 'done').order_by(Generation.finished_at.desc()).limit(1)).first()

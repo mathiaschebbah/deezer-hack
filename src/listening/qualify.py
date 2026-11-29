@@ -1,4 +1,4 @@
-"""Infos du profil : le LLM qualifie chaque situation de vie, le code n'accepte que les étiquettes prévues et les preuves réelles."""
+"""Infos du profil. Le LLM qualifie chaque situation de vie, et le code n'accepte que les étiquettes prévues et les preuves réelles."""
 import json
 from pathlib import Path
 

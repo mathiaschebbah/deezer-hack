@@ -1,13 +1,13 @@
-"""Comptes A et B de la démo Crossfade : jetons Deezer gardés dans .env à la racine, renouvelés tout seuls.
+"""Jetons Deezer des comptes A et B, gardés dans le .env racine et renouvelés automatiquement.
 
-Utilisable partout :
+Usage :
     from deezer.accounts import pipe
     pipe('a', '{ me { user { name } } }')
 
-En prod, DEEZER_TOKENS_FILE pointe vers le volume persistant et les variables DEEZER_* amorcent le fichier.
+En prod, DEEZER_TOKENS_FILE désigne le fichier du volume persistant, et les variables DEEZER_* l'initialisent.
 
-Le jeton d'accès expire vite ; le jeton de renouvellement (environ un mois) sert à en obtenir un neuf,
-et les nouvelles valeurs sont réécrites dans .env pour que la connexion (connect/) et les scripts partagent les mêmes.
+Le jeton d'accès expire vite. Le jeton de renouvellement, valable environ un mois, sert à en obtenir un nouveau, puis
+les deux sont réécrits dans .env, que lisent la connexion (connect/) et les scripts.
 """
 import base64
 import json
@@ -26,8 +26,8 @@ SLOTS = ('a', 'b')
 
 
 def jwt_exp(token):
-    """Date d'expiration écrite dans le jeton (claim exp), ou None si ce n'est pas un JWT lisible.
-    Elle fait foi : Deezer annonce environ une heure dans expires_in mais le jeton n'en vit que six minutes."""
+    """Renvoie la date d'expiration inscrite dans le jeton (claim exp), ou None si le jeton n'est pas un JWT lisible.
+    C'est elle qui compte : Deezer annonce environ une heure dans expires_in, mais le jeton ne vit que six minutes."""
     try:
         payload = token.split('.')[1]
         payload += '=' * (-len(payload) % 4)
@@ -54,7 +54,7 @@ def read_env(path=ENV):
 
 
 def write_env(updates, path=ENV):
-    """Remplace ou ajoute les clés données, garde le reste du fichier tel quel ; écriture atomique, lisible par soi seul."""
+    """Remplace ou ajoute les clés données sans toucher au reste du fichier. L'écriture est atomique, et seul le propriétaire peut lire le fichier."""
     path = Path(path)
     lines = path.read_text(encoding='utf-8').splitlines() if path.is_file() else []
     left = dict(updates)
@@ -83,7 +83,7 @@ def _post(url, payload, headers=None):
 
 
 def access_token(slot, path=ENV, now=time.time, post=_post, force=False):
-    """Jeton d'accès valide pour le compte A ou B, renouvelé et réécrit dans .env s'il expire dans moins de 30 s."""
+    """Renvoie un jeton d'accès valide pour le compte A ou B, après l'avoir renouvelé et réécrit dans .env s'il expire dans moins de 30 s."""
     if slot not in SLOTS:
         raise ValueError('compte inconnu : ' + slot)
     env = read_env(path)
@@ -106,6 +106,6 @@ def access_token(slot, path=ENV, now=time.time, post=_post, force=False):
 
 
 def pipe(slot, query, variables=None, path=ENV):
-    """Requête GraphQL Pipe au nom du compte A ou B."""
+    """Envoie une requête GraphQL à Pipe au nom du compte A ou B."""
     return _post(PIPE_URL, {'query': query, 'variables': variables or {}},
                  {'Authorization': 'Bearer ' + access_token(slot, path)})

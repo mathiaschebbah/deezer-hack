@@ -1,8 +1,4 @@
-"""Tous les prompts LLM de Crossfade, au même endroit pour les auditer.
-
-Chaque prompt est découpé en sections XML (rôle, contexte, consignes, format, exemples), comme le recommande Anthropic.
-Le code ne fait qu'importer ces constantes : modifier un prompt, c'est modifier ce fichier et rien d'autre.
-"""
+"""Tous les prompts LLM de Crossfade."""
 
 SECTIONS = {
     'entendre': "On est faits pour s'entendre",
