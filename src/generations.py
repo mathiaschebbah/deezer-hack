@@ -40,16 +40,15 @@ def start():
 
 
 def run(generation_id):
-    from build import build
-    from cards.generate import CARDS_MODEL
+    from build import build, engine_label
     try:
-        payload, status, error = build(), 'done', None
+        payload, status, error = build(seed=generation_id), 'done', None
     except Exception as e:
         log.exception('génération %s en échec', generation_id)
         payload, status, error = None, 'failed', f'{type(e).__name__}: {e}'[:500]
     with Session() as s:
         row = s.get(Generation, generation_id)
-        row.status, row.payload, row.error, row.model, row.finished_at = status, payload, error, CARDS_MODEL, now()
+        row.status, row.payload, row.error, row.model, row.finished_at = status, payload, error, engine_label(), now()
         row.cost_usd = ((payload or {}).get('metriques') or {}).get('cartes', {}).get('cout_usd')
         s.commit()
 

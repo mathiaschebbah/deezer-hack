@@ -1,0 +1,2553 @@
+{
+ "version": "8929369c",
+ "modele": "anthropic/claude-opus-5.5",
+ "cout_usd": 3.2698,
+ "secondes": 248.2,
+ "familles": {
+  "meme_like": {
+   "fait_type": "même son liké par les deux : « {titre} » de {artiste} ({fans} fans sur Deezer)",
+   "slots": [
+    "artiste",
+    "fans",
+    "titre"
+   ],
+   "sections": [
+    "entendre"
+   ]
+  },
+  "artiste_rare": {
+   "fait_type": "on a tous les deux {artiste} ({n_toi} titres chez toi, {n_moi} chez moi), {fans} fans sur tout Deezer",
+   "slots": [
+    "artiste",
+    "fans",
+    "n_moi",
+    "n_toi"
+   ],
+   "sections": [
+    "entendre"
+   ]
+  },
+  "plus_fan.moi": {
+   "fait_type": "qui est le plus fan de {artiste} : moi j'ai {n_moi} titres de {artiste}, toi seulement {n_toi}",
+   "slots": [
+    "artiste",
+    "n_moi",
+    "n_toi"
+   ],
+   "sections": [
+    "embrouille",
+    "take"
+   ]
+  },
+  "epoque": {
+   "fait_type": "même artiste, autre époque : {artiste}, toi tu écoutes surtout ses titres de {annee_toi}, moi ceux de {annee_moi}",
+   "slots": [
+    "annee_moi",
+    "annee_toi",
+    "artiste"
+   ],
+   "sections": [
+    "embrouille",
+    "take"
+   ]
+  },
+  "meme_son": {
+   "fait_type": "même son, autre vie : « {titre} » de {artiste} est dans ta playlist « {playlist_toi} » et dans ma playlist « {playlist_moi} »",
+   "slots": [
+    "artiste",
+    "playlist_moi",
+    "playlist_toi",
+    "titre"
+   ],
+   "sections": [
+    "embrouille",
+    "take"
+   ]
+  },
+  "team_album": {
+   "fait_type": "team album sur {artiste} : toi c'est {album_toi} ({n_toi} titres), moi c'est {album_moi} ({n_moi} titres)",
+   "slots": [
+    "album_moi",
+    "album_toi",
+    "artiste",
+    "n_moi",
+    "n_toi"
+   ],
+   "sections": [
+    "embrouille",
+    "take"
+   ]
+  },
+  "moment.moi": {
+   "fait_type": "moment d'écoute : moi j'écoute {moment} pour {pct_moi} % de mon temps, toi pour {pct_toi} %",
+   "slots": [
+    "moment",
+    "pct_moi",
+    "pct_toi"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "moment.toi": {
+   "fait_type": "moment d'écoute : moi j'écoute {moment} pour {pct_moi} % de mon temps, toi pour {pct_toi} %",
+   "slots": [
+    "moment",
+    "pct_moi",
+    "pct_toi"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "tard_écoutes": {
+   "fait_type": "j'ai écouté « {titre} » de {artiste} à {heure} un {jour}",
+   "slots": [
+    "artiste",
+    "heure",
+    "jour",
+    "titre"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "tard_likes": {
+   "fait_type": "j'ai liké « {titre} » de {artiste} à {heure} un {jour}",
+   "slots": [
+    "artiste",
+    "heure",
+    "jour",
+    "titre"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "reecoute.toi": {
+   "fait_type": "réécoute : tu réécoutes plus tes sons que moi ({ratio_haut} écoutes par titre contre {ratio_bas})",
+   "slots": [
+    "ratio_bas",
+    "ratio_haut"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "nuit_likes.toi": {
+   "fait_type": "la nuit (entre minuit et 5h) : {pct_moi} % de mes likes récents, {pct_toi} % des tiens",
+   "slots": [
+    "pct_moi",
+    "pct_toi"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "playlist": {
+   "fait_type": "j'ai une playlist « {playlist} » ({n} titres)",
+   "slots": [
+    "n",
+    "playlist"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "epoque_globale.toi": {
+   "fait_type": "époque : la moitié de mes titres sont sortis après {annee_moi}, des tiens après {annee_toi}",
+   "slots": [
+    "annee_moi",
+    "annee_toi"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "banni": {
+   "fait_type": "j'ai banni de mes recommandations « {titre} ({artiste}) », alors que {artiste} est dans ta bibliothèque",
+   "slots": [
+    "artiste",
+    "titre"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "podcast": {
+   "fait_type": "j'ai en favori les podcasts : « {podcast} », {autres}",
+   "slots": [
+    "podcast"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "vieux": {
+   "fait_type": "mon plus vieux son en favori : « {titre} » de {artiste} ({annee})",
+   "slots": [
+    "annee",
+    "artiste",
+    "titre"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "catcher": {
+   "fait_type": "un des derniers sons que j'ai reconnus avec Song Catcher (le Shazam de Deezer) : « {titre} ({artiste}) »",
+   "slots": [
+    "artiste",
+    "titre"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  },
+  "plus_fan.toi": {
+   "fait_type": "qui est le plus fan de {artiste} : toi tu as {n_toi} titres de {artiste}, moi seulement {n_moi}",
+   "slots": [
+    "artiste",
+    "n_moi",
+    "n_toi"
+   ],
+   "sections": [
+    "embrouille",
+    "take"
+   ]
+  },
+  "reecoute.moi": {
+   "fait_type": "réécoute : je réécoute plus mes sons que toi ({ratio_haut} écoutes par titre contre {ratio_bas})",
+   "slots": [
+    "ratio_bas",
+    "ratio_haut"
+   ],
+   "sections": [
+    "reve",
+    "take"
+   ]
+  }
+ },
+ "structures": [
+  {
+   "id": "meme_like.entendre.00",
+   "famille": "meme_like",
+   "slots": [
+    "titre"
+   ],
+   "section": "entendre",
+   "forme": "aveu",
+   "card": "t'as liké {titre} aussi ? c'est un signe",
+   "reaction": "ok c'est un signe, je le prends très au sérieux",
+   "ouverture": "j'ai liké {titre} aussi, tu m'en conseilles un autre ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "meme_like.entendre.02",
+   "famille": "meme_like",
+   "slots": [
+    "titre"
+   ],
+   "section": "entendre",
+   "forme": "conditionnel",
+   "card": "t'as liké {titre} aussi, on a notre son ?",
+   "reaction": "on a notre son alors, c'est officiel",
+   "ouverture": "{titre} comme notre son, j'accepte mais le prochain c'est moi qui choisis",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "meme_like.entendre.03",
+   "famille": "meme_like",
+   "slots": [
+    "titre"
+   ],
+   "section": "entendre",
+   "forme": "aveu",
+   "card": "j'avoue j'ai liké {titre}, t'as craqué aussi ?",
+   "reaction": "craqué aussi, impossible de résister",
+   "ouverture": "on a liké {titre} tous les deux, tu l'écoutes quand ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "meme_like.entendre.04",
+   "famille": "meme_like",
+   "slots": [
+    "artiste",
+    "titre"
+   ],
+   "section": "entendre",
+   "forme": "defi",
+   "card": "cite un autre son de {artiste} que {titre}",
+   "reaction": "facile, j'en ai trois en tête",
+   "ouverture": "j'en cite cinq de {artiste}, et tu me dois un verre",
+   "surprise": 4,
+   "prior": 0.2,
+   "note": 7
+  },
+  {
+   "id": "meme_like.entendre.06",
+   "famille": "meme_like",
+   "slots": [
+    "titre"
+   ],
+   "section": "entendre",
+   "forme": "ultimatum",
+   "card": "on a liké {titre} tous les deux, tu me dois un date",
+   "reaction": "marché conclu, mais je choisis le bar",
+   "ouverture": "date accepté si {titre} passe dans le bar",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "artiste_rare.entendre.00",
+   "famille": "artiste_rare",
+   "slots": [
+    "artiste"
+   ],
+   "section": "entendre",
+   "forme": "comparatif",
+   "card": "t'écoutes {artiste} aussi ? c'est un signe",
+   "reaction": "un signe clair, je prends",
+   "ouverture": "{artiste} c'est mon secret, tu l'as découvert comment ?",
+   "surprise": 3,
+   "prior": 0.52,
+   "note": 9
+  },
+  {
+   "id": "artiste_rare.entendre.02",
+   "famille": "artiste_rare",
+   "slots": [
+    "artiste"
+   ],
+   "section": "entendre",
+   "forme": "aveu",
+   "card": "tu connais {artiste} ? j'y croyais plus",
+   "reaction": "je connais, et pas qu'un peu",
+   "ouverture": "{artiste} c'est ma pépite, ton son préféré c'est lequel ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "artiste_rare.entendre.03",
+   "famille": "artiste_rare",
+   "slots": [
+    "artiste"
+   ],
+   "section": "entendre",
+   "forme": "conditionnel",
+   "card": "t'écoutes {artiste} ? on se comprend déjà",
+   "reaction": "on se comprend très bien alors",
+   "ouverture": "je connais {artiste} par cœur, teste-moi sur un titre ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "artiste_rare.entendre.05",
+   "famille": "artiste_rare",
+   "slots": [
+    "artiste"
+   ],
+   "section": "entendre",
+   "forme": "classement",
+   "card": "t'écoutes {artiste} ? petit club, validé",
+   "reaction": "club très fermé, bienvenue",
+   "ouverture": "les fans de {artiste} ont du goût, tu valides ?",
+   "surprise": 3,
+   "prior": 0.11,
+   "note": 7
+  },
+  {
+   "id": "artiste_rare.entendre.06",
+   "famille": "artiste_rare",
+   "slots": [
+    "artiste"
+   ],
+   "section": "entendre",
+   "forme": "ultimatum",
+   "card": "t'écoutes {artiste} donc tu me dois une reco",
+   "reaction": "marché conclu, j'en ai une parfaite",
+   "ouverture": "j'ai une reco pour fan de {artiste}, chaud ?",
+   "surprise": 4,
+   "prior": 0.44,
+   "note": 8
+  },
+  {
+   "id": "artiste_rare.entendre.07",
+   "famille": "artiste_rare",
+   "slots": [
+    "artiste"
+   ],
+   "section": "entendre",
+   "forme": "aveu",
+   "card": "j'en parlais à personne, t'écoutes {artiste} vraiment ?",
+   "reaction": "vraiment, et depuis longtemps",
+   "ouverture": "{artiste} j'en parle à tout le monde, ça te gêne ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "plus_fan.moi.embrouille.00",
+   "famille": "plus_fan.moi",
+   "slots": [
+    "artiste"
+   ],
+   "section": "embrouille",
+   "forme": "comparatif",
+   "card": "le vrai fan de {artiste} c'est moi",
+   "reaction": "être fan c'est pas une question de quantité, je conteste",
+   "ouverture": "ok alors c'est quoi ton titre préféré de {artiste} ?",
+   "surprise": 0,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "epoque.embrouille.00",
+   "famille": "epoque",
+   "slots": [
+    "annee_moi",
+    "annee_toi",
+    "artiste"
+   ],
+   "section": "embrouille",
+   "forme": "comparatif",
+   "card": "{artiste} de {annee_moi} >>> {artiste} de {annee_toi}",
+   "reaction": "faux, la vraie période c'est la mienne",
+   "ouverture": "{artiste} de {annee_toi} gagne, je te fais une playlist preuve",
+   "surprise": 2,
+   "prior": 0.27,
+   "note": 8
+  },
+  {
+   "id": "meme_son.embrouille.00",
+   "famille": "meme_son",
+   "slots": [
+    "playlist_moi",
+    "playlist_toi",
+    "titre"
+   ],
+   "section": "embrouille",
+   "forme": "comparatif",
+   "card": "{titre} se vit dans {playlist_moi}",
+   "reaction": "non, {playlist_toi} lui va mieux et tu le sais",
+   "ouverture": "{titre} brille dans {playlist_toi}, tu veux vraiment perdre ?",
+   "surprise": 2,
+   "prior": -0.76,
+   "note": 6
+  },
+  {
+   "id": "meme_son.embrouille.01",
+   "famille": "meme_son",
+   "slots": [
+    "playlist_moi",
+    "playlist_toi",
+    "titre"
+   ],
+   "section": "embrouille",
+   "forme": "defi",
+   "card": "red flag, {titre} dans {playlist_toi}",
+   "reaction": "red flag assumé, ma playlist est parfaite",
+   "ouverture": "{playlist_toi} reste, j'attends ta meilleure défense de {playlist_moi}",
+   "surprise": 3,
+   "prior": -2.5,
+   "note": 6
+  },
+  {
+   "id": "meme_son.embrouille.04",
+   "famille": "meme_son",
+   "slots": [
+    "playlist_moi",
+    "playlist_toi",
+    "titre"
+   ],
+   "section": "embrouille",
+   "forme": "classement",
+   "card": "{titre} dans {playlist_toi} ? sa place c'est {playlist_moi}",
+   "reaction": "{playlist_toi} évidemment, viens débattre",
+   "ouverture": "{titre} dans {playlist_toi} c'est logique, t'as quoi contre ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "meme_son.embrouille.06",
+   "famille": "meme_son",
+   "slots": [
+    "artiste",
+    "playlist_toi",
+    "titre"
+   ],
+   "section": "embrouille",
+   "forme": "hyperbole",
+   "card": "{titre} dans {playlist_toi} ? crime contre {artiste}",
+   "reaction": "crime parfait, aucun regret",
+   "ouverture": "{artiste} approuverait {playlist_toi}, prouve le contraire",
+   "surprise": 4,
+   "prior": -0.81,
+   "note": 8
+  },
+  {
+   "id": "meme_son.take.09",
+   "famille": "meme_son",
+   "slots": [
+    "playlist_toi",
+    "titre"
+   ],
+   "section": "take",
+   "forme": "defi",
+   "card": "{titre} dans {playlist_toi}, mid",
+   "reaction": "mid ? je fais appel",
+   "ouverture": "{titre} dans {playlist_toi} c'est du génie, explique-toi ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "meme_son.take.10",
+   "famille": "meme_son",
+   "slots": [
+    "playlist_moi",
+    "playlist_toi",
+    "titre"
+   ],
+   "section": "take",
+   "forme": "defi",
+   "card": "{titre} hors {playlist_moi} ? change mon avis",
+   "reaction": "défi accepté, j'ai des arguments",
+   "ouverture": "{titre} vit très bien dans {playlist_toi}, je commence ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "meme_son.take.15",
+   "famille": "meme_son",
+   "slots": [
+    "playlist_toi",
+    "titre"
+   ],
+   "section": "take",
+   "forme": "ultimatum",
+   "card": "qui écoute {titre} dans {playlist_toi} ?",
+   "reaction": "moi, et je recommence ce soir",
+   "ouverture": "{titre} dans {playlist_toi} ça marche, tu veux tester ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "team_album.embrouille.00",
+   "famille": "team_album",
+   "slots": [
+    "album_moi",
+    "album_toi"
+   ],
+   "section": "embrouille",
+   "forme": "comparatif",
+   "card": "{album_moi} >>> {album_toi}",
+   "reaction": "{album_toi} gagne et je peux le prouver",
+   "ouverture": "{album_toi} écrase tout, t'as un argument ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 10
+  },
+  {
+   "id": "team_album.embrouille.01",
+   "famille": "team_album",
+   "slots": [
+    "album_moi",
+    "album_toi"
+   ],
+   "section": "embrouille",
+   "forme": "defi",
+   "card": "team {album_moi}, tu changes de camp ?",
+   "reaction": "jamais, je reste fidèle à {album_toi}",
+   "ouverture": "je lâche pas {album_toi}, tu tentes quoi ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "team_album.embrouille.02",
+   "famille": "team_album",
+   "slots": [
+    "album_moi",
+    "album_toi",
+    "artiste"
+   ],
+   "section": "embrouille",
+   "forme": "hyperbole",
+   "card": "{artiste} c'est {album_moi}, le reste c'est du bonus",
+   "reaction": "le bonus c'est {album_toi} et c'est le meilleur",
+   "ouverture": "{album_toi} c'est le cœur de {artiste}, avoue",
+   "surprise": 3,
+   "prior": 0.15,
+   "note": 7
+  },
+  {
+   "id": "team_album.embrouille.03",
+   "famille": "team_album",
+   "slots": [
+    "album_toi"
+   ],
+   "section": "embrouille",
+   "forme": "conditionnel",
+   "card": "si tu défends {album_toi} on se dispute direct",
+   "reaction": "prépare-toi alors, je défends {album_toi} à fond",
+   "ouverture": "je défends {album_toi} jusqu'au bout, on commence ?",
+   "surprise": 3,
+   "prior": -0.04,
+   "note": 6
+  },
+  {
+   "id": "team_album.embrouille.04",
+   "famille": "team_album",
+   "slots": [
+    "album_moi",
+    "album_toi",
+    "artiste"
+   ],
+   "section": "embrouille",
+   "forme": "ultimatum",
+   "card": "{album_moi} ou rien quand je lance {artiste}",
+   "reaction": "rien alors, je mets {album_toi}",
+   "ouverture": "{album_toi} en boucle chez moi, tu tiens combien ?",
+   "surprise": 3,
+   "prior": -0.7,
+   "note": 6
+  },
+  {
+   "id": "team_album.embrouille.05",
+   "famille": "team_album",
+   "slots": [
+    "album_toi"
+   ],
+   "section": "embrouille",
+   "forme": "aveu",
+   "card": "j'avoue {album_toi} je l'ai jamais compris",
+   "reaction": "je t'explique {album_toi} en cinq minutes chrono",
+   "ouverture": "{album_toi} ça s'explique, cours particulier gratuit ?",
+   "surprise": 4,
+   "prior": -1.27,
+   "note": 8
+  },
+  {
+   "id": "team_album.take.08",
+   "famille": "team_album",
+   "slots": [
+    "album_toi"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "{album_toi} est surcoté",
+   "reaction": "surcoté ? {album_toi} est parfait",
+   "ouverture": "{album_toi} est parfait, cite un seul défaut",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 10
+  },
+  {
+   "id": "team_album.take.10",
+   "famille": "team_album",
+   "slots": [
+    "album_toi"
+   ],
+   "section": "take",
+   "forme": "aveu",
+   "card": "{album_toi} c'est mid",
+   "reaction": "mid ? tu viens de perdre des points",
+   "ouverture": "{album_toi} mid ? j'attends tes excuses",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 10
+  },
+  {
+   "id": "team_album.take.11",
+   "famille": "team_album",
+   "slots": [
+    "album_moi",
+    "album_toi"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "{album_moi} c'est la base, discute pas",
+   "reaction": "je discute quand même, {album_toi} d'abord",
+   "ouverture": "la base c'est {album_toi}, tu révises ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "team_album.take.12",
+   "famille": "team_album",
+   "slots": [
+    "album_toi"
+   ],
+   "section": "take",
+   "forme": "conditionnel",
+   "card": "si tu lances {album_toi} je quitte la soirée",
+   "reaction": "je le lance dès que t'arrives alors",
+   "ouverture": "{album_toi} en ouverture de soirée, tu restes ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 9
+  },
+  {
+   "id": "team_album.take.13",
+   "famille": "team_album",
+   "slots": [
+    "album_moi",
+    "album_toi"
+   ],
+   "section": "take",
+   "forme": "ultimatum",
+   "card": "{album_moi} ou on arrête là",
+   "reaction": "on arrête rien, je te convertis à {album_toi}",
+   "ouverture": "{album_toi} va te convertir, laisse-moi une écoute",
+   "surprise": 4,
+   "prior": -0.19,
+   "note": 6
+  },
+  {
+   "id": "team_album.take.14",
+   "famille": "team_album",
+   "slots": [
+    "album_moi",
+    "album_toi"
+   ],
+   "section": "take",
+   "forme": "defi",
+   "card": "prouve-moi que {album_toi} vaut {album_moi}",
+   "reaction": "défi accepté, une écoute et c'est plié",
+   "ouverture": "{album_toi} vaut largement mieux, une écoute ensemble ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "moment.moi.reve.00",
+   "famille": "moment.moi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "qu'on partage un écouteur {moment} sans dire un mot",
+   "reaction": "je garde l'écouteur gauche, c'est non négociable",
+   "ouverture": "un écouteur {moment} ok, mais c'est moi qui choisis",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "moment.moi.reve.01",
+   "famille": "moment.moi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "que quelqu'un me prépare une playlist rien que pour {moment}",
+   "reaction": "je peux postuler pour le poste ?",
+   "ouverture": "ta playlist {moment} je m'en occupe, prépare-toi",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "moment.moi.reve.02",
+   "famille": "moment.moi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "hyperbole",
+   "card": "danser dans la cuisine {moment} et me faire surprendre",
+   "reaction": "je frappe avant d'entrer ou pas ?",
+   "ouverture": "danser {moment} c'est mon truc aussi, battle ?",
+   "surprise": 4,
+   "prior": -2.5,
+   "note": 8
+  },
+  {
+   "id": "moment.moi.reve.03",
+   "famille": "moment.moi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "qu'on me pique un écouteur {moment} et qu'on reste écouter",
+   "reaction": "coupable de vol d'écouteur, j'avoue tout",
+   "ouverture": "je pique ton écouteur {moment}, tu portes plainte ?",
+   "surprise": 4,
+   "prior": -0.09,
+   "note": 7
+  },
+  {
+   "id": "moment.moi.reve.04",
+   "famille": "moment.moi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "croiser quelqu'un qui fredonne mon son {moment}, c'est un signe",
+   "reaction": "je fredonne déjà, à toi de deviner quoi",
+   "ouverture": "je fredonne faux {moment}, c'est rédhibitoire ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "moment.moi.reve.05",
+   "famille": "moment.moi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "comparatif",
+   "card": "qu'on lance la même playlist {moment} sans se le dire",
+   "reaction": "je lance la mienne, on compare après",
+   "ouverture": "même playlist {moment}, mais c'est moi qui appuie sur play",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "moment.moi.reve.06",
+   "famille": "moment.moi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "defi",
+   "card": "qu'on se dispute l'enceinte {moment} et que je gagne",
+   "reaction": "tu gagneras pas, je préviens",
+   "ouverture": "l'enceinte {moment} est à moi, prépare tes arguments",
+   "surprise": 4,
+   "prior": -1.67,
+   "note": 8
+  },
+  {
+   "id": "moment.moi.reve.07",
+   "famille": "moment.moi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "hyperbole",
+   "card": "un dj perso juste pour {moment}, je dis ça je dis rien",
+   "reaction": "je mixe gratuit pour toi",
+   "ouverture": "dj pour {moment} dispo, mon tarif c'est un verre",
+   "surprise": 5,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "moment.moi.take.08",
+   "famille": "moment.moi",
+   "slots": [
+    "moment"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "{moment} >>> tout le reste",
+   "reaction": "je suis pas d'accord mais je t'écoute",
+   "ouverture": "{moment} surcoté, j'ai mieux à te proposer",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "moment.moi.take.09",
+   "famille": "moment.moi",
+   "slots": [
+    "moment"
+   ],
+   "section": "take",
+   "forme": "defi",
+   "card": "{moment} c'est le meilleur pour écouter, change mon avis",
+   "reaction": "challenge accepté, prépare-toi",
+   "ouverture": "{moment} le meilleur ? j'ai trois arguments contre",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "moment.moi.take.14",
+   "famille": "moment.moi",
+   "slots": [
+    "moment",
+    "pct_toi"
+   ],
+   "section": "take",
+   "forme": "comparatif",
+   "card": "ton {pct_toi} % {moment}, faut qu'on en parle",
+   "reaction": "je plaide coupable",
+   "ouverture": "mon {pct_toi} % {moment}, je l'assume totalement",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "moment.toi.reve.00",
+   "famille": "moment.toi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "qu'on me laisse tranquille avec mes écouteurs {moment}",
+   "reaction": "je te laisse tranquille mais je garde un écouteur",
+   "ouverture": "{moment} c'est sacré alors, tu mets quoi ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "moment.toi.reve.01",
+   "famille": "moment.toi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "partager un écouteur avec quelqu'un {moment} sans parler",
+   "reaction": "je sais me taire, promis",
+   "ouverture": "un écouteur {moment} ok, mais c'est moi qui choisis",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "moment.toi.reve.02",
+   "famille": "moment.toi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "que quelqu'un me fasse une playlist rien que pour {moment}",
+   "reaction": "donne-moi trois artistes et je m'en occupe",
+   "ouverture": "ta playlist {moment} je la commence par quoi ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "moment.toi.reve.04",
+   "famille": "moment.toi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "un trajet {moment} où chaque son tombe pile",
+   "reaction": "je veux être dans ce trajet",
+   "ouverture": "trajet {moment} ok, je fais la playlist, tu conduis ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "moment.toi.reve.05",
+   "famille": "moment.toi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "danser dans ma cuisine {moment} et que personne le sache",
+   "reaction": "trop tard je sais tout maintenant",
+   "ouverture": "cuisine {moment} validée, mais je ramène la musique",
+   "surprise": 4,
+   "prior": -0.18,
+   "note": 9
+  },
+  {
+   "id": "moment.toi.reve.06",
+   "famille": "moment.toi",
+   "slots": [
+    "moment"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "que quelqu'un me rejoigne {moment} juste pour écouter",
+   "reaction": "juste pour écouter, évidemment",
+   "ouverture": "je te rejoins {moment}, mais j'amène mon son",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "tard_écoutes.reve.00",
+   "famille": "tard_écoutes",
+   "slots": [
+    "heure",
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "qu'on me grille en train d'écouter {titre} à {heure}",
+   "reaction": "je veux la vraie réponse, pas la version polie",
+   "ouverture": "{titre} à {heure}, je veux l'histoire derrière",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "tard_likes.reve.00",
+   "famille": "tard_likes",
+   "slots": [
+    "heure",
+    "jour",
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "que quelqu'un me chante {titre} à {heure} un {jour}",
+   "reaction": "je chante faux mais je connais {titre} par cœur",
+   "ouverture": "je chante {titre} faux, t'acceptes quand même ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "tard_likes.reve.01",
+   "famille": "tard_likes",
+   "slots": [
+    "heure",
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "danser sur {titre} dans une cuisine à {heure}",
+   "reaction": "je ramène les pâtes, tu gères le son",
+   "ouverture": "{titre} en cuisine, je danse mieux que toi",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "tard_likes.reve.02",
+   "famille": "tard_likes",
+   "slots": [
+    "heure",
+    "jour",
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "hyperbole",
+   "card": "un {jour} à {heure}, tomber sur quelqu'un qui connaît {titre}",
+   "reaction": "je connais {titre}, c'est un signe ?",
+   "ouverture": "je connais {titre}, je passe l'audition ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "tard_likes.reve.03",
+   "famille": "tard_likes",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "partager un écouteur sur {titre} dans le dernier métro",
+   "reaction": "je prends l'écouteur gauche et je rate mon arrêt",
+   "ouverture": "{titre} dans le métro, je garde l'écouteur droit",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "tard_likes.reve.04",
+   "famille": "tard_likes",
+   "slots": [
+    "artiste",
+    "heure"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "un slow sur {artiste} à {heure} dans une laverie",
+   "reaction": "je ramène ma lessive, on attend l'essorage",
+   "ouverture": "slow sur {artiste} en laverie, je fournis la lessive",
+   "surprise": 5,
+   "prior": -2.26,
+   "note": 8
+  },
+  {
+   "id": "tard_likes.reve.05",
+   "famille": "tard_likes",
+   "slots": [
+    "heure",
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "qu'on m'envoie {titre} à {heure} sans rien dire",
+   "reaction": "je te l'envoie à {heure} pile et je dis rien",
+   "ouverture": "je t'envoie {titre} à {heure}, tu réponds quoi ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 9
+  },
+  {
+   "id": "tard_likes.reve.06",
+   "famille": "tard_likes",
+   "slots": [
+    "artiste",
+    "heure"
+   ],
+   "section": "reve",
+   "forme": "hyperbole",
+   "card": "rouler à {heure} avec {artiste} en boucle",
+   "reaction": "je conduis, tu tiens la playlist",
+   "ouverture": "{artiste} en boucle ok, mais je choisis la route",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "tard_likes.reve.07",
+   "famille": "tard_likes",
+   "slots": [
+    "heure",
+    "jour",
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "revivre ce {jour} à {heure} mais à deux sur {titre}",
+   "reaction": "je suis libre le {jour} prochain",
+   "ouverture": "{titre} à deux le {jour}, je réserve la date",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "reecoute.toi.reve.03",
+   "famille": "reecoute.toi",
+   "slots": [
+    "ratio_bas",
+    "ratio_haut"
+   ],
+   "section": "reve",
+   "forme": "defi",
+   "card": "voler ton casque pour comprendre tes {ratio_haut} écoutes par titre",
+   "reaction": "tu peux l'emprunter mais tu rends le casque",
+   "ouverture": "mon casque contre tes {ratio_bas} écoutes, deal ou pas ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "reecoute.toi.reve.07",
+   "famille": "reecoute.toi",
+   "slots": [
+    "ratio_bas"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "que tu m'apprennes à aimer un titre plus de {ratio_bas} fois",
+   "reaction": "première leçon gratuite, la deuxième se négocie",
+   "ouverture": "plus de {ratio_bas} fois c'est facile, je donne des cours",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "reecoute.toi.take.08",
+   "famille": "reecoute.toi",
+   "slots": [
+    "ratio_bas",
+    "ratio_haut"
+   ],
+   "section": "take",
+   "forme": "comparatif",
+   "card": "{ratio_bas} écoutes par titre >>> {ratio_haut}",
+   "reaction": "faux, la boucle c'est de l'amour",
+   "ouverture": "{ratio_haut} >>> {ratio_bas}, je défends la boucle jusqu'au bout",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "reecoute.toi.take.09",
+   "famille": "reecoute.toi",
+   "slots": [
+    "ratio_haut"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "réécouter {ratio_haut} fois le même son c'est un red flag",
+   "reaction": "alors je suis un drapeau rouge géant",
+   "ouverture": "{ratio_haut} fois c'est de la fidélité, tu confonds tout",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "reecoute.toi.take.10",
+   "famille": "reecoute.toi",
+   "slots": [
+    "ratio_bas"
+   ],
+   "section": "take",
+   "forme": "classement",
+   "card": "{ratio_bas} écoutes et je passe à autre chose, c'est la base",
+   "reaction": "tu passes à côté de tout avec ça",
+   "ouverture": "{ratio_bas} écoutes c'est un aperçu, pas une vraie écoute",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "reecoute.toi.take.11",
+   "famille": "reecoute.toi",
+   "slots": [
+    "ratio_haut"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "à {ratio_haut} écoutes un son devient mid",
+   "reaction": "non il devient culte, nuance",
+   "ouverture": "à {ratio_haut} écoutes un son devient culte, prouve le contraire",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "reecoute.toi.take.12",
+   "famille": "reecoute.toi",
+   "slots": [
+    "ratio_bas"
+   ],
+   "section": "take",
+   "forme": "defi",
+   "card": "après {ratio_bas} écoutes un son a tout dit, change mon avis",
+   "reaction": "donne-moi un son et je te prouve l'inverse",
+   "ouverture": "après {ratio_bas} écoutes tu rates le meilleur, je te montre ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "reecoute.toi.take.14",
+   "famille": "reecoute.toi",
+   "slots": [
+    "ratio_haut"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "personne n'a besoin de {ratio_haut} écoutes pour aimer un son",
+   "reaction": "moi si et j'assume complètement",
+   "ouverture": "il me faut {ratio_haut} écoutes en moyenne, c'est ça l'amour",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "playlist.reve.00",
+   "famille": "playlist",
+   "slots": [
+    "playlist"
+   ],
+   "section": "reve",
+   "forme": "hyperbole",
+   "card": "que ma playlist {playlist} passe en soirée, zéro skip",
+   "reaction": "je promets de pas toucher au téléphone",
+   "ouverture": "{playlist} en soirée ok mais je mets un son, deal ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "playlist.reve.01",
+   "famille": "playlist",
+   "slots": [
+    "playlist"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "un train de nuit et {playlist} dans les oreilles",
+   "reaction": "je prends la couchette du haut",
+   "ouverture": "{playlist} dans un train de nuit, on part quand ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "playlist.reve.02",
+   "famille": "playlist",
+   "slots": [
+    "playlist"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "qu'un serveur me demande le lien de ma playlist {playlist}",
+   "reaction": "je serais ce serveur sans hésiter",
+   "ouverture": "je demande le lien de {playlist} avant le serveur, ça compte ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "playlist.reve.03",
+   "famille": "playlist",
+   "slots": [
+    "playlist"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "faire la vaisselle à deux sur {playlist}",
+   "reaction": "je lave, tu gères le son",
+   "ouverture": "vaisselle sur {playlist} validé mais je fais que sécher, ok ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "playlist.reve.04",
+   "famille": "playlist",
+   "slots": [
+    "playlist"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "que mon date ajoute un son à {playlist}",
+   "reaction": "j'ai déjà le son parfait en tête",
+   "ouverture": "j'ai un son pour {playlist}, tu me laisses l'ajouter ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "playlist.reve.05",
+   "famille": "playlist",
+   "slots": [
+    "playlist"
+   ],
+   "section": "reve",
+   "forme": "hyperbole",
+   "card": "un road trip avec {playlist} en boucle",
+   "reaction": "je conduis si tu gères la playlist",
+   "ouverture": "{playlist} en boucle c'est risqué, on tient combien d'heures ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "playlist.reve.07",
+   "famille": "playlist",
+   "slots": [
+    "playlist"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "un dimanche matin, un café et {playlist} en fond",
+   "reaction": "je ramène les croissants, c'est un signe",
+   "ouverture": "un café sur {playlist}, je viens quand ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "playlist.take.09",
+   "famille": "playlist",
+   "slots": [
+    "n",
+    "playlist"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "{n} titres dans {playlist}, zéro à skip",
+   "reaction": "je vais trouver le titre à skip",
+   "ouverture": "zéro skip sur {n} titres, je vais vérifier ça moi-même",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "playlist.take.10",
+   "famille": "playlist",
+   "slots": [
+    "playlist"
+   ],
+   "section": "take",
+   "forme": "classement",
+   "card": "ma playlist {playlist} c'est la base",
+   "reaction": "je veux juger cette base moi-même",
+   "ouverture": "la base selon qui ? envoie le lien que je juge",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "playlist.take.11",
+   "famille": "playlist",
+   "slots": [
+    "playlist"
+   ],
+   "section": "take",
+   "forme": "defi",
+   "card": "aucune playlist bat {playlist}, change mon avis",
+   "reaction": "j'ai une playlist qui va te faire changer d'avis",
+   "ouverture": "ma playlist bat {playlist} sans forcer, on compare ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "playlist.take.12",
+   "famille": "playlist",
+   "slots": [
+    "playlist"
+   ],
+   "section": "take",
+   "forme": "ultimatum",
+   "card": "red flag si tu skip un son de {playlist}",
+   "reaction": "je skip jamais rien, enfin presque",
+   "ouverture": "et si je skip le premier son, c'est fini entre nous ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "playlist.take.13",
+   "famille": "playlist",
+   "slots": [
+    "playlist"
+   ],
+   "section": "take",
+   "forme": "comparatif",
+   "card": "{playlist} >>> n'importe quelle radio",
+   "reaction": "je zappe la radio et j'écoute ça direct",
+   "ouverture": "{playlist} contre ma radio préférée, la radio gagne, on parie ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "playlist.take.14",
+   "famille": "playlist",
+   "slots": [
+    "n",
+    "playlist"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "{n} titres et pas un mid dans {playlist}",
+   "reaction": "je trouverai le titre faible, compte sur moi",
+   "ouverture": "il y a forcément un titre faible dans {playlist}, lequel ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "epoque_globale.toi.reve.00",
+   "famille": "epoque_globale.toi",
+   "slots": [
+    "annee_moi",
+    "annee_toi"
+   ],
+   "section": "reve",
+   "forme": "defi",
+   "card": "qu'on fasse un blind test {annee_moi} contre {annee_toi} et que je gagne",
+   "reaction": "tu vas perdre, mon {annee_toi} est imbattable",
+   "ouverture": "{annee_toi} gagne le blind test, tu choisis l'heure ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "epoque_globale.toi.reve.05",
+   "famille": "epoque_globale.toi",
+   "slots": [
+    "annee_moi",
+    "annee_toi"
+   ],
+   "section": "reve",
+   "forme": "ultimatum",
+   "card": "qu'on échange nos aux, mon {annee_moi} contre ton {annee_toi}",
+   "reaction": "deal, mais tu tiens au moins trois sons",
+   "ouverture": "échange d'aux validé, mon {annee_toi} va te convertir",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "epoque_globale.toi.reve.06",
+   "famille": "epoque_globale.toi",
+   "slots": [
+    "annee_moi",
+    "annee_toi"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "trouver un vinyle de {annee_moi} en brocante un dimanche matin",
+   "reaction": "je viens, je cherche ceux de {annee_toi}",
+   "ouverture": "brocante dimanche, je te trouve mieux que {annee_moi}",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "epoque_globale.toi.reve.07",
+   "famille": "epoque_globale.toi",
+   "slots": [
+    "annee_moi",
+    "annee_toi"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "un karaoké où je t'impose mes sons de {annee_moi}",
+   "reaction": "j'arrive avec du {annee_toi}, tu vas souffrir",
+   "ouverture": "karaoké ce soir, mon {annee_toi} prend le premier micro",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "epoque_globale.toi.take.08",
+   "famille": "epoque_globale.toi",
+   "slots": [
+    "annee_moi",
+    "annee_toi"
+   ],
+   "section": "take",
+   "forme": "comparatif",
+   "card": "{annee_moi} >>> {annee_toi}",
+   "reaction": "faux, {annee_toi} gagne et tu le sais",
+   "ouverture": "{annee_toi} écrase {annee_moi}, t'as un argument ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 9
+  },
+  {
+   "id": "epoque_globale.toi.take.10",
+   "famille": "epoque_globale.toi",
+   "slots": [
+    "annee_toi"
+   ],
+   "section": "take",
+   "forme": "defi",
+   "card": "ton {annee_toi} est mid, change mon avis",
+   "reaction": "challenge accepté, prépare tes oreilles",
+   "ouverture": "{annee_toi} mid ? un son et tu retires ça",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 9
+  },
+  {
+   "id": "epoque_globale.toi.take.11",
+   "famille": "epoque_globale.toi",
+   "slots": [
+    "annee_moi",
+    "annee_toi"
+   ],
+   "section": "take",
+   "forme": "aveu",
+   "card": "{annee_toi} surcoté, mon {annee_moi} a fait mieux",
+   "reaction": "tu dis surtout n'importe quoi",
+   "ouverture": "{annee_toi} surcoté c'est criminel, j'attends tes excuses",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "epoque_globale.toi.take.12",
+   "famille": "epoque_globale.toi",
+   "slots": [
+    "annee_moi",
+    "annee_toi"
+   ],
+   "section": "take",
+   "forme": "comparatif",
+   "card": "mon {annee_moi} vieillit mieux que ton {annee_toi}",
+   "reaction": "on en reparle dans dix ans",
+   "ouverture": "{annee_toi} vieillit très bien, on parie un verre ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 9
+  },
+  {
+   "id": "epoque_globale.toi.take.14",
+   "famille": "epoque_globale.toi",
+   "slots": [
+    "annee_moi",
+    "annee_toi"
+   ],
+   "section": "take",
+   "forme": "ultimatum",
+   "card": "le meilleur son de {annee_toi} perd contre mon {annee_moi}",
+   "reaction": "envoie ton meilleur, j'ai déjà le mien",
+   "ouverture": "mon son de {annee_toi} gagne, on fait un duel ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "epoque_globale.toi.take.15",
+   "famille": "epoque_globale.toi",
+   "slots": [
+    "annee_toi"
+   ],
+   "section": "take",
+   "forme": "defi",
+   "card": "askip {annee_toi} était une grande année, j'attends les preuves",
+   "reaction": "les preuves arrivent en playlist",
+   "ouverture": "{annee_toi} grande année c'est un fait, je t'envoie tout",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "banni.reve.00",
+   "famille": "banni",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "une soirée entière sans que personne mette {titre}",
+   "reaction": "je promets de pas le mettre, enfin pas tout de suite",
+   "ouverture": "je lance {titre} au premier date, prépare-toi",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "banni.reve.02",
+   "famille": "banni",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "hyperbole",
+   "card": "un DJ qui coupe {titre} dès l'intro",
+   "reaction": "je lui redemande en douce, je dis ça je dis rien",
+   "ouverture": "je réclame {titre} au DJ, tu danses avec moi ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "banni.reve.03",
+   "famille": "banni",
+   "slots": [
+    "artiste",
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "defi",
+   "card": "écouter tout {artiste} en shuffle et jamais tomber sur {titre}",
+   "reaction": "le shuffle te trahira, je dis ça je dis rien",
+   "ouverture": "le shuffle tombera sur {titre}, je parie un café",
+   "surprise": 4,
+   "prior": -1.45,
+   "note": 6
+  },
+  {
+   "id": "banni.reve.05",
+   "famille": "banni",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "ultimatum",
+   "card": "un karaoké où je cache {titre} du catalogue",
+   "reaction": "je le retrouverai quand même, je préviens",
+   "ouverture": "je chante {titre} au karaoké, tu fuis ?",
+   "surprise": 4,
+   "prior": -2.5,
+   "note": 6
+  },
+  {
+   "id": "banni.take.08",
+   "famille": "banni",
+   "slots": [
+    "artiste",
+    "titre"
+   ],
+   "section": "take",
+   "forme": "classement",
+   "card": "{titre} est mid, {artiste} mérite mieux",
+   "reaction": "mid ? tu viens de perdre des points",
+   "ouverture": "pour moi {titre} est le meilleur de {artiste}",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "banni.take.09",
+   "famille": "banni",
+   "slots": [
+    "artiste",
+    "titre"
+   ],
+   "section": "take",
+   "forme": "aveu",
+   "card": "{titre} skip à vie, même si t'écoutes {artiste}",
+   "reaction": "skip {titre} c'est grave, on doit parler",
+   "ouverture": "skip {titre} c'est un crime, défends-toi",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "banni.take.10",
+   "famille": "banni",
+   "slots": [
+    "artiste",
+    "titre"
+   ],
+   "section": "take",
+   "forme": "comparatif",
+   "card": "{titre} c'est le skip le plus facile de ma vie",
+   "reaction": "donc tu rates un classique, dommage",
+   "ouverture": "{titre} est la base de {artiste}, révise",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "banni.take.11",
+   "famille": "banni",
+   "slots": [
+    "artiste",
+    "titre"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "{titre} en reco ? zappé direct",
+   "reaction": "zappé ? c'est {titre} quand même",
+   "ouverture": "zapper {titre} c'est zapper {artiste}, réfléchis bien",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "banni.take.12",
+   "famille": "banni",
+   "slots": [
+    "titre"
+   ],
+   "section": "take",
+   "forme": "conditionnel",
+   "card": "red flag si {titre} est ton son préféré",
+   "reaction": "attention je suis peut-être un red flag alors",
+   "ouverture": "et si {titre} était mon préféré, tu fuis ?",
+   "surprise": 4,
+   "prior": -1.1,
+   "note": 7
+  },
+  {
+   "id": "banni.take.13",
+   "famille": "banni",
+   "slots": [
+    "titre"
+   ],
+   "section": "take",
+   "forme": "aveu",
+   "card": "askip {titre} est culte, moi j'entends rien",
+   "reaction": "c'est culte, réécoute avec moi",
+   "ouverture": "{titre} est culte, je te le réexplique en vrai",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "banni.take.14",
+   "famille": "banni",
+   "slots": [
+    "titre"
+   ],
+   "section": "take",
+   "forme": "defi",
+   "card": "{titre} chez moi ? jamais, change mon avis",
+   "reaction": "défi accepté, prépare tes écouteurs",
+   "ouverture": "je te convertis à {titre} en une écoute",
+   "surprise": 4,
+   "prior": -1.64,
+   "note": 7
+  },
+  {
+   "id": "banni.take.15",
+   "famille": "banni",
+   "slots": [
+    "artiste",
+    "titre"
+   ],
+   "section": "take",
+   "forme": "ultimatum",
+   "card": "{artiste} je respecte, {titre} jamais",
+   "reaction": "on est d'accord sur {artiste}, c'est déjà ça",
+   "ouverture": "{artiste} sans {titre} c'est incomplet, prouve le contraire",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "podcast.reve.00",
+   "famille": "podcast",
+   "slots": [
+    "podcast"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "qu'on écoute {podcast} à deux dans un train de nuit",
+   "reaction": "train de nuit validé, je ramène les écouteurs",
+   "ouverture": "{podcast} en train de nuit ok, mais je choisis l'épisode",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "podcast.reve.01",
+   "famille": "podcast",
+   "slots": [
+    "podcast"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "croiser quelqu'un qui cite {podcast} à une soirée",
+   "reaction": "je peux devenir cette personne, c'est un signe",
+   "ouverture": "tu cites quoi de {podcast} en soirée ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "podcast.reve.02",
+   "famille": "podcast",
+   "slots": [
+    "podcast"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "un dimanche pluvieux, {podcast} et des crêpes",
+   "reaction": "je fais les crêpes si tu lances l'épisode",
+   "ouverture": "{podcast} et crêpes au sucre, ça te va ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "podcast.reve.04",
+   "famille": "podcast",
+   "slots": [
+    "podcast"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "débriefer {podcast} en faisant les courses ensemble",
+   "reaction": "je pousse le caddie, tu fais le résumé",
+   "ouverture": "débrief au rayon pâtes ok, tu me fais écouter avant ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "podcast.reve.05",
+   "famille": "podcast",
+   "slots": [
+    "podcast"
+   ],
+   "section": "reve",
+   "forme": "hyperbole",
+   "card": "qu'un chauffeur de taxi mette {podcast} sans que je demande",
+   "reaction": "ce chauffeur mérite cinq étoiles et un pourboire",
+   "ouverture": "un taxi avec {podcast}, je veux être dans la voiture",
+   "surprise": 5,
+   "prior": -2.46,
+   "note": 8
+  },
+  {
+   "id": "podcast.reve.06",
+   "famille": "podcast",
+   "slots": [
+    "podcast"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "m'endormir sur {podcast} dans un hamac",
+   "reaction": "je veux le hamac d'à côté",
+   "ouverture": "t'endormir sur {podcast} ? fais-moi écouter, je juge",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "vieux.reve.00",
+   "famille": "vieux",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "qu'on me fasse un slow sur {titre} à un mariage",
+   "reaction": "je réserve la première danse, prépare tes pas",
+   "ouverture": "slow sur {titre} validé, mais c'est moi qui guide ok ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "vieux.reve.01",
+   "famille": "vieux",
+   "slots": [
+    "artiste"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "tomber sur un vinyle de {artiste} dans une brocante",
+   "reaction": "je connais une brocante parfaite pour ça",
+   "ouverture": "on chine ensemble un dimanche, tu me montres {artiste} ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "vieux.reve.02",
+   "famille": "vieux",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "hyperbole",
+   "card": "que le taxi passe {titre} et que je chante tout",
+   "reaction": "je veux voir ça, je paie la course",
+   "ouverture": "chanter {titre} en taxi c'est un test, tu le passes ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "vieux.reve.03",
+   "famille": "vieux",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "danser sur {titre} à une soirée où personne la connaît",
+   "reaction": "je danserai avec toi, on sera deux",
+   "ouverture": "invite-moi à cette soirée, je danse sur {titre} avec toi",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "vieux.reve.04",
+   "famille": "vieux",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "defi",
+   "card": "karaoké sur {titre} et toute la salle suit",
+   "reaction": "je tiens le deuxième micro, promis",
+   "ouverture": "{titre} au karaoké, je fais les chœurs, on y va quand ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "vieux.reve.06",
+   "famille": "vieux",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "fredonner {titre} et qu'un inconnu finisse le refrain avec moi",
+   "reaction": "je suis cet inconnu, je dis ça je dis rien",
+   "ouverture": "chante le début de {titre}, je tente la suite",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "vieux.take.08",
+   "famille": "vieux",
+   "slots": [
+    "titre"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "{titre} >>> tout ce qui sort aujourd'hui",
+   "reaction": "je signe, rien n'arrive à la cheville",
+   "ouverture": "{titre} est intouchable, mais t'oublies personne de récent ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "vieux.take.10",
+   "famille": "vieux",
+   "slots": [
+    "titre"
+   ],
+   "section": "take",
+   "forme": "classement",
+   "card": "{titre} c'est la base, discute pas",
+   "reaction": "je discute pas, j'approuve",
+   "ouverture": "ok pour {titre}, mais ton deuxième c'est quoi ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "vieux.take.11",
+   "famille": "vieux",
+   "slots": [
+    "titre"
+   ],
+   "section": "take",
+   "forme": "ultimatum",
+   "card": "si t'aimes pas {titre} on peut pas s'entendre",
+   "reaction": "je l'écoute ce soir, on peut continuer alors",
+   "ouverture": "et si je découvre {titre} ce soir, ça compte ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "vieux.take.12",
+   "famille": "vieux",
+   "slots": [
+    "titre"
+   ],
+   "section": "take",
+   "forme": "defi",
+   "card": "red flag si tu connais pas {titre}",
+   "reaction": "je file l'écouter avant que tu vérifies",
+   "ouverture": "et si je connais {titre}, j'ai gagné quoi ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "catcher.reve.00",
+   "famille": "catcher",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "qu'un bar passe {titre} et que je capte direct",
+   "reaction": "le réflexe Song Catcher en plein bar, je respecte",
+   "ouverture": "si un bar passe {titre} je te préviens, deal ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "catcher.reve.01",
+   "famille": "catcher",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "hyperbole",
+   "card": "passer {titre} en soirée et qu'on me demande le nom",
+   "reaction": "tu vises le rôle de dj officieux, j'adore",
+   "ouverture": "{titre} en soirée ça passe, mais tu gères la suite ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "catcher.reve.02",
+   "famille": "catcher",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "croiser quelqu'un qui fredonne {titre} dans le métro",
+   "reaction": "et tu ferais quoi, tu fredonnes la suite ?",
+   "ouverture": "je fredonne {titre} mal exprès, tu me corriges ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "catcher.reve.03",
+   "famille": "catcher",
+   "slots": [
+    "artiste"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "un vinyle de {artiste} trouvé par hasard en brocante",
+   "reaction": "le rêve de tous les fouilleurs de bacs",
+   "ouverture": "je chine mieux que toi, vinyle de {artiste} en jeu ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "catcher.reve.04",
+   "famille": "catcher",
+   "slots": [
+    "artiste"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "que le supermarché passe {artiste} pendant mes courses",
+   "reaction": "les courses deviendraient enfin intéressantes",
+   "ouverture": "{artiste} au supermarché je danse au rayon frais, et toi ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "catcher.reve.06",
+   "famille": "catcher",
+   "slots": [
+    "titre"
+   ],
+   "section": "reve",
+   "forme": "aveu",
+   "card": "un road trip de nuit avec {titre} en boucle",
+   "reaction": "tu conduis, je gère la playlist, deal",
+   "ouverture": "{titre} en boucle ok, mais qui conduit ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "catcher.reve.07",
+   "famille": "catcher",
+   "slots": [
+    "artiste"
+   ],
+   "section": "reve",
+   "forme": "conditionnel",
+   "card": "que {artiste} joue dans le petit bar en bas de chez moi",
+   "reaction": "je veux une place au premier rang",
+   "ouverture": "concert de {artiste} au bar du coin, je viens ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "plus_fan.toi.embrouille.00",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste",
+    "n_toi"
+   ],
+   "section": "embrouille",
+   "forme": "comparatif",
+   "card": "t'as plus de titres de {artiste}, moi j'ai les meilleurs",
+   "reaction": "la quantité aussi c'est de l'amour",
+   "ouverture": "j'ai {n_toi} titres de {artiste}, cite tes meilleurs pour voir",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "plus_fan.toi.embrouille.01",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste",
+    "n_toi"
+   ],
+   "section": "embrouille",
+   "forme": "classement",
+   "card": "{n_toi} titres de {artiste} ? moi moins mais que des classiques",
+   "reaction": "tes classiques sont noyés dans mes bangers",
+   "ouverture": "cite tes classiques de {artiste}, je te dis si je les ai",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "plus_fan.toi.embrouille.02",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste"
+   ],
+   "section": "embrouille",
+   "forme": "hyperbole",
+   "card": "collectionner {artiste} c'est pas être fan",
+   "reaction": "collectionner c'est aimer, accepte ta défaite",
+   "ouverture": "collectionner {artiste} c'est de l'amour pur, tu doutes ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "plus_fan.toi.embrouille.04",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste",
+    "n_toi"
+   ],
+   "section": "embrouille",
+   "forme": "conditionnel",
+   "card": "si t'as {n_toi} titres de {artiste} y a du remplissage",
+   "reaction": "zéro remplissage, que des pépites",
+   "ouverture": "aucun son de {artiste} est du remplissage, cite-en un",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "plus_fan.toi.embrouille.05",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste",
+    "n_moi",
+    "n_toi"
+   ],
+   "section": "embrouille",
+   "forme": "comparatif",
+   "card": "{artiste} en {n_moi} titres >>> {artiste} en {n_toi}",
+   "reaction": "plus y en a plus c'est bon",
+   "ouverture": "plus de {artiste} c'est plus de bangers, tu rattrapes ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "plus_fan.toi.embrouille.07",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste"
+   ],
+   "section": "embrouille",
+   "forme": "aveu",
+   "card": "j'ai moins de {artiste} que toi mais je trie mieux",
+   "reaction": "trier c'est rater des pépites",
+   "ouverture": "je te prête mes sons de {artiste}, tu commences quand ?",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "plus_fan.toi.take.08",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste"
+   ],
+   "section": "take",
+   "forme": "classement",
+   "card": "moins de titres de {artiste}, plus d'amour",
+   "reaction": "j'ai les deux, désolé",
+   "ouverture": "j'ai plus de titres et autant d'amour, tu suis ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "plus_fan.toi.take.09",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste",
+    "n_moi"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "{n_moi} titres de {artiste} suffisent, le reste c'est mid",
+   "reaction": "le reste c'est le meilleur, t'as raté ça",
+   "ouverture": "le meilleur de {artiste} est dans ton reste, on écoute ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "plus_fan.toi.take.10",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste"
+   ],
+   "section": "take",
+   "forme": "aveu",
+   "card": "être fan de {artiste} c'est trier, pas accumuler",
+   "reaction": "accumuler c'est aimer en grand",
+   "ouverture": "accumuler {artiste} c'est un choix aussi, tu juges ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "plus_fan.toi.take.11",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "les vrais savent que {artiste} se savoure à petite dose",
+   "reaction": "petite dose pour toi, perfusion pour moi",
+   "ouverture": "{artiste} à haute dose c'est mon régime, tu tiens ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "plus_fan.toi.take.12",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste",
+    "n_moi",
+    "n_toi"
+   ],
+   "section": "take",
+   "forme": "comparatif",
+   "card": "{n_moi} titres de {artiste} >>> {n_toi} titres en vrac",
+   "reaction": "en vrac mais tous bangers",
+   "ouverture": "mes titres de {artiste} sont triés, tu veux l'ordre ?",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 7
+  },
+  {
+   "id": "plus_fan.toi.take.13",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste",
+    "n_toi"
+   ],
+   "section": "take",
+   "forme": "defi",
+   "card": "{n_toi} titres de {artiste} c'est trop, même pour un fan",
+   "reaction": "trop c'est jamais assez",
+   "ouverture": "jamais trop de {artiste}, donne-moi ton plafond",
+   "surprise": 2,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "plus_fan.toi.take.14",
+   "famille": "plus_fan.toi",
+   "slots": [
+    "artiste"
+   ],
+   "section": "take",
+   "forme": "hyperbole",
+   "card": "liker {artiste} sans trier c'est un red flag",
+   "reaction": "green flag au contraire, fidélité totale",
+   "ouverture": "liker {artiste} en masse c'est de la loyauté, tu contestes ?",
+   "surprise": 4,
+   "prior": 0.0,
+   "note": 8
+  },
+  {
+   "id": "reecoute.moi.take.09",
+   "famille": "reecoute.moi",
+   "slots": [
+    "ratio_bas"
+   ],
+   "section": "take",
+   "forme": "ultimatum",
+   "card": "écouter un son {ratio_bas} fois c'est pas l'aimer",
+   "reaction": "je l'aime vite et je passe au suivant",
+   "ouverture": "{ratio_bas} fois c'est l'amour efficace, prouve-moi le contraire",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "reecoute.moi.take.10",
+   "famille": "reecoute.moi",
+   "slots": [
+    "ratio_bas"
+   ],
+   "section": "take",
+   "forme": "classement",
+   "card": "{ratio_bas} écoutes par titre c'est un red flag",
+   "reaction": "je préfère dire que j'ai la curiosité de tout",
+   "ouverture": "mes {ratio_bas} écoutes c'est de la curiosité, nuance",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  },
+  {
+   "id": "reecoute.moi.take.15",
+   "famille": "reecoute.moi",
+   "slots": [
+    "ratio_bas"
+   ],
+   "section": "take",
+   "forme": "ultimatum",
+   "card": "à {ratio_bas} écoutes t'as rien compris au morceau",
+   "reaction": "je comprends vite, c'est tout",
+   "ouverture": "{ratio_bas} écoutes et j'ai tout compris, teste-moi sur un son",
+   "surprise": 3,
+   "prior": 0.0,
+   "note": 6
+  }
+ ],
+ "ecartees_a_la_relecture": 64,
+ "cta": [
+  {
+   "id": "cta.mix.00",
+   "type": "mix",
+   "texte": "on lance un Shaker Deezer qui démarre sur {artiste} ?"
+  },
+  {
+   "id": "cta.mix.01",
+   "type": "mix",
+   "texte": "crée notre Shaker, {artiste} en premier puis notre mix"
+  },
+  {
+   "id": "cta.mix.02",
+   "type": "mix",
+   "texte": "Shaker à deux, {artiste} d'abord puis notre mix Deezer"
+  },
+  {
+   "id": "cta.mix.03",
+   "type": "mix",
+   "texte": "lance le Shaker, on ouvre sur {artiste} ensemble"
+  },
+  {
+   "id": "cta.mix.04",
+   "type": "mix",
+   "texte": "un Shaker Deezer à deux qui s'ouvre sur {artiste} >>>"
+  },
+  {
+   "id": "cta.mix.05",
+   "type": "mix",
+   "texte": "crée le Shaker et laisse {artiste} ouvrir le bal"
+  },
+  {
+   "id": "cta.mix.06",
+   "type": "mix",
+   "texte": "{artiste} en intro puis notre mix, on lance le Shaker ?"
+  },
+  {
+   "id": "cta.mix.07",
+   "type": "mix",
+   "texte": "test de compatibilité, Shaker Deezer qui démarre sur {artiste}"
+  },
+  {
+   "id": "cta.album.00",
+   "type": "album",
+   "texte": "ajoute {album} à tes favoris, tu me remercieras"
+  },
+  {
+   "id": "cta.album.01",
+   "type": "album",
+   "texte": "{album} dans tes favoris Deezer, c'est un signe"
+  },
+  {
+   "id": "cta.album.02",
+   "type": "album",
+   "texte": "mets {album} en favori et on en reparle"
+  },
+  {
+   "id": "cta.album.03",
+   "type": "album",
+   "texte": "{album} en favori, la base"
+  },
+  {
+   "id": "cta.album.04",
+   "type": "album",
+   "texte": "un tap et {album} rejoint tes favoris"
+  },
+  {
+   "id": "cta.album.05",
+   "type": "album",
+   "texte": "garde {album} dans tes favoris Deezer"
+  },
+  {
+   "id": "cta.album.06",
+   "type": "album",
+   "texte": "{album} en favori maintenant, débat au premier date"
+  },
+  {
+   "id": "cta.album.07",
+   "type": "album",
+   "texte": "{album} en favori, je dis ça je dis rien"
+  },
+  {
+   "id": "cta.concert.00",
+   "type": "concert",
+   "texte": "{artiste} passe en concert pas loin, active l'alerte"
+  },
+  {
+   "id": "cta.concert.01",
+   "type": "concert",
+   "texte": "alerte concert {artiste} activée, on y va ensemble ?"
+  },
+  {
+   "id": "cta.concert.02",
+   "type": "concert",
+   "texte": "active l'alerte pour {artiste}, je dis ça je dis rien"
+  },
+  {
+   "id": "cta.concert.03",
+   "type": "concert",
+   "texte": "{artiste} en live près de chez nous, c'est un signe"
+  },
+  {
+   "id": "cta.concert.04",
+   "type": "concert",
+   "texte": "rater {artiste} en concert serait un red flag, alerte activée"
+  },
+  {
+   "id": "cta.concert.05",
+   "type": "concert",
+   "texte": "préviens-moi du concert de {artiste}, active l'alerte"
+  },
+  {
+   "id": "cta.concert.06",
+   "type": "concert",
+   "texte": "concert de {artiste} bientôt, active l'alerte avant moi"
+  },
+  {
+   "id": "cta.concert.07",
+   "type": "concert",
+   "texte": "{artiste} en vrai >>> en écouteurs, active l'alerte"
+  }
+ ],
+ "priors_section": {
+  "artiste_rare|entendre": 0.34,
+  "meme_son|embrouille": -1.05,
+  "team_album|embrouille": -0.38,
+  "tard_likes|reve": -2.5,
+  "banni|take": -1.64,
+  "meme_like|entendre": 0.17,
+  "epoque|embrouille": 0.22,
+  "podcast|reve": -2.46,
+  "moment.moi|reve": -1.34,
+  "meme_son|take": -0.63,
+  "banni|reve": -1.27,
+  "team_album|take": -0.19,
+  "moment.toi|reve": -0.18,
+  "moment.moi|take": -0.3,
+  "moment.toi|take": -0.18
+ },
+ "notation": {
+  "retirees": 40,
+  "seuil_sur_10": 6,
+  "cout_usd": 0.4509
+ }
+}

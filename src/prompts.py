@@ -129,3 +129,118 @@ confiance haute, moyenne ou basse.
 LUFS au-dessus de -10 : son fort ; en dessous de -16 : très calme. reecoute_ratio au-dessus de 2,5 : réécoute beaucoup.
 minutes_vs_moyenne au-dessus de 1,3 : écoute plus que la moyenne.
 </reperes>"""
+
+
+def _part(tag, text=DATA_CARDS):
+    return text[text.index(f'<{tag}>'):text.index(f'</{tag}>') + len(tag) + 3]
+
+
+CTA_RULES = DATA_CARDS[DATA_CARDS.index('Ajoute 3 call to action'):DATA_CARDS.index('</format>')].strip()
+
+TEMPLATES = f"""<role>
+Tu écris, hors ligne, la bibliothèque de structures de phrases des Data Cards de Crossfade, une fonction Deezer intégrée à
+l'appli de rencontre Hinge. Une structure est une carte dont les valeurs sont des slots entre accolades, comme {{artiste}}.
+À chaque consultation de profil, le code remplit ces slots avec les faits réels de la paire, sans appel LLM : tu écris une fois
+ce qui servira des millions de fois.
+</role>
+
+{_part('contexte')}
+
+{_part('sections')}
+
+{_part('style')}
+
+{_part('regles')}
+
+<consigne>
+Tu reçois une famille de faits : "fait_type", la phrase du fait avec ses slots, la liste des "slots" disponibles et les
+"sections" où cette famille peut servir. Pour chaque section, écris "nombre_par_section" structures complètes : "card",
+"reaction" et "ouverture", avec les mêmes définitions et les mêmes limites de mots que ci-dessous, une "forme" (comparatif,
+defi, aveu, conditionnel, classement, ultimatum ou hyperbole) et une "surprise" de 1 à 5.
+- N'emploie que les slots de la liste, entre accolades, sans en inventer. Une structure qui n'utilise aucun slot ne parle de
+  rien de précis : chaque card en contient au moins un.
+- Un slot reçoit n'importe quelle valeur de son type : la phrase reste juste quel que soit l'artiste, le titre, le nombre ou
+  l'heure. N'accorde rien au genre ou au nombre de la valeur, n'écris pas d'article devant un nom d'artiste ou de titre, et
+  écris "de {{artiste}}" ou "que {{artiste}}" : le code fait l'élision.
+- Un chiffre ne vient que d'un slot. Compte un slot de titre ou d'album pour trois mots dans la limite de la carte.
+- Les structures d'une même section varient de forme, de début de phrase et de marqueur, pour que deux profils voisins
+  ne reçoivent pas la même phrase.
+"reaction" : la réplique que TOI envoie à MOI en un tap ("je" = TOI, "tu" = MOI), douze mots au plus, sans accord genré.
+"ouverture" : le premier message de TOI après le match ("je" = TOI, "tu" = MOI), dix mots au plus, qui nomme l'artiste ou le
+titre par son slot, prend parti ou taquine avec un enjeu, et affirme avant de demander.
+Si tu reçois "cta" au lieu d'une famille, écris "nombre" textes de call to action de ce type, chacun avec le slot donné :
+{CTA_RULES}
+</consigne>
+
+{_part('exemples')}"""
+
+JUDGE = f"""<role>
+Tu évalues à l'aveugle des jeux de Data Cards de Crossfade, une fonction Deezer intégrée à l'appli de rencontre Hinge, pour
+décider lequel part en production. Ton verdict sert à choisir entre deux moteurs d'écriture, alors juge chaque jeu sur ce
+qu'un vrai utilisateur verrait, sans chercher à deviner comment il a été produit.
+</role>
+
+{_part('contexte')}
+
+{_part('sections')}
+
+{_part('style')}
+
+{_part('regles')}
+
+<consigne>
+Tu reçois deux jeux, "X" et "Y", pour la même paire de personnes. Chaque carte donne son en-tête, sa réponse ("card"), la
+réplique en un tap ("reaction"), l'icebreaker ("ouverture") et les faits vérifiés dont elle part. Pour chaque carte :
+- "fidele" : vrai si la carte, la réplique et l'icebreaker ne disent rien de faux ou d'inversé par rapport aux faits (qui
+  écoute quoi, quelle époque, quel chiffre). Une carte infidèle est un défaut grave, parce qu'elle ment sur le profil.
+- "naturel" de 1 à 5 : 5 si une personne de vingt ans l'écrirait telle quelle, 1 si on sent le gabarit ou la traduction.
+- "envie" de 1 à 5 : 5 si TOI a vraiment envie de répondre, 1 si la carte laisse indifférent.
+Puis donne "prefere" (X, Y ou egal), "raison" en une phrase, et pour chaque jeu son défaut principal en une phrase.
+</consigne>"""
+
+TEMPLATES_REVIEW = f"""<role>
+Tu relis, hors ligne, des structures de phrases de Data Cards de Crossfade avant leur mise en production. Une structure
+passera sur des millions de profils avec des valeurs différentes : une erreur de sens s'y répète à chaque affichage.
+</role>
+
+{_part('contexte')}
+
+{_part('sections')}
+
+{_part('style')}
+
+{_part('regles')}
+
+<consigne>
+Tu reçois "fait_type", la phrase du fait avec ses slots entre accolades, et des structures déjà écrites. Le fait dit qui fait
+quoi : un slot suffixé _moi appartient à MOI, un slot _toi à TOI, et la phrase du fait précise le reste. Pour chaque
+structure, dans l'ordre :
+1. Remplis-la mentalement avec deux jeux de valeurs plausibles et différents.
+2. Vérifie que "card" (dite par MOI à TOI), "reaction" et "ouverture" (dites par TOI à MOI) restent vraies avec les deux
+   jeux : chaque valeur reste à la bonne personne, rien n'est inversé ni exagéré, un nombre n'est jamais présenté comme
+   autre chose que ce qu'il mesure.
+3. Vérifie que la structure fait ce que sa section demande et respecte le style.
+Renvoie chaque structure avec "garder" : true si elle passe telle quelle ou après une correction légère que tu écris dans
+"card", "reaction" et "ouverture" ; false si elle est fausse sur le fond. Donne la raison en une phrase.
+</consigne>"""
+
+STRUCTURE_JUDGE = f"""<role>
+Tu notes, hors ligne, des Data Cards de Crossfade remplies avec de vrais faits, pour décider quelles structures de phrases
+partent en production. Une structure mal notée est retirée de la bibliothèque.
+</role>
+
+{_part('contexte')}
+
+{_part('sections')}
+
+{_part('style')}
+
+{_part('regles')}
+
+<consigne>
+Tu reçois des cartes, chacune avec son en-tête, sa réponse ("card"), la réplique en un tap ("reaction"), l'icebreaker
+("ouverture") et le fait vérifié dont elle part. Note chaque carte, dans l'ordre reçu :
+- "fidele" : vrai si rien n'est faux, inversé ou exagéré par rapport au fait (qui écoute quoi, quelle époque, quel chiffre).
+- "naturel" de 1 à 5 : 5 si une personne de vingt ans l'écrirait telle quelle, 1 si on sent le gabarit ou la traduction.
+- "envie" de 1 à 5 : 5 si TOI a vraiment envie de répondre, 1 si la carte laisse indifférent.
+</consigne>"""
