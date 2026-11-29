@@ -1,23 +1,95 @@
-# Deezer Hackathon : track 1, hyper-personnalisation
+# Écho
 
-Équipe 08 · Unaite × Deezer, 28–29 novembre 2026.
+Équipe 08 · Hackathon Unaite × Deezer, 28 et 29 novembre 2026 · track 1, hyper-personnalisation.
 
-Base : le starter Python officiel (MIT) dans [`starter/`](starter/) : OAuth PKCE, relais GraphQL Pipe, lecteur SDK Web.
+Écho est une couche Deezer dans une appli de rencontre (maquette fidèle de Hinge). Sur le profil d'une personne, des
+**Data Cards** la présentent par ses vraies écoutes et confrontent la personne qui lit à ses propres goûts. Après le
+match, des **icebreakers** prennent parti sur un goût commun, et des **call to action** agissent pour de vrai sur
+Deezer : playlist commune, album en favori, alerte concert.
 
-## Lancer
+Tout vient de deux vrais comptes Deezer (Nawilo lit, Kiddy est le profil), lus par l'API GraphQL Pipe.
 
-Python 3.10+ requis (le Python système macOS est en 3.9).
+## Comment ça marche
 
-```sh
-cd starter
-uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
-# Mettre le .env de l'équipe (espace « Mes accès équipe ») à la racine de starter/
-JFROG_TOKEN=<jeton> npm run sdk:install   # lecteur audio, optionnel
-.venv/bin/python app.py                   # http://localhost:3000, playground sur /playground
+```
+Pipe (GraphQL Deezer) ──► pipe/dump.py ──► Postgres
+                                              │
+                    listening/profile.py ◄────┘  profils, stats mensuelles, favoris, historique
+                              │
+                    cards/facts.py               faits calculés par le code : communs, débats, horodatages, aveux
+                              │
+                    cards/generate.py ──► LLM    un appel écrit les 5 cartes, les icebreakers et les CTA en JSON strict
+                              │
+                    cards/checks.py              fidélité aux faits, voix, longueur, sujets interdits ; réécriture ciblée
+                              │
+                    cards/cta.py                 chaque CTA relié à un id Deezer réel, sinon retiré
+                              │
+                    build.py ──► data/demo.json ──► server.py ──► static/ (maquette)
+                                                        │
+                                              deezer/actions.py   mutations Pipe au clic : createPlaylist,
+                                                                  addTracksToPlaylist, addAlbumToFavorite,
+                                                                  subscribeToLiveEventNotification
 ```
 
-Le callback OAuth n'accepte que `http://localhost:3000/callback`.
+Le LLM ne calcule ni ne compare rien : il choisit un angle parmi des faits déjà vérifiés et l'écrit. Le code revérifie
+chaque carte (chiffres, noms, personnes, longueur) et ne redemande que les sections rejetées, avec la raison du rejet.
+
+## Arborescence
+
+| Chemin | Rôle |
+|---|---|
+| `echo/server.py` | Flask : maquette, `/api/demo`, `/api/cta/<i>`, `/api/preview/<id>`, `/health` |
+| `echo/build.py` | assemble profils, cartes, infos du profil et mix dans `data/demo.json` |
+| `echo/prompts.py` | tous les prompts, en sections XML |
+| `echo/llm.py` | appel OpenRouter en sortie structurée |
+| `echo/cards/` | faits, génération, vérifications et CTA des Data Cards |
+| `echo/listening/` | profil d'écoute lu en base et qualification par situation de vie |
+| `echo/deezer/` | jetons OAuth des deux comptes et actions Deezer |
+| `echo/pipe/` | outillage du dump Pipe : `dump`, `mutations`, `report`, `artifact` |
+| `echo/static/` | la maquette (HTML, CSS et JS, sans build) |
+| `echo/tests/` | tests unitaires |
+| `starter/` | kit officiel du hackathon (MIT) : connexion OAuth PKCE des deux comptes sur `localhost:3000` |
+
+## Lancer en local
+
+Python 3.12, Docker pour Postgres.
+
+```sh
+uv venv --python 3.12 starter/.venv
+uv pip install --python starter/.venv/bin/python -r starter/requirements.txt -r echo/requirements.txt
+docker run -d --name echo-pg -p 127.0.0.1:54329:5432 -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=deezer \
+  -v echo-pg-data:/var/lib/postgresql/data postgres:16-alpine
+```
+
+1. Mettre le `.env` de l'équipe dans `starter/`, avec `OPENROUTER_API_KEY`. Lancer `starter/.venv/bin/python starter/app.py`
+   et connecter les comptes A et B sur http://localhost:3000.
+2. Remplir la base : `cd echo && ../starter/.venv/bin/python -m pipe.dump all`.
+3. Lancer l'appli : `starter/.venv/bin/python echo/server.py`, puis ouvrir http://localhost:5050. Le menu ⋯ d'Explorer
+   régénère tout (environ 75 s et 0,11 $ avec Opus 5.5).
+
+Tests : `cd echo && ../starter/.venv/bin/python -m unittest discover -s tests -t .`
+
+## Déployer sur Nerdit
+
+L'image (`Dockerfile`) sert la maquette et `data/demo.json` ; la régénération, qui lit la base, reste locale.
+`nerdit.toml` déclare l'app `echo`, publiée en partage hébergé privé : seuls le compte Nerdit et les personnes qu'il
+autorise l'ouvrent. Pour des CTA actifs en prod, poser les jetons du compte A en secrets
+(`nerdit secrets set echo --prompt DEEZER_SLOT_A_REFRESH_TOKEN`, et `DEEZER_CLIENT_ID`) : l'app les recopie dans
+`/data/deezer.env` à chaque renouvellement. `APP_PASSWORD` ajoute un mot de passe HTTP Basic.
+
+## Choix techniques
+
+- **Modèle.** Opus 5.5 en effort low écrit les cartes (environ 20 s et 0,11 $ par jeu). Sonnet 5.5 coûte trois fois
+  moins mais ses cartes ont moins de mordant ; Gemini 4 Neon est deux fois plus lent. Haiku 5.5 qualifie les infos du
+  profil ; sur les cartes, il inversait « je » et « tu ».
+- **Jetons Deezer.** Le jeton d'accès vit 6 minutes alors que `expires_in` annonce une heure : `deezer/accounts.py`
+  lit l'expiration dans le JWT et renouvelle seul. Un seul processus écrit par compte, sinon les renouvellements se
+  marchent dessus.
+- **Pipe.** Limite de complexité de 25 000 par requête : le dump réduit profondeur et taille de page jusqu'à passer.
+  `subscribeToLiveEventNotification` répond `status: false` pour un concert déjà commencé, d'où le filtre à l'heure près.
+- **Vie privée.** Le dump (`echo/data/pipe/`), les photos, les polices et logos de marque restent hors git. L'appli
+  n'affiche ni date complète, ni recherche, ni e-mail : l'heure et le jour seulement.
 
 ## Ne jamais committer
 
-`.env`, `.npmrc`, le jeton JFrog, `node_modules/` (SDK Deezer privé). Voir `.gitignore`.
+`.env`, `.npmrc`, le jeton JFrog, `node_modules/` (SDK Deezer privé), `echo/data/pipe/`. Voir `.gitignore`.

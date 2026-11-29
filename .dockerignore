@@ -1,7 +1,10 @@
 .git
+.claude
 starter/
 ressources/
 .secrets/
 **/.env
 **/__pycache__
-demo/data/history.json
+echo/data/pipe/
+echo/data/history.json
+echo/tests/

@@ -24,12 +24,12 @@ dist/
 
 
 # Polices Deezer autorisées pour le hackathon uniquement : pas de redistribution publique
-demo/static/fonts/
-demo/static/brand/
+echo/static/fonts/
+echo/static/brand/
 
 # Historique de rotation des insights, réécrit à chaque régénération
-demo/data/history.json
+echo/data/history.json
 
 # Dump Pipe des comptes A et B (données personnelles) + schéma et index Pipe (réservés aux participants)
-demo/data/pipe/
-demo/static/photos/
+echo/data/pipe/
+echo/static/photos/

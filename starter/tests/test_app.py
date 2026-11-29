@@ -150,7 +150,7 @@ class SampleTests(unittest.TestCase):
         self.assertFalse(self.get('/api/slots').get_json()['b']['connected'])
 
     def test_accounts_refresh_expired_token_and_rewrite_env(self):
-        import accounts
+        from deezer import accounts
         env = self.root / '.env'
         accounts.write_env({'DEEZER_CLIENT_ID': 'cid'}, env)
         accounts.save_slot('a', 'mimi', 'old-access', 'old-refresh', 900, env)
@@ -165,7 +165,8 @@ class SampleTests(unittest.TestCase):
         self.assertEqual(values['SECRET'], 'private')
 
     def test_accounts_trust_jwt_expiry_over_expires_in(self):
-        import accounts, base64, json as js
+        import base64, json as js
+        from deezer import accounts
         env = self.root / '.env'
         jwt = lambda exp: 'h.' + base64.urlsafe_b64encode(js.dumps({'exp': exp}).encode()).decode().rstrip('=') + '.s'
         accounts.save_slot('a', 'mimi', jwt(1360), 'r', 4600, env)   # .env dit 4600, le jeton dit 1360

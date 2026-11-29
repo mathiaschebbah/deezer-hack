@@ -14,7 +14,9 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-import accounts
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'echo'))
+from deezer import accounts
 from media import fetch_media, valid_media
 from flask import Response, Flask, g, jsonify, redirect, request, send_file
 from werkzeug.exceptions import BadRequest, RequestEntityTooLarge
