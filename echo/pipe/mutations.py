@@ -12,7 +12,10 @@ Stratégies, de la plus réelle à la plus prudente :
 - cible inexistante : l'action est réellement exécutée, mais sur un identifiant qui n'existe pas (groupes, concours...) ;
 - sonde de validation : la mutation est envoyée avec une sélection invalide ; le serveur la rejette avant toute
   exécution. Réservée à ce qui contacterait d'autres personnes, engagerait des données personnelles ou ne se défait
-  pas : changement d'e-mail, signalement, inscription à un concours, création de groupe d'écoute, appareils distants.
+  pas : signalement aux équipes Deezer, création de groupe d'écoute.
+- file d'écoute : la file actuelle est renvoyée telle quelle avec une version périmée (conflit attendu), puis recopiée
+  dans une nouvelle file ; la file active est relue pour vérifier qu'elle n'a pas bougé. Sautée si la file a servi
+  dans la dernière demi-heure.
 Chaque appel est journalisé dans la table mutation_tests de la base Postgres.
 """
 import json
@@ -425,8 +428,7 @@ def tests(slot, before, tg):
     call(slot, 'patchQueueState', {'input': {'clientDetails': {'localQueueID': FAKE, 'locallyUpdatedAt': datetime.now(timezone.utc).isoformat()},
                                              'queueEvents': [], 'position': 0, 'previousVersion': FAKE}},
          strategy='cible inexistante', step='version de file inconnue : rejet attendu')
-    probe(slot, 'createNewQueue', "remplacerait la file d'écoute en cours sur les appareils de la personne")
-    probe(slot, 'pushQueueState', "écraserait la file d'écoute en cours sur les appareils de la personne")
+    queue_tests(slot)
     call(slot, 'musicTogetherGenerateGroupName', strategy='sans effet', step='génère un nom')
     probe(slot, 'musicTogetherCreateGroup', "crée un groupe et des playlists qu'on ne peut pas supprimer (constaté ce matin)")
     for n, args in (('musicTogetherJoinGroup', {'input': {'musicTogetherGroupId': FAKE}}),
@@ -459,17 +461,51 @@ def tests(slot, before, tg):
                  ('storeAudiobookOnDeckPlaybackSpeed', {'audiobookId': FAKE, 'playbackSpeed': 100, 'kidMode': False}),
                  ('markAudiobookOnDeckAsCompleted', {'audiobookId': FAKE, 'kidMode': False}), ('removeAudiobookFromDeck', {'audiobookId': FAKE, 'kidMode': False})):
         call(slot, n, a, strategy='cible inexistante', step='pas de livre audio au catalogue FR via Pipe')
-    for n, why in (('saveBlindTestScore', 'inscrirait un score dans un classement'), ('saveDeezerStoryQuizScore', 'publierait un score sous un nom'),
-                   ('getDeezerStorySocialData', 'génère un contenu de partage public'),
-                   ('participateToContest', 'demande nom, e-mail, téléphone : données personnelles'),
-                   ('deezerClubConfirm', 'demande nom, e-mail, téléphone : données personnelles'),
-                   ('deezerClubWaitlist', 'demande nom, e-mail, téléphone : données personnelles'),
-                   ('submitRemixContest', 'soumission publique à un concours'),
-                   ('changeEmailAddressByInvoiceId', "change l'e-mail du compte"),
-                   ('reportCatalogIssue', 'envoie un signalement aux équipes Deezer'),
-                   ('discoverRemoteTargets', 'contacte les appareils de la personne'),
-                   ('connectToRemoteTarget', "prend la main sur un appareil de la personne")):
-        probe(slot, n, why)
+    bus = {'type': FAKE, 'url': 'https://example.invalid', 'channel': FAKE, 'peer': FAKE}
+    reg = {'fullName': 'Test Echo', 'email': 'test@example.invalid', 'phone': '0000000000', 'city': 'Test'}
+    for n, a in (('getDeezerStorySocialData', {'campaignName': FAKE, 'metadata': {'type': FAKE, 'value': FAKE}}),
+                 ('saveBlindTestScore', {'id': FAKE, 'type': 'PLAYLIST', 'score': 0}),
+                 ('saveDeezerStoryQuizScore', {'token': FAKE, 'score': 0, 'playerName': 'Test Echo'}),
+                 ('connectToRemoteTarget', {'input': {'bus': bus, 'deviceId': FAKE}}),
+                 ('discoverRemoteTargets', {'input': {'session': FAKE, 'bus': bus}}),
+                 ('deezerClubConfirm', {'contestId': FAKE, 'data': reg}), ('deezerClubWaitlist', {'contestId': FAKE, 'data': reg}),
+                 ('participateToContest', {'input': {'contestId': FAKE, 'lastName': 'Echo', 'firstName': 'Test', 'email': reg['email'],
+                                                     'phone': reg['phone'], 'age': 18, 'piiSharingOptin': False}}),
+                 ('submitRemixContest', {'input': {'uploadId': FAKE, 'sourceTrackId': FAKE, 'trackTitle': 'Test Echo', 'trackPicture': FAKE,
+                                                   'registrationData': {'fullName': 'Test Echo', 'email': reg['email'], 'age': 18}}}),
+                 ('changeEmailAddressByInvoiceId', {'input': {'invoiceId': FAKE}})):
+        call(slot, n, a, strategy='cible inexistante', step='exécution réelle sur un identifiant inexistant, données factices')
+    probe(slot, 'reportCatalogIssue', 'envoie un signalement aux équipes Deezer')
+
+
+QUEUE = '''query { me { lastKnownQueueState { version updatedAt position progressMS queueConfiguration repeatMode
+  lastClientDetails { localQueueID locallyUpdatedAt }
+  queue { id mediaList { id type contextId localQueueItemId } contexts { id content } } } } }'''
+
+
+def queue_tests(slot):
+    s = (read(slot, QUEUE).get('me') or {}).get('lastKnownQueueState')
+    idle = s and (datetime.now(timezone.utc) - datetime.fromisoformat(s['updatedAt'].replace('Z', '+00:00'))).total_seconds() > 1800
+    if not idle:
+        for n in ('pushQueueState', 'createNewQueue'):
+            probe(slot, n, "file absente ou utilisée dans la dernière demi-heure")
+        return
+    q = s['queue']
+    media = [{k: m[k] for k in ('id', 'type', 'contextId', 'localQueueItemId') if m.get(k) is not None} for m in q['mediaList']]
+    contexts = q['contexts'] or []
+    call(slot, 'pushQueueState', {'input': {
+        'clientDetails': s['lastClientDetails'], 'position': s['position'], 'progressMS': s['progressMS'], 'previousVersion': FAKE,
+        'queueConfiguration': s['queueConfiguration'], 'repeatMode': s['repeatMode'], 'contexts': contexts,
+        'mediaList': [dict(m, unshuffledPosition=i) for i, m in enumerate(media)]}},
+        strategy='cible inexistante', step='file identique, version précédente inexistante',
+        sel='__typename ... on PushQueueStateError { isBadRequest conflict { current { version } } } ... on PushQueueStateOutput { version }')
+    after = read(slot, QUEUE)['me']['lastKnownQueueState']
+    verify(slot, 'pushQueueState', f"version de la file : {s['version']} -> {after['version']}", after['version'] == s['version'])
+    call(slot, 'createNewQueue', {'input': {'mediaList': media, 'contexts': contexts}}, strategy='même valeur',
+         step='nouvelle file au contenu identique, file active vérifiée')
+    after = read(slot, QUEUE)['me']['lastKnownQueueState']
+    verify(slot, 'createNewQueue', f"file active : version {s['version']} -> {after['version']}, id {q['id']} -> {after['queue']['id']}",
+           after['version'] == s['version'] and after['queue']['id'] == q['id'])
 
 
 def main(slot):
