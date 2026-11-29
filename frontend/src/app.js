@@ -59,7 +59,7 @@ function explorer() {
   likeables = {p1: {photo: 1}, p2: {photo: 2}};
   cards.forEach((c, i) => likeables['c' + i] = {titre: c.titre, texte: c.texte, reaction: c.reaction});
   const answers = [['Mon album de chevet', f.albums_favoris?.[0]],
-    ['Je ne m\'arrête pas de parler de', song && `${song.titre}, ${song.artiste}`, song],
+    ['Ma chanson sous la douche', song && `${song.titre}, ${song.artiste}`, song],
     ['Le matin, en musique', L.matin || f.top_artistes?.[1]]]
     .filter(a => a[1]).map(([titre, texte, s], i) => {
       likeables['r' + i] = {titre, texte};
