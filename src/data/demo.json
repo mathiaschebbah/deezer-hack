@@ -1,135 +1,38 @@
 {
  "a": {
   "features": {
-   "age": null,
-   "son": {
-    "lufs_moyen": -8.3,
-    "annee_mediane": 2023,
-    "tempo_median_bpm": 125,
-    "part_avant_2015_pct": 14,
-    "ecart_lufs_contextes": 2.4
-   },
-   "flow": {
-    "genres": [
-     "Afro",
-     "Alternative",
-     "Ambient",
-     "Anime",
-     "Blues",
-     "Bossa Nova",
-     "BR Funk",
-     "Chanson",
-     "Classical",
-     "Classic Rock",
-     "Country",
-     "Dance & EDM",
-     "Deep House",
-     "Disco",
-     "Drum & Bass",
-     "Electronic",
-     "Folk",
-     "Forró",
-     "BR Gospel",
-     "House",
-     "Indie Pop",
-     "Indie Rock",
-     "Industrial",
-     "Jazz",
-     "K-pop",
-     "Latin",
-     "Latin Pop",
-     "Lofi",
-     "Metal",
-     "MPB",
-     "Neo Soul",
-     "Nu Metal",
-     "Old school",
-     "Pop",
-     "Pop Rock",
-     "Post-Punk",
-     "Prog Rock",
-     "Punk",
-     "Rap",
-     "German rap",
-     "French Rap",
-     "Reggae",
-     "Reggaeton",
-     "R&B",
-     "Rock",
-     "Samba",
-     "Schlager",
-     "Sertanejo",
-     "Soul",
-     "Synthwave",
-     "Techno",
-     "Trance",
-     "Variété",
-     "Zouk"
-    ],
-    "humeurs": [
-     "Chill",
-     "Focus",
-     "Happy",
-     "Sad",
-     "Workout",
-     "Party",
-     "Love"
-    ]
-   },
-   "moods": {
-    "happy_pct": 46,
-    "party_pct": 43,
-    "motivation_pct": 30
-   },
-   "fandom": [
-    {
-     "rang": 1,
-     "score": 1,
-     "artiste": "Amar Khalil",
-     "fans_total": 2
-    },
-    {
-     "rang": 8,
-     "score": 0.3333333333333333,
-     "artiste": "Remastered",
-     "fans_total": 865
-    },
-    {
-     "rang": 9,
-     "score": 0.303921568627451,
-     "artiste": "DJ Danifox",
-     "fans_total": 243
-    },
-    {
-     "rang": 334,
-     "score": 0.22585066924689565,
-     "artiste": "Junior",
-     "fans_total": 54875
-    },
-    {
-     "rang": 2434,
-     "score": 0.10238690664882062,
-     "artiste": "Montell Jordan",
-     "fans_total": 69458
-    },
-    {
-     "rang": 3584,
-     "score": 0.2982404977155633,
-     "artiste": "Ino Casablanca",
-     "fans_total": 69169
-    },
-    {
-     "rang": 3766,
-     "score": 0.1481635034703028,
-     "artiste": "Jeune Morty",
-     "fans_total": 29446
-    },
-    {
-     "rang": 4287,
-     "score": 0.041937892256363594,
-     "artiste": "Myra",
-     "fans_total": 49153
-    }
+   "prenom": "Nawilo",
+   "albums_favoris": [
+    "L'originelle",
+    "Eau Calme",
+    "FINIS-LES",
+    "EXTASIAAAAA",
+    "Consumação",
+    "Dr*gs R Bad",
+    "Scotch Bonnet",
+    "Divine",
+    "Mafijaš",
+    "Where There's A Will There's A Way",
+    "ECLESIA",
+    "spleen. social club",
+    "LEGALIZE BALKANCORE",
+    "Bittersweet",
+    "2ème Mouvement",
+    "La Griiint",
+    "I Don't Care",
+    "SHAKE IT UP",
+    "OCTANE",
+    "Don't Be Dumb",
+    "TITAN",
+    "LUX",
+    "BOOM...BOOM ?",
+    "SYMBIOSE",
+    "GOD BLESS GQOM",
+    "Applause (Vol. 2)",
+    "Lento",
+    "Beach Front Riddim",
+    "GarageRio",
+    "Sticky Dancefloor"
    ],
    "genres": {
     "R&B": {
@@ -164,52 +67,6 @@
      "part_pct": 86
     }
    },
-   "prenom": "Nawilo",
-   "periodes": {
-    "evening_pct": 36,
-    "morning_pct": 3,
-    "afternoon_pct": 52,
-    "lateNight_pct": 2,
-    "lunchBreak_pct": 7
-   },
-   "contextes": {
-    "autre": {
-     "lufs": -8.1,
-     "titres": 1187,
-     "playlist": "Favorite tracks",
-     "tempo_bpm": 122.7
-    },
-    "reveil": {
-     "lufs": -8.9,
-     "titres": 1,
-     "playlist": "matin",
-     "tempo_bpm": 115
-    },
-    "soiree": {
-     "lufs": -8.7,
-     "titres": 45,
-     "playlist": "Visao Party",
-     "tempo_bpm": 188
-    },
-    "voiture": {
-     "lufs": -7.4,
-     "titres": 1,
-     "playlist": "car ride trap",
-     "tempo_bpm": null
-    },
-    "nostalgie": {
-     "lufs": -6.5,
-     "titres": 14,
-     "playlist": "radio let me hold you",
-     "tempo_bpm": 120.8
-    },
-    "decouverte": {
-     "lufs": -8.0,
-     "titres": 151,
-     "playlist": "new hits",
-     "tempo_bpm": 136.5
-    }
-   },
    "habitudes": {
     "playlists": 173,
     "fandom_rang": 1,
@@ -219,6 +76,20 @@
     "titres_favoris": 1187,
     "minutes_vs_moyenne": 0.45,
     "artistes_decouverts_mois": 0.7
+   },
+   "periodes": {
+    "evening_pct": 36,
+    "morning_pct": 3,
+    "afternoon_pct": 52,
+    "lateNight_pct": 2,
+    "lunchBreak_pct": 7
+   },
+   "son": {
+    "lufs_moyen": -8.3,
+    "annee_mediane": 2023,
+    "tempo_median_bpm": 125,
+    "part_avant_2015_pct": 14,
+    "ecart_lufs_contextes": 2.4
    },
    "top_artistes": [
     "Ino Casablanca",
@@ -234,42 +105,105 @@
     "aupinard",
     "Montell Jordan",
     "BNYX®"
-   ],
-   "albums_favoris": [
-    "L'originelle",
-    "Eau Calme",
-    "FINIS-LES",
-    "EXTASIAAAAA",
-    "Consumação",
-    "Dr*gs R Bad",
-    "Scotch Bonnet",
-    "Divine",
-    "Mafijaš",
-    "Where There's A Will There's A Way",
-    "ECLESIA",
-    "spleen. social club",
-    "LEGALIZE BALKANCORE",
-    "Bittersweet",
-    "2ème Mouvement",
-    "La Griiint",
-    "I Don't Care",
-    "SHAKE IT UP",
-    "OCTANE",
-    "Don't Be Dumb",
-    "TITAN",
-    "LUX",
-    "BOOM...BOOM ?",
-    "SYMBIOSE",
-    "GOD BLESS GQOM",
-    "Applause (Vol. 2)",
-    "Lento",
-    "Beach Front Riddim",
-    "GarageRio",
-    "Sticky Dancefloor"
    ]
   }
  },
  "b": {
+  "features": {
+   "prenom": "Kiddy",
+   "albums_favoris": [
+    "Quasar Sessions Vol.2",
+    "(D)",
+    "- Ugh, those feels again",
+    "Jean",
+    "ULTRA",
+    "Lovesweet",
+    "OASIS",
+    "Ÿêrê",
+    "and all pride aside",
+    "Wine",
+    "Labor Of Love",
+    "MAID OF HONOUR",
+    "JOŸA",
+    "ICEMAN",
+    "IT'S BEEN AWFUL",
+    "New World Order",
+    "Travelling Without Moving (Remastered)",
+    "GRAFF PINK",
+    "LOCKED UP 3 (Deluxe)",
+    "THE HNINA REMIXTAPE",
+    "IOU1",
+    "ELITE",
+    "The Fall-Off",
+    "Icon",
+    "24/01",
+    "Time Flies",
+    "black british music (2025)",
+    "c'est la (v)",
+    "Maintenant j'suis la !",
+    "TRAP LESSONS VOL.1"
+   ],
+   "genres": {
+    "Latin": {
+     "artistes": [
+      "Rauw Alejandro",
+      "Bad Bunny"
+     ],
+     "part_pct": 3
+    },
+    "French Rap": {
+     "artistes": [
+      "Niro",
+      "Jolagreen23"
+     ],
+     "part_pct": 4
+    },
+    "Rap & Hip Hop": {
+     "artistes": [
+      "Hamza",
+      "Drake",
+      "Josman",
+      "J. Cole"
+     ],
+     "part_pct": 93
+    }
+   },
+   "habitudes": {
+    "playlists": 219,
+    "fandom_rang": 507,
+    "mois_couverts": 16,
+    "fandom_artiste": "Joyce Wrice",
+    "reecoute_ratio": 1.4,
+    "titres_favoris": 1593,
+    "minutes_vs_moyenne": 1.28,
+    "artistes_decouverts_mois": 0.7
+   },
+   "periodes": {
+    "evening_pct": 36,
+    "morning_pct": 33,
+    "afternoon_pct": 31
+   },
+   "son": {
+    "lufs_moyen": -8.1,
+    "annee_mediane": 2019,
+    "tempo_median_bpm": 126,
+    "part_avant_2015_pct": 16,
+    "ecart_lufs_contextes": 0.8
+   },
+   "top_artistes": [
+    "Hamza",
+    "Bad Bunny",
+    "Drake",
+    "Rauw Alejandro",
+    "Odeal",
+    "Metro Boomin",
+    "Huntrill",
+    "Joyce Wrice",
+    "Kehlani",
+    "Clipse",
+    "Justin Bieber"
+   ]
+  },
   "labels": [
    {
     "preuves": [
@@ -352,255 +286,86 @@
     "etiquette": "écoute beaucoup plus que la moyenne",
     "situation": "temps"
    }
-  ],
-  "rejets": [
+  ]
+ },
+ "texte": {
+  "cta": [
    {
-    "preuves": [],
-    "confiance": "basse",
-    "etiquette": "inconnu",
-    "situation": "trajet"
-   },
-   {
-    "preuves": [],
-    "confiance": "basse",
-    "etiquette": "inconnu",
-    "situation": "voiture"
-   },
-   {
-    "preuves": [],
-    "confiance": "basse",
-    "etiquette": "inconnu",
-    "situation": "travail"
-   },
-   {
-    "preuves": [],
-    "confiance": "basse",
-    "etiquette": "inconnu",
-    "situation": "dormir"
-   },
-   {
-    "preuves": [
-     "son.annee_mediane",
-     "son.part_avant_2015_pct"
-    ],
-    "confiance": "basse",
-    "etiquette": "inconnu",
-    "situation": "epoque"
-   }
-  ],
-  "features": {
-   "age": null,
-   "son": {
-    "lufs_moyen": -8.1,
-    "annee_mediane": 2019,
-    "tempo_median_bpm": 126,
-    "part_avant_2015_pct": 16,
-    "ecart_lufs_contextes": 0.8
-   },
-   "flow": {
-    "genres": [
-     "Afro",
-     "Alternative",
-     "Chanson",
-     "Classic Rock",
-     "Country",
-     "Dance & EDM",
-     "Disco",
-     "Electronic",
-     "Folk",
-     "Indie Pop",
-     "Indie Rock",
-     "K-pop",
-     "Latin",
-     "Latin Pop",
-     "Lofi",
-     "Metal",
-     "Neo Soul",
-     "Nu Metal",
-     "Old school",
-     "Pop",
-     "Pop Rock",
-     "Rap",
-     "French Rap",
-     "Reggaeton",
-     "R&B",
-     "Rock",
-     "Soul",
-     "Variété",
-     "Zouk"
-    ],
-    "humeurs": [
-     "Chill",
-     "Focus",
-     "Happy",
-     "Sad",
-     "Workout",
-     "Party",
-     "Love"
+    "url": null,
+    "type": "mix",
+    "cible": "General C'mamane",
+    "texte": "lance notre Shaker qui démarre sur General C'mamane",
+    "track_ids": [
+     "2262033537",
+     "1288471422",
+     "3625818082",
+     "1288471432",
+     "3588549611",
+     "1288471412",
+     "1771641237",
+     "2107282197",
+     "1454589322"
     ]
    },
-   "moods": {
-    "happy_pct": 31,
-    "party_pct": 30,
-    "motivation_pct": 33
+   {
+    "url": "https://www.deezer.com/album/97140952",
+    "type": "album",
+    "cible": "IGOR",
+    "texte": "ajoute IGOR à tes favoris, tu verras",
+    "album_id": "97140952"
    },
-   "fandom": [
-    {
-     "rang": 507,
-     "score": 0.22822420634920637,
-     "artiste": "Joyce Wrice",
-     "fans_total": 37510
-    },
-    {
-     "rang": 2358,
-     "score": 0.11430455093429777,
-     "artiste": "Odeal",
-     "fans_total": 63055
-    },
-    {
-     "rang": 3071,
-     "score": 0.23196536144578314,
-     "artiste": "Metro Boomin",
-     "fans_total": 384777
-    },
-    {
-     "rang": 4150,
-     "score": 0.1803344001045,
-     "artiste": "Huntrill",
-     "fans_total": 39570
-    },
-    {
-     "rang": 6084,
-     "score": 0.19244164984733217,
-     "artiste": "Rauw Alejandro",
-     "fans_total": 293356
-    },
-    {
-     "rang": 6583,
-     "score": 0.06945929887106357,
-     "artiste": "Clipse",
-     "fans_total": 55796
-    },
-    {
-     "rang": 9781,
-     "score": 0.2731439663951581,
-     "artiste": "Hamza",
-     "fans_total": 792253
-    },
-    {
-     "rang": 31265,
-     "score": 0.1110467839227171,
-     "artiste": "Kehlani",
-     "fans_total": 390132
-    }
-   ],
-   "genres": {
-    "Latin": {
-     "artistes": [
-      "Rauw Alejandro",
-      "Bad Bunny"
-     ],
-     "part_pct": 3
-    },
-    "French Rap": {
-     "artistes": [
-      "Niro",
-      "Jolagreen23"
-     ],
-     "part_pct": 4
-    },
-    "Rap & Hip Hop": {
-     "artistes": [
-      "Hamza",
-      "Drake",
-      "Josman",
-      "J. Cole"
-     ],
-     "part_pct": 93
-    }
+   {
+    "url": null,
+    "type": "concert",
+    "cible": "PLK",
+    "texte": "active l'alerte du concert de PLK au Zénith de Dijon",
+    "live_event_id": "11208741"
+   }
+  ],
+  "cards_b": [
+   {
+    "type": "embrouille",
+    "texte": "IGOR >>> CHROMAKOPIA",
+    "titre": "On va s'embrouiller sur",
+    "reaction": "CHROMAKOPIA gagne et c'est même pas serré"
    },
-   "prenom": "Kiddy",
-   "periodes": {
-    "evening_pct": 36,
-    "morning_pct": 33,
-    "afternoon_pct": 31
+   {
+    "type": "reve",
+    "texte": "qu'on partage un café et ma playlist Morning avant huit heures",
+    "titre": "Mon rêve niche",
+    "reaction": "avant huit heures c'est violent mais pour la playlist ok"
    },
-   "contextes": {
-    "autre": {
-     "lufs": -8.1,
-     "titres": 1593,
-     "playlist": "Favorite tracks",
-     "tempo_bpm": 128.9
-    },
-    "sport": {
-     "lufs": -8.7,
-     "titres": 99,
-     "playlist": "RUN",
-     "tempo_bpm": 132.6
-    },
-    "reveil": {
-     "lufs": -7.9,
-     "titres": 11,
-     "playlist": "Morning",
-     "tempo_bpm": 129.2
-    }
+   {
+    "type": "take",
+    "texte": "A7 de SCH, je l'ai skip et je dors bien",
+    "titre": "La take avec laquelle je vais mourir",
+    "reaction": "skip A7 c'est un crime, je porte plainte"
    },
-   "habitudes": {
-    "playlists": 219,
-    "fandom_rang": 507,
-    "mois_couverts": 16,
-    "fandom_artiste": "Joyce Wrice",
-    "reecoute_ratio": 1.4,
-    "titres_favoris": 1593,
-    "minutes_vs_moyenne": 1.28,
-    "artistes_decouverts_mois": 0.7
+   {
+    "type": "decouvre",
+    "texte": "Le R&B des années 2000.",
+    "titre": "Découvre avec moi",
+    "reaction": "un signe clair, je prends"
+   }
+  ],
+  "icebreakers": [
+   {
+    "question": "CHROMAKOPIA écrase IGOR, le perdant paie le premier verre",
+    "situation": "embrouille"
    },
-   "top_artistes": [
-    "Hamza",
-    "Bad Bunny",
-    "Drake",
-    "Rauw Alejandro",
-    "Odeal",
-    "Metro Boomin",
-    "Huntrill",
-    "Joyce Wrice",
-    "Kehlani",
-    "Clipse",
-    "Justin Bieber"
-   ],
-   "albums_favoris": [
-    "Quasar Sessions Vol.2",
-    "(D)",
-    "- Ugh, those feels again",
-    "Jean",
-    "ULTRA",
-    "Lovesweet",
-    "OASIS",
-    "Ÿêrê",
-    "and all pride aside",
-    "Wine",
-    "Labor Of Love",
-    "MAID OF HONOUR",
-    "JOŸA",
-    "ICEMAN",
-    "IT'S BEEN AWFUL",
-    "New World Order",
-    "Travelling Without Moving (Remastered)",
-    "GRAFF PINK",
-    "LOCKED UP 3 (Deluxe)",
-    "THE HNINA REMIXTAPE",
-    "IOU1",
-    "ELITE",
-    "The Fall-Off",
-    "Icon",
-    "24/01",
-    "Time Flies",
-    "black british music (2025)",
-    "c'est la (v)",
-    "Maintenant j'suis la !",
-    "TRAP LESSONS VOL.1"
-   ]
-  }
+   {
+    "question": "ta playlist Morning à huit heures ok, mais le café c'est toi",
+    "situation": "reve"
+   },
+   {
+    "question": "A7 de SCH est un classique, gage si tu l'écoutes pas",
+    "situation": "take"
+   },
+   {
+    "question": "SAIONTHEBEAT c'est mon secret, tu l'as découvert comment ?",
+    "situation": "entendre"
+   }
+  ]
  },
  "mix": [
   {
@@ -7975,294 +7740,7 @@
    "tempo_bpm": null
   }
  ],
- "note": "Vrais comptes Deezer : Nawilo (173 playlists, 19 mois de stats) et Kiddy (219 playlists, 16 mois de stats), lus dans le dump Pipe.",
- "texte": {
-  "cta": [
-   {
-    "url": null,
-    "type": "mix",
-    "cible": "General C'mamane",
-    "texte": "lance notre Shaker qui démarre sur General C'mamane",
-    "track_ids": [
-     "2262033537",
-     "1288471422",
-     "3625818082",
-     "1288471432",
-     "3588549611",
-     "1288471412",
-     "1771641237",
-     "2107282197",
-     "1454589322"
-    ]
-   },
-   {
-    "url": "https://www.deezer.com/album/97140952",
-    "type": "album",
-    "cible": "IGOR",
-    "texte": "ajoute IGOR à tes favoris, tu verras",
-    "album_id": "97140952"
-   },
-   {
-    "url": null,
-    "type": "concert",
-    "cible": "PLK",
-    "texte": "active l'alerte du concert de PLK au Zénith de Dijon",
-    "live_event_id": "11208741"
-   }
-  ],
-  "cards_b": [
-   {
-    "type": "embrouille",
-    "texte": "IGOR >>> CHROMAKOPIA",
-    "titre": "On va s'embrouiller sur",
-    "reaction": "CHROMAKOPIA gagne et c'est même pas serré"
-   },
-   {
-    "type": "reve",
-    "texte": "qu'on partage un café et ma playlist Morning avant huit heures",
-    "titre": "Mon rêve niche",
-    "reaction": "avant huit heures c'est violent mais pour la playlist ok"
-   },
-   {
-    "type": "take",
-    "texte": "A7 de SCH, je l'ai skip et je dors bien",
-    "titre": "La take avec laquelle je vais mourir",
-    "reaction": "skip A7 c'est un crime, je porte plainte"
-   },
-   {
-    "type": "decouvre",
-    "texte": "Le R&B des années 2000.",
-    "titre": "Découvre avec moi",
-    "reaction": "un signe clair, je prends"
-   }
-  ],
-  "icebreakers": [
-   {
-    "question": "CHROMAKOPIA écrase IGOR, le perdant paie le premier verre",
-    "situation": "embrouille"
-   },
-   {
-    "question": "ta playlist Morning à huit heures ok, mais le café c'est toi",
-    "situation": "reve"
-   },
-   {
-    "question": "A7 de SCH est un classique, gage si tu l'écoutes pas",
-    "situation": "take"
-   },
-   {
-    "question": "SAIONTHEBEAT c'est mon secret, tu l'as découvert comment ?",
-    "situation": "entendre"
-   }
-  ]
- },
  "commun": {
-  "concerts": [
-   {
-    "id": "11191311",
-    "name": "Christophe Maé at Le Colisée (November 29, 2026)",
-    "venue": "Le Colisée",
-    "artistes": [
-     "christophe maé"
-    ],
-    "cityName": "Chartres",
-    "startDate": "2026-11-29T17:00:00.000Z"
-   },
-   {
-    "id": "13507942",
-    "name": "Marcus Gad at Le Chato'do (November 29, 2026)",
-    "venue": "Le Chato'do",
-    "artistes": [
-     "marcus"
-    ],
-    "cityName": "Blois",
-    "startDate": "2026-11-29T17:30:00.000Z"
-   },
-   {
-    "id": "7460161",
-    "name": "Garou at Centre de Congrès Jean Monnier (November 29, 2026)",
-    "venue": "Centre de Congrès Jean Monnier",
-    "artistes": [
-     "jean"
-    ],
-    "cityName": "Angers",
-    "startDate": "2026-11-29T18:00:00.000Z"
-   },
-   {
-    "id": "11208741",
-    "name": "PLK at Zénith de Dijon (November 29, 2026)",
-    "venue": "Zénith de Dijon",
-    "artistes": [
-     "dijon",
-     "plk"
-    ],
-    "cityName": "Dijon",
-    "startDate": "2026-11-29T18:00:00.000Z"
-   },
-   {
-    "id": "11220461",
-    "name": "Beth Hart at L'Olympia (November 29, 2026)",
-    "venue": "L'Olympia",
-    "artistes": [
-     "beth"
-    ],
-    "cityName": "Paris",
-    "startDate": "2026-11-29T18:00:00.000Z"
-   },
-   {
-    "id": "12291531",
-    "name": "Kehlani, Odeal, and WASEEL at Velodrom (November 29, 2026)",
-    "venue": "Velodrom",
-    "artistes": [
-     "kehlani",
-     "odeal"
-    ],
-    "cityName": "Berlin",
-    "startDate": "2026-11-29T18:00:00.000Z"
-   },
-   {
-    "id": "11672761",
-    "name": "DracoBoy at La Boule Noire (November 29, 2026)",
-    "venue": "La Boule Noire",
-    "artistes": [
-     "noire"
-    ],
-    "cityName": "Paris",
-    "startDate": "2026-11-29T18:30:00.000Z"
-   },
-   {
-    "id": "12677941",
-    "name": "Greek",
-    "venue": "SUPERSONIC RECORDS",
-    "artistes": [
-     "greek"
-    ],
-    "cityName": "PARIS",
-    "startDate": "2026-11-29T19:30:00.000Z"
-   },
-   {
-    "id": "12692851",
-    "name": "Pitbull with Lil Jon and IAmChino at Žalgirio Arena (November 30, 2026)",
-    "venue": "Žalgirio Arena",
-    "artistes": [
-     "lil jon",
-     "pitbull"
-    ],
-    "cityName": "Kaunas",
-    "startDate": "2026-11-30T00:00:00.000Z"
-   },
-   {
-    "id": "13498332",
-    "name": "Kirk Franklin at The Truth (November 29, 2026)",
-    "venue": "The Truth",
-    "artistes": [
-     "kirk franklin"
-    ],
-    "cityName": "Nashville",
-    "startDate": "2026-11-30T02:00:00.000Z"
-   },
-   {
-    "id": "14048481",
-    "name": "Latto and Doja Cat at NOTO Philadelphia (November 29, 2026)",
-    "venue": "NOTO Philadelphia",
-    "artistes": [
-     "doja cat",
-     "latto"
-    ],
-    "cityName": "Philadelphia",
-    "startDate": "2026-11-30T03:00:00.000Z"
-   },
-   {
-    "id": "13578792",
-    "name": "Mariah Carey and DJ Suss One at The O2 (November 30, 2026)",
-    "venue": "The O2",
-    "artistes": [
-     "mariah carey"
-    ],
-    "cityName": "Greenwich",
-    "startDate": "2026-11-30T18:30:00.000Z"
-   },
-   {
-    "id": "13012892",
-    "name": "Jean-Nicolas Diatkine, Piano - Ravel, Beethoven, Chopin",
-    "venue": "Salle Cortot",
-    "artistes": [
-     "jean"
-    ],
-    "cityName": "PARIS",
-    "startDate": "2026-11-30T19:00:00.000Z"
-   },
-   {
-    "id": "12546301",
-    "name": "MC Solaar with Youssoupha at La Grande Seine, La Seine Musicale (November 30, 2026)",
-    "venue": "La Grande Seine, La Seine Musicale",
-    "artistes": [
-     "youssoupha"
-    ],
-    "cityName": "Boulogne-Billancourt",
-    "startDate": "2026-11-30T19:00:00.000Z"
-   },
-   {
-    "id": "13603442",
-    "name": "Brent Faiyaz at United Center (November 30, 2026)",
-    "venue": "United Center",
-    "artistes": [
-     "brent faiyaz"
-    ],
-    "cityName": "Chicago",
-    "startDate": "2026-12-01T02:00:00.000Z"
-   },
-   {
-    "id": "12316731",
-    "name": "Bryson Tiller and Majid Jordan at 3Arena (December 1, 2026)",
-    "venue": "3Arena",
-    "artistes": [
-     "bryson tiller",
-     "majid jordan"
-    ],
-    "cityName": "Dublin",
-    "startDate": "2026-12-01T18:30:00.000Z"
-   },
-   {
-    "id": "11243351",
-    "name": "Zélie and Lisa Pariente at L'Olympia (December 1, 2026)",
-    "venue": "L'Olympia",
-    "artistes": [
-     "lisa"
-    ],
-    "cityName": "Paris",
-    "startDate": "2026-12-01T19:00:00.000Z"
-   },
-   {
-    "id": "12885252",
-    "name": "Zaza Fournier with Melissmell at Le Train Théâtre (December 1, 2026)",
-    "venue": "Le Train Théâtre",
-    "artistes": [
-     "zaza"
-    ],
-    "cityName": "Portes-lès-Valence",
-    "startDate": "2026-12-01T19:00:00.000Z"
-   },
-   {
-    "id": "12960282",
-    "name": "P. Mouratoglou et H. Demarquette - Vivaldi, Casals, Villa-Lobo, Ravel",
-    "venue": "Salle Cortot",
-    "artistes": [
-     "lobo"
-    ],
-    "cityName": "PARIS",
-    "startDate": "2026-12-01T19:00:00.000Z"
-   },
-   {
-    "id": "13561422",
-    "name": "Jean-Guihen Queyras at Auditorium (December 1, 2026)",
-    "venue": "Auditorium",
-    "artistes": [
-     "jean"
-    ],
-    "cityName": "Dijon",
-    "startDate": "2026-12-01T19:00:00.000Z"
-   }
-  ],
   "pont_sonore": {
    "a": {
     "lufs": -8.0,
@@ -8277,763 +7755,6 @@
     "tempo_bpm": 132.6
    },
    "distance": 0.49
-  },
-  "meme_artiste_album_different": []
- },
- "metriques": {
-  "cartes": {
-   "appels": 0,
-   "cout_usd": 0,
-   "secondes": 0,
-   "bibliotheque": "8929369c",
-   "millisecondes": 51.5
-  },
-  "modeles": {
-   "cartes": "sélection démo des générations 1, 3, 4 et 6",
-   "infos_profil": "anthropic/claude-haiku-5.5"
-  },
-  "infos_profil": {
-   "cout_usd": 0.0008121,
-   "secondes": 3.3
   }
- },
- "exploration": {
-  "cta": [
-   {
-    "url": null,
-    "type": "mix",
-    "cible": "General C'mamane",
-    "texte": "lance notre Shaker qui démarre sur General C'mamane",
-    "track_ids": [
-     "2262033537",
-     "1288471422",
-     "3625818082",
-     "1288471432",
-     "3588549611",
-     "1288471412",
-     "1771641237",
-     "2107282197",
-     "1454589322"
-    ]
-   },
-   {
-    "url": "https://www.deezer.com/album/97140952",
-    "type": "album",
-    "cible": "IGOR",
-    "texte": "ajoute IGOR à tes favoris, tu verras",
-    "album_id": "97140952"
-   },
-   {
-    "url": null,
-    "type": "concert",
-    "cible": "PLK",
-    "texte": "active l'alerte du concert de PLK au Zénith de Dijon",
-    "live_event_id": "11208741"
-   }
-  ],
-  "rejetes": [
-   {
-    "card": "on a liké Ivoire Feeling tous les deux, tu me dois un date",
-    "faits": [
-     "f1"
-    ],
-    "force": 3,
-    "forme": "ultimatum",
-    "genre": "meme_like",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 7.671355144655213,
-    "prompt": "On est faits pour s'entendre",
-    "preuves": [],
-    "section": "entendre",
-    "reaction": "marché conclu, mais je choisis le bar",
-    "surprise": 4,
-    "ouverture": "date accepté si Ivoire Feeling passe dans le bar",
-    "structure": "meme_like.entendre.06"
-   },
-   {
-    "card": "on a liké PRÉSIDENTIEL tous les deux, tu me dois un date",
-    "faits": [
-     "f2"
-    ],
-    "force": 3,
-    "forme": "ultimatum",
-    "genre": "meme_like",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 9.98041950781397,
-    "prompt": "On est faits pour s'entendre",
-    "preuves": [],
-    "section": "entendre",
-    "reaction": "marché conclu, mais je choisis le bar",
-    "surprise": 4,
-    "ouverture": "date accepté si PRÉSIDENTIEL passe dans le bar",
-    "structure": "meme_like.entendre.06"
-   },
-   {
-    "card": "on a liké KITLÉ tous les deux, tu me dois un date",
-    "faits": [
-     "f3"
-    ],
-    "force": 3,
-    "forme": "ultimatum",
-    "genre": "meme_like",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 9.284915658665831,
-    "prompt": "On est faits pour s'entendre",
-    "preuves": [],
-    "section": "entendre",
-    "reaction": "marché conclu, mais je choisis le bar",
-    "surprise": 4,
-    "ouverture": "date accepté si KITLÉ passe dans le bar",
-    "structure": "meme_like.entendre.06"
-   },
-   {
-    "card": "Mary J. Blige de 2016 >>> Mary J. Blige de 1994",
-    "faits": [
-     "f8"
-    ],
-    "force": 5.4,
-    "forme": "comparatif",
-    "genre": "epoque",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 10.59262295964146,
-    "prompt": "On va s'embrouiller sur",
-    "preuves": [],
-    "section": "embrouille",
-    "reaction": "faux, la vraie période c'est la mienne",
-    "surprise": 2,
-    "ouverture": "Mary J. Blige de 1994 gagne, je te fais une playlist preuve",
-    "structure": "epoque.embrouille.00"
-   },
-   {
-    "card": "RR 9.1 dans Urbn Party ? sa place c'est Bday 23-1",
-    "faits": [
-     "f15"
-    ],
-    "force": 3,
-    "forme": "classement",
-    "genre": "meme_son",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 10.86651476555371,
-    "prompt": "On va s'embrouiller sur",
-    "preuves": [],
-    "section": "embrouille",
-    "reaction": "Urbn Party évidemment, viens débattre",
-    "surprise": 2,
-    "ouverture": "RR 9.1 dans Urbn Party c'est logique, t'as quoi contre ?",
-    "structure": "meme_son.embrouille.04"
-   },
-   {
-    "card": "BALENCIAGA dans Fête de l'humanité ? sa place c'est Bday 19-21",
-    "faits": [
-     "f18"
-    ],
-    "force": 3,
-    "forme": "classement",
-    "genre": "meme_son",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 10.025789552907469,
-    "prompt": "On va s'embrouiller sur",
-    "preuves": [],
-    "section": "embrouille",
-    "reaction": "Fête de l'humanité évidemment, viens débattre",
-    "surprise": 2,
-    "ouverture": "BALENCIAGA dans Fête de l'humanité c'est logique, t'as quoi contre ?",
-    "structure": "meme_son.embrouille.04"
-   },
-   {
-    "card": "Wizkid c'est More Love, Less Ego, le reste c'est du bonus",
-    "faits": [
-     "f20"
-    ],
-    "force": 2.0,
-    "forme": "hyperbole",
-    "genre": "team_album",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 10.104172528292452,
-    "prompt": "On va s'embrouiller sur",
-    "preuves": [],
-    "section": "embrouille",
-    "reaction": "le bonus c'est Morayo et c'est le meilleur",
-    "surprise": 3,
-    "ouverture": "Morayo c'est le cœur de Wizkid, avoue",
-    "structure": "team_album.embrouille.02"
-   },
-   {
-    "card": "un dj perso juste pour le matin, je dis ça je dis rien",
-    "faits": [
-     "f23"
-    ],
-    "force": 3.0,
-    "forme": "hyperbole",
-    "genre": "moment",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 7.387191290424582,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "je mixe gratuit pour toi",
-    "surprise": 5,
-    "ouverture": "dj pour le matin dispo, mon tarif c'est un verre",
-    "structure": "moment.moi.reve.07"
-   },
-   {
-    "card": "1.4 écoutes et je passe à autre chose, c'est la base",
-    "faits": [
-     "f27"
-    ],
-    "force": 2,
-    "forme": "classement",
-    "genre": "reecoute",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 8.13243433453106,
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [],
-    "section": "take",
-    "reaction": "tu passes à côté de tout avec ça",
-    "surprise": 2,
-    "ouverture": "1.4 écoutes c'est un aperçu, pas une vraie écoute",
-    "structure": "reecoute.toi.take.10"
-   },
-   {
-    "card": "après 1.4 écoutes un son a tout dit, change mon avis",
-    "faits": [
-     "f27"
-    ],
-    "force": 2,
-    "forme": "defi",
-    "genre": "reecoute",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 9.414222951246677,
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [],
-    "section": "take",
-    "reaction": "donne-moi un son et je te prouve l'inverse",
-    "surprise": 3,
-    "ouverture": "après 1.4 écoutes tu rates le meilleur, je te montre ?",
-    "structure": "reecoute.toi.take.12"
-   },
-   {
-    "card": "que ma playlist Ceci n'est pas le hit de l'été passe en soirée, zéro skip",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "hyperbole",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 7.921315130201985,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "je promets de pas toucher au téléphone",
-    "surprise": 2,
-    "ouverture": "Ceci n'est pas le hit de l'été en soirée ok mais je mets un son, deal ?",
-    "structure": "playlist.reve.00"
-   },
-   {
-    "card": "un train de nuit et Ceci n'est pas le hit de l'été dans les oreilles",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "aveu",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 8.840337975545859,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "je prends la couchette du haut",
-    "surprise": 3,
-    "ouverture": "Ceci n'est pas le hit de l'été dans un train de nuit, on part quand ?",
-    "structure": "playlist.reve.01"
-   },
-   {
-    "card": "qu'un serveur me demande le lien de ma playlist Ceci n'est pas le hit de l'été",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "conditionnel",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 11.070718666235432,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "je serais ce serveur sans hésiter",
-    "surprise": 4,
-    "ouverture": "je demande le lien de Ceci n'est pas le hit de l'été avant le serveur, ça compte ?",
-    "structure": "playlist.reve.02"
-   },
-   {
-    "card": "faire la vaisselle à deux sur Ceci n'est pas le hit de l'été",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "aveu",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 9.08642497693217,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "je lave, tu gères le son",
-    "surprise": 3,
-    "ouverture": "vaisselle sur Ceci n'est pas le hit de l'été validé mais je fais que sécher, ok ?",
-    "structure": "playlist.reve.03"
-   },
-   {
-    "card": "que mon date ajoute un son à Ceci n'est pas le hit de l'été",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "conditionnel",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 10.905521565025378,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "j'ai déjà le son parfait en tête",
-    "surprise": 4,
-    "ouverture": "j'ai un son pour Ceci n'est pas le hit de l'été, tu me laisses l'ajouter ?",
-    "structure": "playlist.reve.04"
-   },
-   {
-    "card": "un road trip avec Ceci n'est pas le hit de l'été en boucle",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "hyperbole",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 8.836033984629903,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "je conduis si tu gères la playlist",
-    "surprise": 2,
-    "ouverture": "Ceci n'est pas le hit de l'été en boucle c'est risqué, on tient combien d'heures ?",
-    "structure": "playlist.reve.05"
-   },
-   {
-    "card": "un dimanche matin, un café et Ceci n'est pas le hit de l'été en fond",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "aveu",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 9.565321382077947,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "je ramène les croissants, c'est un signe",
-    "surprise": 3,
-    "ouverture": "un café sur Ceci n'est pas le hit de l'été, je viens quand ?",
-    "structure": "playlist.reve.07"
-   },
-   {
-    "card": "22 titres dans Ceci n'est pas le hit de l'été, zéro à skip",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "hyperbole",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 9.310474893221617,
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [],
-    "section": "take",
-    "reaction": "je vais trouver le titre à skip",
-    "surprise": 3,
-    "ouverture": "zéro skip sur 22 titres, je vais vérifier ça moi-même",
-    "structure": "playlist.take.09"
-   },
-   {
-    "card": "ma playlist Ceci n'est pas le hit de l'été c'est la base",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "classement",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 7.936824550910449,
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [],
-    "section": "take",
-    "reaction": "je veux juger cette base moi-même",
-    "surprise": 2,
-    "ouverture": "la base selon qui ? envoie le lien que je juge",
-    "structure": "playlist.take.10"
-   },
-   {
-    "card": "aucune playlist bat Ceci n'est pas le hit de l'été, change mon avis",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "defi",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 7.327894922071434,
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [],
-    "section": "take",
-    "reaction": "j'ai une playlist qui va te faire changer d'avis",
-    "surprise": 3,
-    "ouverture": "ma playlist bat Ceci n'est pas le hit de l'été sans forcer, on compare ?",
-    "structure": "playlist.take.11"
-   },
-   {
-    "card": "red flag si tu skip un son de Ceci n'est pas le hit de l'été",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "ultimatum",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 9.592174178419707,
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [],
-    "section": "take",
-    "reaction": "je skip jamais rien, enfin presque",
-    "surprise": 4,
-    "ouverture": "et si je skip le premier son, c'est fini entre nous ?",
-    "structure": "playlist.take.12"
-   },
-   {
-    "card": "Ceci n'est pas le hit de l'été >>> n'importe quelle radio",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "comparatif",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 9.590297311875752,
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [],
-    "section": "take",
-    "reaction": "je zappe la radio et j'écoute ça direct",
-    "surprise": 3,
-    "ouverture": "Ceci n'est pas le hit de l'été contre ma radio préférée, la radio gagne, on parie ?",
-    "structure": "playlist.take.13"
-   },
-   {
-    "card": "22 titres et pas un mid dans Ceci n'est pas le hit de l'été",
-    "faits": [
-     "f30"
-    ],
-    "force": 1.5,
-    "forme": "hyperbole",
-    "genre": "playlist",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 8.01633481993261,
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [],
-    "section": "take",
-    "reaction": "je trouverai le titre faible, compte sur moi",
-    "surprise": 4,
-    "ouverture": "il y a forcément un titre faible dans Ceci n'est pas le hit de l'été, lequel ?",
-    "structure": "playlist.take.14"
-   },
-   {
-    "card": "une soirée entière sans que personne mette Tu vas me manquer (Pilule bleue)",
-    "faits": [
-     "f35"
-    ],
-    "force": 3,
-    "forme": "aveu",
-    "genre": "banni",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 6.325739365677172,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "je promets de pas le mettre, enfin pas tout de suite",
-    "surprise": 2,
-    "ouverture": "je lance Tu vas me manquer (Pilule bleue) au premier date, prépare-toi",
-    "structure": "banni.reve.00"
-   },
-   {
-    "card": "un DJ qui coupe Tu vas me manquer (Pilule bleue) dès l'intro",
-    "faits": [
-     "f35"
-    ],
-    "force": 3,
-    "forme": "hyperbole",
-    "genre": "banni",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 7.486930282329973,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "je lui redemande en douce, je dis ça je dis rien",
-    "surprise": 3,
-    "ouverture": "je réclame Tu vas me manquer (Pilule bleue) au DJ, tu danses avec moi ?",
-    "structure": "banni.reve.02"
-   },
-   {
-    "card": "écouter tout GIMS en shuffle et jamais tomber sur Tu vas me manquer (Pilule bleue)",
-    "faits": [
-     "f35"
-    ],
-    "force": 3,
-    "forme": "defi",
-    "genre": "banni",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 7.22911485026786,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "le shuffle te trahira, je dis ça je dis rien",
-    "surprise": 4,
-    "ouverture": "le shuffle tombera sur Tu vas me manquer (Pilule bleue), je parie un café",
-    "structure": "banni.reve.03"
-   },
-   {
-    "card": "un karaoké où je cache Tu vas me manquer (Pilule bleue) du catalogue",
-    "faits": [
-     "f35"
-    ],
-    "force": 3,
-    "forme": "ultimatum",
-    "genre": "banni",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 5.645717927480895,
-    "prompt": "Mon rêve niche",
-    "preuves": [],
-    "section": "reve",
-    "reaction": "je le retrouverai quand même, je préviens",
-    "surprise": 4,
-    "ouverture": "je chante Tu vas me manquer (Pilule bleue) au karaoké, tu fuis ?",
-    "structure": "banni.reve.05"
-   },
-   {
-    "card": "Tu vas me manquer (Pilule bleue) est mid, GIMS mérite mieux",
-    "faits": [
-     "f35"
-    ],
-    "force": 3,
-    "forme": "classement",
-    "genre": "banni",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 9.466503361734798,
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [],
-    "section": "take",
-    "reaction": "mid ? tu viens de perdre des points",
-    "surprise": 3,
-    "ouverture": "pour moi Tu vas me manquer (Pilule bleue) est le meilleur de GIMS",
-    "structure": "banni.take.08"
-   },
-   {
-    "card": "Tu vas me manquer (Pilule bleue) skip à vie, même si t'écoutes GIMS",
-    "faits": [
-     "f35"
-    ],
-    "force": 3,
-    "forme": "aveu",
-    "genre": "banni",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 6.958138244577752,
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [],
-    "section": "take",
-    "reaction": "skip Tu vas me manquer (Pilule bleue) c'est grave, on doit parler",
-    "surprise": 2,
-    "ouverture": "skip Tu vas me manquer (Pilule bleue) c'est un crime, défends-toi",
-    "structure": "banni.take.09"
-   },
-   {
-    "card": "Tu vas me manquer (Pilule bleue) c'est le skip le plus facile de ma vie",
-    "faits": [
-     "f35"
-    ],
-    "force": 3,
-    "forme": "comparatif",
-    "genre": "banni",
-    "rejet": [
-     "trop long"
-    ],
-    "score": 6.379879460402898,
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [],
-    "section": "take",
-    "reaction": "donc tu rates un classique, dommage",
-    "surprise": 2,
-    "ouverture": "Tu vas me manquer (Pilule bleue) est la base de GIMS, révise",
-    "structure": "banni.take.10"
-   }
-  ],
-  "insights": [
-   {
-    "card": "IGOR >>> CHROMAKOPIA",
-    "appel": 0,
-    "faits": [
-     "f19"
-    ],
-    "force": 2.33,
-    "forme": "comparatif",
-    "genre": "team_album",
-    "rejet": [],
-    "prompt": "On va s'embrouiller sur",
-    "preuves": [],
-    "section": "embrouille",
-    "reaction": "CHROMAKOPIA gagne et c'est même pas serré",
-    "surprise": 2,
-    "ouverture": "CHROMAKOPIA écrase IGOR, le perdant paie le premier verre",
-    "faits_texte": [
-     "team album sur Tyler, The Creator : toi c'est CHROMAKOPIA (4 titres), moi c'est IGOR (12 titres)"
-    ],
-    "fait_utilise": "team album sur Tyler, The Creator : TOI c'est CHROMAKOPIA, MOI c'est IGOR"
-   },
-   {
-    "card": "qu'on partage un café et ma playlist Morning avant huit heures",
-    "appel": 0,
-    "faits": [
-     "f23",
-     "f29"
-    ],
-    "force": 3.0,
-    "forme": "aveu",
-    "genre": "moment",
-    "rejet": [],
-    "prompt": "Mon rêve niche",
-    "preuves": [
-     {
-      "ref": "Morning",
-      "kind": "playlist",
-      "personne": "b"
-     }
-    ],
-    "section": "reve",
-    "reaction": "avant huit heures c'est violent mais pour la playlist ok",
-    "surprise": 3,
-    "ouverture": "ta playlist Morning à huit heures ok, mais le café c'est toi",
-    "faits_texte": [
-     "moment d'écoute : moi j'écoute le matin pour 33 % de mon temps, toi pour 3 %",
-     "j'ai une playlist « Morning » (11 titres)"
-    ],
-    "fait_utilise": "MOI écoute le matin pour 33 % de son temps et a une playlist Morning"
-   },
-   {
-    "card": "A7 de SCH, je l'ai skip et je dors bien",
-    "appel": 0,
-    "faits": [
-     "f38"
-    ],
-    "force": 3,
-    "forme": "hyperbole",
-    "genre": "banni",
-    "rejet": [],
-    "prompt": "La take avec laquelle je vais mourir",
-    "preuves": [
-     {
-      "ref": "A7 (SCH)",
-      "kind": "banni",
-      "personne": "b"
-     }
-    ],
-    "section": "take",
-    "reaction": "skip A7 c'est un crime, je porte plainte",
-    "surprise": 4,
-    "ouverture": "A7 de SCH est un classique, gage si tu l'écoutes pas",
-    "faits_texte": [
-     "j'ai banni de mes recommandations « A7 (SCH) », alors que SCH est dans ta bibliothèque"
-    ],
-    "fait_utilise": "j'ai banni de mes recommandations le titre « A7 » de SCH, alors que SCH est dans ta bibliothèque"
-   },
-   {
-    "card": "Le R&B des années 2000.",
-    "faits": [
-     "f4"
-    ],
-    "force": 2.94,
-    "forme": "comparatif",
-    "genre": "artiste_rare",
-    "rejet": [],
-    "score": 13.376155223866036,
-    "prompt": "Découvre avec moi",
-    "preuves": [],
-    "section": "entendre",
-    "reaction": "un signe clair, je prends",
-    "surprise": 3,
-    "ouverture": "SAIONTHEBEAT c'est mon secret, tu l'as découvert comment ?",
-    "structure": "artiste_rare.entendre.00",
-    "faits_texte": [
-     "on a tous les deux SAIONTHEBEAT (2 titres chez toi, 1 chez moi), 13 fans sur tout Deezer"
-    ]
-   }
-  ],
-  "nb_faits": 42,
-  "nb_proposes": 265
  }
 }
