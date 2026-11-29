@@ -1,8 +1,8 @@
-# Écho
+# Crossfade
 
 Équipe 08 · Hackathon Unaite × Deezer, 28 et 29 novembre 2026 · track 1, hyper-personnalisation.
 
-Écho est une couche Deezer dans une appli de rencontre (maquette fidèle de Hinge). Sur le profil d'une personne, des
+Crossfade est une couche Deezer dans une appli de rencontre (maquette fidèle de Hinge). Sur le profil d'une personne, des
 **Data Cards** la présentent par ses vraies écoutes et confrontent la personne qui lit à ses propres goûts. Après le
 match, des **icebreakers** prennent parti sur un goût commun, et des **call to action** agissent pour de vrai sur
 Deezer : Shaker à deux, album en favori, alerte concert.
@@ -38,41 +38,42 @@ chaque carte (chiffres, noms, personnes, longueur) et ne redemande que les secti
 
 | Chemin | Rôle |
 |---|---|
-| `echo/server.py` | Flask : maquette, `/api/demo`, `/api/cta/<i>`, `/api/preview/<id>`, `/health` |
-| `echo/build.py` | assemble profils, cartes, infos du profil et mix dans `data/demo.json` |
-| `echo/prompts.py` | tous les prompts, en sections XML |
-| `echo/llm.py` | appel OpenRouter en sortie structurée |
-| `echo/cards/` | faits, génération, vérifications et CTA des Data Cards |
-| `echo/listening/` | profil d'écoute lu en base et qualification par situation de vie |
-| `echo/deezer/` | jetons OAuth des deux comptes et actions Deezer |
-| `echo/pipe/` | outillage du dump Pipe : `dump`, `mutations`, `report`, `artifact`, `export` (copie SQLite de la base) |
-| `echo/static/` | la maquette (HTML, CSS et JS, sans build) |
-| `echo/tests/` | tests unitaires |
-| `starter/` | kit officiel du hackathon (MIT) : connexion OAuth PKCE des deux comptes sur `localhost:3000` |
+| `src/server.py` | Flask : maquette, `/api/demo`, `/api/cta/<i>`, `/api/preview/<id>`, `/health` |
+| `src/build.py` | assemble profils, cartes, infos du profil et mix dans `data/demo.json` |
+| `src/prompts.py` | tous les prompts, en sections XML |
+| `src/llm.py` | appel OpenRouter en sortie structurée |
+| `src/cards/` | faits, génération, vérifications et CTA des Data Cards |
+| `src/listening/` | profil d'écoute lu en base et qualification par situation de vie |
+| `src/deezer/` | jetons OAuth des deux comptes et actions Deezer |
+| `src/pipe/dump.py` | dump exhaustif des deux comptes via Pipe, vers Postgres |
+| `src/evals/` | banc d'évaluation du prompt des cartes |
+| `src/static/` | la maquette (HTML, CSS et JS, sans build) |
+| `src/tests/` | tests unitaires : cartes, base, connexion OAuth, jetons |
+| `src/connect/` | connexion OAuth PKCE des comptes A et B sur `localhost:3000`, dérivée du kit du hackathon (MIT) |
 
 ## Lancer en local
 
 Python 3.12, Docker pour Postgres.
 
 ```sh
-uv venv --python 3.12 starter/.venv
-uv pip install --python starter/.venv/bin/python -r starter/requirements.txt -r echo/requirements.txt
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
 docker run -d --name echo-pg -p 127.0.0.1:54329:5432 -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=deezer \
   -v echo-pg-data:/var/lib/postgresql/data postgres:16-alpine
 ```
 
-1. Mettre le `.env` de l'équipe dans `starter/`, avec `OPENROUTER_API_KEY`. Lancer `starter/.venv/bin/python starter/app.py`
+1. Copier `.env.example` en `.env` à la racine et le remplir. Lancer `.venv/bin/python src/connect/app.py`
    et connecter les comptes A et B sur http://localhost:3000.
-2. Remplir la base : `cd echo && ../starter/.venv/bin/python -m pipe.dump all`. Le dump écrit dans Postgres pour
-   paralléliser ; `python -m pipe.export` en fait une copie SQLite complète dans `data/pipe/deezer.sqlite`.
-3. Lancer l'appli : `starter/.venv/bin/python echo/server.py`, puis ouvrir http://localhost:5050. Le menu ⋯ d'Explorer
+2. Remplir la base : `cd src && ../.venv/bin/python -m pipe.dump all`. Le dump écrit dans Postgres pour
+   paralléliser les appels.
+3. Lancer l'appli : `.venv/bin/python src/server.py`, puis ouvrir http://localhost:5050. Le menu ⋯ d'Explorer
    régénère tout (environ 75 s et 0,11 $ avec Opus 5.5).
 
-Tests : `cd echo && ../starter/.venv/bin/python -m unittest discover -s tests -t .`
+Tests : `cd src && ../.venv/bin/python -m unittest discover -s tests -t .`
 
 ## Évaluer le prompt
 
-`cd echo && ../starter/.venv/bin/python -m evals.cards 4 sortie.json` génère 4 jeux en parallèle sur les vrais profils,
+`cd src && ../.venv/bin/python -m evals.cards 4 sortie.json` génère 4 jeux en parallèle sur les vrais profils,
 chacun avec un historique vierge, et les note par le code : cartes acceptées dès le premier appel, appels, coût, longueur,
 raisons de rejet. Mesures du 29/11 avec Opus 5.5 en effort low, 4 jeux par version :
 
@@ -88,7 +89,7 @@ d'Anthropic sans régression mesurable, sans gain démontré. Chaque jeu finit �
 
 ## Déployer sur Nerdit
 
-L'app `echo` tourne sur la box Nerdit, construite depuis la branche `echo-donnees-reelles` et redéployée à chaque push.
+L'app Nerdit garde son nom technique `echo`. Elle est construite depuis `main` et redéployée à chaque push.
 Elle est publiée en partage hébergé privé sur https://echo--box-node-13277e7610e-8c2cee.nodes.nerdit.ai/ : seuls le
 compte Nerdit propriétaire et les personnes qu'il autorise dans l'appli Nerdit l'ouvrent, les autres reçoivent un 403.
 `APP_PASSWORD` ajoute un mot de passe HTTP Basic si besoin.
@@ -119,9 +120,9 @@ L'image sert la maquette et `data/demo.json`. Deux limites, à lever ensemble :
   entrer MOI avec son propre jeton, puis remplit la playlist du groupe : les titres de l'artiste commun d'abord, le mix
   que Deezer calcule pour le groupe ensuite. Un groupe ne se supprime pas : un second clic réutilise celui qui porte le
   même nom. Sans jeton du compte B, ou si Deezer refuse, le CTA retombe sur une playlist collaborative classique.
-- **Vie privée.** Le dump (`echo/data/pipe/`), les photos, les polices et logos de marque restent hors git. L'appli
+- **Vie privée.** Le dump (`src/data/pipe/`), les photos, les polices et logos de marque restent hors git. L'appli
   n'affiche ni date complète, ni recherche, ni e-mail : l'heure et le jour seulement.
 
 ## Ne jamais committer
 
-`.env`, `.npmrc`, le jeton JFrog, `node_modules/` (SDK Deezer privé), `echo/data/pipe/`. Voir `.gitignore`.
+`.env`, `.npmrc`, le jeton JFrog, `node_modules/` (SDK Deezer privé), `src/data/pipe/`. Voir `.gitignore`.

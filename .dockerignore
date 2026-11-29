@@ -1,10 +1,10 @@
 .git
 .claude
-starter/
+src/connect/
 ressources/
 .secrets/
 **/.env
 **/__pycache__
-echo/data/pipe/
-echo/data/history.json
-echo/tests/
+src/data/pipe/
+src/data/history.json
+src/tests/
