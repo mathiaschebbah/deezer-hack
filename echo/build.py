@@ -1,7 +1,7 @@
 """Assemble les données de l'appli : profils lus en base, Data Cards, icebreakers, CTA, infos du profil et mix."""
 from concurrent.futures import ThreadPoolExecutor
 
-from cards.generate import generate
+from cards.generate import CARDS_MODEL, generate
 from listening.profile import commun, concerts, features, profile
 from listening.qualify import qualify
 from llm import MODEL
@@ -35,4 +35,4 @@ def build():
             f"et {pb['prenom']} ({len(pb['playlists'])} playlists, {fb['habitudes']['mois_couverts']} mois de stats), lus dans le dump Pipe.")
     return {'note': note, 'a': {'features': fa}, 'b': {'features': fb, 'labels': labels, 'rejets': rejected},
             'commun': commun(pa, pb, fa, fb, shows), 'texte': text, 'mix': mix_pool(pa, pb), 'exploration': x,
-            'metriques': {'modele': MODEL, 'exploration': mx, 'infos_profil': mq}}
+            'metriques': {'modeles': {'cartes': CARDS_MODEL, 'infos_profil': MODEL}, 'cartes': mx, 'infos_profil': mq}}

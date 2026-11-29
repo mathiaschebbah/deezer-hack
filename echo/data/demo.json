@@ -489,11 +489,20 @@
     "situation": "matin",
     "etiquette": "réveil énergique",
     "preuves": [
+     "periodes.morning_pct",
      "contextes.reveil.lufs",
-     "contextes.reveil.tempo_bpm",
-     "periodes.morning_pct"
+     "contextes.reveil.tempo_bpm"
     ],
     "confiance": "moyenne"
+   },
+   {
+    "situation": "trajet",
+    "etiquette": "son fort dans les transports",
+    "preuves": [
+     "contextes.autre.lufs",
+     "son.lufs_moyen"
+    ],
+    "confiance": "basse"
    },
    {
     "situation": "sport",
@@ -507,9 +516,10 @@
    },
    {
     "situation": "soir",
-    "etiquette": "écoute surtout le soir",
+    "etiquette": "soirées en musique forte",
     "preuves": [
      "periodes.evening_pct",
+     "son.lufs_moyen",
      "moods.party_pct"
     ],
     "confiance": "moyenne"
@@ -519,7 +529,7 @@
     "etiquette": "ambianceur ou ambianceuse",
     "preuves": [
      "moods.party_pct",
-     "habitudes.minutes_vs_moyenne"
+     "genres.Rap & Hip Hop.part_pct"
     ],
     "confiance": "moyenne"
    },
@@ -530,7 +540,7 @@
      "habitudes.reecoute_ratio",
      "habitudes.artistes_decouverts_mois"
     ],
-    "confiance": "moyenne"
+    "confiance": "haute"
    },
    {
     "situation": "intensite",
@@ -543,12 +553,12 @@
    },
    {
     "situation": "epoque",
-    "etiquette": "écoute surtout l'actualité",
+    "etiquette": "mélange les époques",
     "preuves": [
      "son.annee_mediane",
      "son.part_avant_2015_pct"
     ],
-    "confiance": "haute"
+    "confiance": "moyenne"
    },
    {
     "situation": "humeur",
@@ -580,14 +590,6 @@
   ],
   "rejets": [
    {
-    "situation": "trajet",
-    "etiquette": "inconnu",
-    "preuves": [
-     "contextes.autre.lufs"
-    ],
-    "confiance": "basse"
-   },
-   {
     "situation": "voiture",
     "etiquette": "inconnu",
     "preuves": [],
@@ -596,17 +598,13 @@
    {
     "situation": "travail",
     "etiquette": "inconnu",
-    "preuves": [
-     "moods.motivation_pct"
-    ],
+    "preuves": [],
     "confiance": "basse"
    },
    {
     "situation": "dormir",
-    "etiquette": "inconnu",
-    "preuves": [
-     "periodes.evening_pct"
-    ],
+    "etiquette": "pas de musique pour dormir",
+    "preuves": [],
     "confiance": "basse"
    }
   ]
@@ -629,26 +627,6 @@
    "distance": 0.49
   },
   "concerts": [
-   {
-    "id": "13679812",
-    "name": "Charlie Wilson and Jody Watley with Ready for the World at Texas Trust CU Theatre at Grand Prairie (November 28, 2026)",
-    "cityName": "Grand Prairie",
-    "startDate": "2026-11-29T02:00:00.000Z",
-    "venue": "Texas Trust CU Theatre at Grand Prairie",
-    "artistes": [
-     "charlie wilson"
-    ]
-   },
-   {
-    "id": "13367652",
-    "name": "Lomiiel at Guld Lounge (November 28, 2026)",
-    "cityName": "Lawrence, MA, US",
-    "startDate": "2026-11-29T02:00:00.000Z",
-    "venue": "Guld Lounge",
-    "artistes": [
-     "lomiiel"
-    ]
-   },
    {
     "id": "11191311",
     "name": "Christophe Maé at Le Colisée (November 29, 2026)",
@@ -833,6 +811,26 @@
     "artistes": [
      "zaza"
     ]
+   },
+   {
+    "id": "12960282",
+    "name": "P. Mouratoglou et H. Demarquette - Vivaldi, Casals, Villa-Lobo, Ravel",
+    "cityName": "PARIS",
+    "startDate": "2026-12-01T19:00:00.000Z",
+    "venue": "Salle Cortot",
+    "artistes": [
+     "lobo"
+    ]
+   },
+   {
+    "id": "13561422",
+    "name": "Jean-Guihen Queyras at Auditorium (December 1, 2026)",
+    "cityName": "Dijon",
+    "startDate": "2026-12-01T19:00:00.000Z",
+    "venue": "Auditorium",
+    "artistes": [
+     "jean"
+    ]
    }
   ]
  },
@@ -840,127 +838,86 @@
   "cards_b": [
    {
     "titre": "On est faits pour s'entendre",
-    "texte": "t'as liké KITLÉ aussi ? c'est un signe",
+    "texte": "SAIONTHEBEAT a treize fans et deux sont ici",
     "type": "entendre",
-    "reaction": "Ino Casablanca nous a matchés avant Hinge"
+    "reaction": "les deux plus grands fans de SAIONTHEBEAT se trouvent enfin"
    },
    {
     "titre": "On va s'embrouiller sur",
-    "texte": "J.O.$ >>> J.000.$",
+    "texte": "Nicki Minaj c'est 2012 ou rien",
     "type": "embrouille",
-    "reaction": "J.000.$ gagne et tu le sais"
+    "reaction": "la Nicki Minaj de 2023 te dit bonjour"
    },
    {
     "titre": "On va s'embrouiller sur",
-    "texte": "USHER de 2014 ou rien, l'époque 2004 a vieilli",
+    "texte": "IGOR >>> CHROMAKOPIA",
     "type": "embrouille",
-    "reaction": "2004 c'est la base de USHER, désolé"
+    "reaction": "CHROMAKOPIA gagne et je vais te le prouver"
    },
    {
     "titre": "Mon rêve niche",
-    "texte": "un slow sur Dance With Me de 112 à 1h un dimanche",
+    "texte": "que le DJ lance Ta Encendio à 1h samedi",
     "type": "reve",
-    "reaction": "112 à 1h du mat, j'ai rien de prévu dimanche"
+    "reaction": "je connais le DJ, je peux arranger ça"
    },
    {
     "titre": "La take avec laquelle je vais mourir",
-    "texte": "Matuidi Charo a pris sa retraite de mes recos",
+    "texte": "Validée de Booba mérite le bannissement, change mon avis",
     "type": "take",
-    "reaction": "bannir Matuidi Charo, tu vas devoir t'expliquer"
+    "reaction": "bannir Validée c'est un crime et je vais plaider"
    }
   ],
   "icebreakers": [
    {
-    "question": "KITLÉ d'Ino Casablanca, je le connais mieux que toi, parie",
+    "question": "j'ai deux titres de SAIONTHEBEAT, toi un seul, je préside le fan club",
     "situation": "entendre"
    },
    {
-    "question": "J.000.$ écrase J.O.$, pari un verre que je te convaincs",
+    "question": "la Nicki Minaj de 2023 >>> 2012, pari sur un verre ?",
     "situation": "embrouille"
    },
    {
-    "question": "USHER 2004 enterre 2014, je te fais un blind test",
+    "question": "CHROMAKOPIA écrase IGOR, je te laisse un message pour pleurer",
     "situation": "embrouille"
    },
    {
-    "question": "slow sur Dance With Me ok, mais c'est moi qui guide",
+    "question": "Ta Encendio à 1h ok, mais tu ouvres la piste",
     "situation": "reve"
    },
    {
-    "question": "Matuidi Charo en soirée tu danses, je parie un resto",
+    "question": "bannir Validée de Booba, j'exige un procès dès ce soir",
     "situation": "take"
    }
   ],
   "cta": [
    {
     "type": "mix",
-    "cible": "Josman",
-    "texte": "crée la playlist de nos titres de Josman",
+    "cible": "General C'mamane",
+    "texte": "notre mix General C'mamane, rien que pour nous",
     "track_ids": [
-     "2500843711",
-     "1684004317",
-     "2678518712",
-     "887338952",
-     "2500843661",
-     "763523882",
-     "2500843751",
-     "525056482",
-     "2561984692",
-     "1331100032",
-     "2641799092",
-     "1331100132",
-     "2669248722",
-     "1331100462",
-     "2754336681",
-     "1331100472",
-     "2735357171",
-     "1331100532",
-     "1331100552",
-     "1331100562",
-     "1331100592",
-     "1331100612",
-     "887377762",
-     "887377842",
-     "887377922",
-     "1205106262",
-     "1205106272",
-     "1205106282",
-     "1205106302",
-     "1205106312",
-     "1399682712",
-     "1684004337",
-     "1684004427",
-     "1557235202",
-     "2500843691",
-     "2500843701",
-     "2500843721",
-     "3624937512",
-     "3624937542",
-     "2500843681",
-     "3090294621",
-     "2326397475",
-     "4093787261",
-     "1684004267",
-     "2500843651",
-     "126500245",
-     "361354081",
-     "491302002",
-     "504960162",
-     "525056332"
+     "2262033537",
+     "1288471422",
+     "3625818082",
+     "1288471432",
+     "3588549611",
+     "1288471412",
+     "1771641237",
+     "2107282197",
+     "1454589322"
     ],
     "url": null
    },
    {
     "type": "album",
-    "cible": "IGOR",
-    "texte": "ajoute IGOR à tes favoris et fais tes devoirs",
-    "album_id": "97140952",
-    "url": "https://www.deezer.com/album/97140952"
+    "cible": "J.O.$",
+    "texte": "ajoute J.O.$ à tes favoris et on en reparle",
+    "album_id": "221376362",
+    "url": "https://www.deezer.com/album/221376362"
    },
    {
     "type": "concert",
     "cible": "PLK",
-    "texte": "active l'alerte du concert de PLK à Dijon",
+    "texte": "active l'alerte du concert de PLK au Zénith",
     "live_event_id": "11208741",
     "url": null
    }
@@ -8343,99 +8300,103 @@
   "insights": [
    {
     "section": "entendre",
-    "fait_utilise": "Nous avons tous les deux liké « KITLÉ » de Ino Casablanca",
-    "forme": "defi",
-    "card": "t'as liké KITLÉ aussi ? c'est un signe",
-    "reaction": "Ino Casablanca nous a matchés avant Hinge",
-    "ouverture": "KITLÉ d'Ino Casablanca, je le connais mieux que toi, parie",
+    "fait_utilise": "on a tous les deux SAIONTHEBEAT, 13 fans sur tout Deezer",
+    "forme": "hyperbole",
+    "card": "SAIONTHEBEAT a treize fans et deux sont ici",
+    "reaction": "les deux plus grands fans de SAIONTHEBEAT se trouvent enfin",
+    "ouverture": "j'ai deux titres de SAIONTHEBEAT, toi un seul, je préside le fan club",
     "faits": [
-     "f3"
+     "f4"
     ],
     "preuves": [],
-    "surprise": 3,
+    "surprise": 4,
     "prompt": "On est faits pour s'entendre",
-    "genre": "meme_like",
-    "force": 3,
+    "genre": "artiste_rare",
+    "force": 2.94,
     "rejet": [],
+    "appel": 0,
     "faits_texte": [
-     "même son liké par les deux : « KITLÉ » de Ino Casablanca (47300 fans sur Deezer)"
+     "on a tous les deux SAIONTHEBEAT (2 titres chez toi, 1 chez moi), 13 fans sur tout Deezer"
     ]
    },
    {
     "section": "embrouille",
-    "fait_utilise": "Sur Josman, TOI écoute surtout l'album J.000.$ et MOI surtout J.O.$",
-    "forme": "comparatif",
-    "card": "J.O.$ >>> J.000.$",
-    "reaction": "J.000.$ gagne et tu le sais",
-    "ouverture": "J.000.$ écrase J.O.$, pari un verre que je te convaincs",
-    "faits": [
-     "f21"
-    ],
-    "preuves": [],
-    "surprise": 2,
-    "prompt": "On va s'embrouiller sur",
-    "genre": "team_album",
-    "force": 2.0,
-    "rejet": [],
-    "faits_texte": [
-     "team album sur Josman : toi c'est J.000.$ (3 titres), moi c'est J.O.$ (12 titres)"
-    ]
-   },
-   {
-    "section": "embrouille",
-    "fait_utilise": "Sur USHER, TOI écoute surtout ses titres de 2004 et MOI ceux de 2014",
+    "fait_utilise": "même artiste, autre époque : Nicki Minaj, toi surtout 2023, moi 2012",
     "forme": "ultimatum",
-    "card": "USHER de 2014 ou rien, l'époque 2004 a vieilli",
-    "reaction": "2004 c'est la base de USHER, désolé",
-    "ouverture": "USHER 2004 enterre 2014, je te fais un blind test",
+    "card": "Nicki Minaj c'est 2012 ou rien",
+    "reaction": "la Nicki Minaj de 2023 te dit bonjour",
+    "ouverture": "la Nicki Minaj de 2023 >>> 2012, pari sur un verre ?",
     "faits": [
-     "f14"
+     "f12"
     ],
     "preuves": [],
     "surprise": 3,
     "prompt": "On va s'embrouiller sur",
     "genre": "epoque",
-    "force": 3.0,
+    "force": 3.2,
     "rejet": [],
+    "appel": 0,
     "faits_texte": [
-     "même artiste, autre époque : USHER, toi tu écoutes surtout ses titres de 2004, moi ceux de 2014"
+     "même artiste, autre époque : Nicki Minaj, toi tu écoutes surtout ses titres de 2023, moi ceux de 2012"
+    ]
+   },
+   {
+    "section": "embrouille",
+    "fait_utilise": "team album sur Tyler, The Creator : toi CHROMAKOPIA, moi IGOR",
+    "forme": "comparatif",
+    "card": "IGOR >>> CHROMAKOPIA",
+    "reaction": "CHROMAKOPIA gagne et je vais te le prouver",
+    "ouverture": "CHROMAKOPIA écrase IGOR, je te laisse un message pour pleurer",
+    "faits": [
+     "f19"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "prompt": "On va s'embrouiller sur",
+    "genre": "team_album",
+    "force": 2.33,
+    "rejet": [],
+    "appel": 0,
+    "faits_texte": [
+     "team album sur Tyler, The Creator : toi c'est CHROMAKOPIA (4 titres), moi c'est IGOR (12 titres)"
     ]
    },
    {
     "section": "reve",
-    "fait_utilise": "MOI a liké « Dance With Me » de 112 à 1h un dimanche",
+    "fait_utilise": "MOI a écouté « Ta Encendio » de Oro Solido à 1h un samedi",
     "forme": "aveu",
-    "card": "un slow sur Dance With Me de 112 à 1h un dimanche",
-    "reaction": "112 à 1h du mat, j'ai rien de prévu dimanche",
-    "ouverture": "slow sur Dance With Me ok, mais c'est moi qui guide",
+    "card": "que le DJ lance Ta Encendio à 1h samedi",
+    "reaction": "je connais le DJ, je peux arranger ça",
+    "ouverture": "Ta Encendio à 1h ok, mais tu ouvres la piste",
     "faits": [
-     "f26"
+     "f25"
     ],
     "preuves": [],
     "surprise": 4,
     "prompt": "Mon rêve niche",
-    "genre": "tard_likes",
+    "genre": "tard_écoutes",
     "force": 2.3,
     "rejet": [],
+    "appel": 1,
     "faits_texte": [
-     "j'ai liké « Dance With Me » de 112 à 1h un dimanche"
+     "j'ai écouté « Ta Encendio » de Oro Solido à 1h un samedi"
     ]
    },
    {
     "section": "take",
-    "fait_utilise": "MOI a banni le titre « Matuidi Charo (PSG) » de Niska alors que Niska est dans la bibliothèque de TOI",
-    "forme": "hyperbole",
-    "card": "Matuidi Charo a pris sa retraite de mes recos",
-    "reaction": "bannir Matuidi Charo, tu vas devoir t'expliquer",
-    "ouverture": "Matuidi Charo en soirée tu danses, je parie un resto",
+    "fait_utilise": "j'ai banni « Validée » de Booba de mes recos, alors que Booba est dans ta bibliothèque",
+    "forme": "defi",
+    "card": "Validée de Booba mérite le bannissement, change mon avis",
+    "reaction": "bannir Validée c'est un crime et je vais plaider",
+    "ouverture": "bannir Validée de Booba, j'exige un procès dès ce soir",
     "faits": [
-     "f37"
+     "f36"
     ],
     "preuves": [
      {
       "kind": "banni",
       "personne": "b",
-      "ref": "Matuidi Charo (PSG) (Niska)"
+      "ref": "Validée (Booba)"
      }
     ],
     "surprise": 3,
@@ -8443,103 +8404,63 @@
     "genre": "banni",
     "force": 3,
     "rejet": [],
+    "appel": 0,
     "faits_texte": [
-     "j'ai banni de mes recommandations « Matuidi Charo (PSG) (Niska) », alors que Niska est dans ta bibliothèque"
+     "j'ai banni de mes recommandations « Validée (Booba) », alors que Booba est dans ta bibliothèque"
     ]
    }
   ],
-  "reserve": [],
   "rejetes": [
    {
-    "section": "entendre",
-    "fait_utilise": "MOI et TOI ont tous les deux liké « Ivoire Feeling » de Jeune Morty",
-    "forme": "defi",
-    "card": "Ivoire Feeling liké des deux côtés, je dis ça je dis rien",
-    "reaction": "Jeune Morty en commun, je note",
-    "ouverture": "Ivoire Feeling c'est mon son, tu l'as eu après moi",
+    "section": "reve",
+    "fait_utilise": "j'ai une playlist « Morning » et j'écoute le matin pour 33 % de mon temps",
+    "forme": "aveu",
+    "card": "qu'on me réveille avec ma playlist Morning et un café déjà prêt",
+    "reaction": "je fais le café, tu gères le son",
+    "ouverture": "ta playlist Morning à 7h, très peu pour moi, je négocie midi",
     "faits": [
-     "f1"
+     "f29",
+     "f23"
     ],
     "preuves": [],
     "surprise": 3,
-    "prompt": "On est faits pour s'entendre",
-    "genre": "meme_like",
-    "force": 3,
+    "prompt": "Mon rêve niche",
+    "genre": "moment",
+    "force": 3.0,
     "rejet": [
-     "trop long"
+     "chiffre hors des faits"
     ]
    }
   ],
   "cta": [
    {
     "type": "mix",
-    "cible": "Josman",
-    "texte": "crée la playlist de nos titres de Josman",
+    "cible": "General C'mamane",
+    "texte": "notre mix General C'mamane, rien que pour nous",
     "track_ids": [
-     "2500843711",
-     "1684004317",
-     "2678518712",
-     "887338952",
-     "2500843661",
-     "763523882",
-     "2500843751",
-     "525056482",
-     "2561984692",
-     "1331100032",
-     "2641799092",
-     "1331100132",
-     "2669248722",
-     "1331100462",
-     "2754336681",
-     "1331100472",
-     "2735357171",
-     "1331100532",
-     "1331100552",
-     "1331100562",
-     "1331100592",
-     "1331100612",
-     "887377762",
-     "887377842",
-     "887377922",
-     "1205106262",
-     "1205106272",
-     "1205106282",
-     "1205106302",
-     "1205106312",
-     "1399682712",
-     "1684004337",
-     "1684004427",
-     "1557235202",
-     "2500843691",
-     "2500843701",
-     "2500843721",
-     "3624937512",
-     "3624937542",
-     "2500843681",
-     "3090294621",
-     "2326397475",
-     "4093787261",
-     "1684004267",
-     "2500843651",
-     "126500245",
-     "361354081",
-     "491302002",
-     "504960162",
-     "525056332"
+     "2262033537",
+     "1288471422",
+     "3625818082",
+     "1288471432",
+     "3588549611",
+     "1288471412",
+     "1771641237",
+     "2107282197",
+     "1454589322"
     ],
     "url": null
    },
    {
     "type": "album",
-    "cible": "IGOR",
-    "texte": "ajoute IGOR à tes favoris et fais tes devoirs",
-    "album_id": "97140952",
-    "url": "https://www.deezer.com/album/97140952"
+    "cible": "J.O.$",
+    "texte": "ajoute J.O.$ à tes favoris et on en reparle",
+    "album_id": "221376362",
+    "url": "https://www.deezer.com/album/221376362"
    },
    {
     "type": "concert",
     "cible": "PLK",
-    "texte": "active l'alerte du concert de PLK à Dijon",
+    "texte": "active l'alerte du concert de PLK au Zénith",
     "live_event_id": "11208741",
     "url": null
    }
@@ -8548,15 +8469,18 @@
   "nb_faits": 42
  },
  "metriques": {
-  "modele": "anthropic/claude-haiku-5.5",
-  "exploration": {
-   "secondes": 18.6,
-   "cout_usd": 0.1093,
+  "modeles": {
+   "cartes": "anthropic/claude-opus-5.5",
+   "infos_profil": "anthropic/claude-haiku-5.5"
+  },
+  "cartes": {
+   "secondes": 25.4,
+   "cout_usd": 0.1153,
    "appels": 2
   },
   "infos_profil": {
-   "secondes": 3.5,
-   "cout_usd": 0.00083
+   "secondes": 4.0,
+   "cout_usd": 0.0008461
   }
  }
 }
