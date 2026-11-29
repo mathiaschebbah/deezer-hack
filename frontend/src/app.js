@@ -4,7 +4,6 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 let D, view = 'explorer', liked = null, msgs = [], used = new Set(), iceOpen = false, duoClosed = false, mix = [], playing = null, why = '', likeables = {}, ptab = 'mon';
 const me = () => D.a.features.prenom, them = () => D.b.features.prenom;
 
-const WAVE = [6,11,17,9,14,20,12,7,16,22,13,8,18,11,6,15,20,10,14,8,12,17,9,5].map(h => `<i style="height:${h}px"></i>`).join('');
 const svg = (d, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const ROSETTE = 'M14.38 3.11A2.6 2.6 0 0 1 18.51 5.49A2.6 2.6 0 0 1 20.89 9.62A2.6 2.6 0 0 1 20.89 14.38A2.6 2.6 0 0 1 18.51 18.51A2.6 2.6 0 0 1 14.38 20.89A2.6 2.6 0 0 1 9.62 20.89A2.6 2.6 0 0 1 5.49 18.51A2.6 2.6 0 0 1 3.11 14.38A2.6 2.6 0 0 1 3.11 9.62A2.6 2.6 0 0 1 5.49 5.49A2.6 2.6 0 0 1 9.62 3.11A2.6 2.6 0 0 1 14.38 3.11z';
 const I = {
@@ -55,16 +54,14 @@ const heart = key => `<button class="heart${liked?.key === key ? ' on' : ''}" da
 
 function explorer() {
   const f = D.b.features, cards = D.texte.cards_b || [], L = Object.fromEntries((D.b.labels || []).map(l => [l.situation, l.etiquette]));
-  const song = D.mix.find(t => t.de === 'b' && (f.top_artistes || []).includes(t.artiste)) || D.mix.find(t => t.de === 'b');
   likeables = {p1: {photo: 1}, p2: {photo: 2}};
   cards.forEach((c, i) => likeables['c' + i] = {titre: c.titre, texte: c.texte, reaction: c.reaction});
   const answers = [['Mon album de chevet', f.albums_favoris?.[0]],
-    ['Ma chanson sous la douche', song && `${song.titre}, ${song.artiste}`, song],
+    ['Mes talents cachés', 'j\'en ai pas'],
     ['Le matin, en musique', L.matin || f.top_artistes?.[1]]]
-    .filter(a => a[1]).map(([titre, texte, s], i) => {
+    .filter(a => a[1]).map(([titre, texte], i) => {
       likeables['r' + i] = {titre, texte};
-      return `<div class="ans"><p class="q">${esc(titre)}</p><p class="a">${esc(texte)}${s ? '' : ' <i class="sp"></i>'}</p>
-        ${s ? `<button class="listen" data-song="${esc(s.id)}" aria-label="Écouter l'extrait">${playing === s.id ? I.pause : I.play}<span class="wf" aria-hidden="true">${WAVE}</span><span class="dur">0:30</span></button>` : ''}${like('r' + i)}</div>`;
+      return `<div class="ans"><p class="q">${esc(titre)}</p><p class="a">${esc(texte)} <i class="sp"></i></p>${like('r' + i)}</div>`;
     });
   const dzc = i => cards[i] ? `<div class="prompt dzc"><div class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">d'après mes écoutes</span></div>
     <div class="q">${esc(cards[i].titre)}</div><div class="a">${esc(cards[i].texte)}</div>${heart('c' + i)}</div>` : '';
@@ -83,11 +80,6 @@ function explorer() {
     <p class="pron">${f.pronoms ? `${esc(f.pronoms)} · ` : ''}Actif aujourd'hui</p>
     ${photo(1)}${answers[0] || ''}${vitals}${dzc(0)}${photo(2, 'Bande-son de cette photo')}${answers[1] || ''}${dzc(1)}${answers[2] || ''}${dzc(2)}${dzc(3)}${dzc(4)}`;
   $('view').insertAdjacentHTML('afterbegin', `<div class="topbar xbar"><div><h2>${esc(f.prenom)}</h2><span class="xdots">${I.dots}</span></div></div>`);
-  $('view').querySelectorAll('[data-song]').forEach(b => b.onclick = () => {
-    const p = $('player'), id = b.dataset.song;
-    if (playing === id) { p.pause(); playing = null; } else { p.src = '/api/preview/' + id; p.play().catch(() => {}); playing = id; }
-    b.firstElementChild.outerHTML = playing === id ? I.pause : I.play;
-  });
 }
 
 function standouts() {
