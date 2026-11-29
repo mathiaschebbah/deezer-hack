@@ -43,6 +43,10 @@ const I = {
   aide: svg('M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18zM9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3M12 17h.01'),
   cadenas: svg('M6.5 11h11v9.5h-11zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'),
   infini: svg('M12 12c-2-2.8-3.7-4-5.5-4a4 4 0 0 0 0 8c1.8 0 3.5-1.2 5.5-4zm0 0c2 2.8 3.7 4 5.5 4a4 4 0 0 0 0-8c-1.8 0-3.5 1.2-5.5 4z'),
+  clock: svg('M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18zM12 7.5V12l3 2'),
+  pulse: svg('M3 12h4l2.5-6 5 12 2.5-6h4'),
+  cal: svg('M4 6.5h16V20H4zM4 10.5h16M8.5 4v4M15.5 4v4'),
+  casque: svg('M4 15v-3a8 8 0 0 1 16 0v3M4 15h3.5v5H4zM16.5 15H20v5h-3.5z'),
   boost: svg('M13.5 3L6 13.5h5.5L10 21l8-11h-5.5z'),
 };
 const TABS_TOP = 128.8, BAR_H = 116;  // onglets du profil collés sous la barre compacte (IMG_6039 : soulignement à 160,67 pt), barre d'Explorer haute de 116 pt (IMG_6032)
@@ -71,18 +75,28 @@ function explorer() {
     });
   const dzc = i => cards[i] ? `<div class="prompt dzc"><div class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">d'après mes écoutes</span></div>
     <div class="q">${esc(cards[i].titre)}</div><div class="a">${esc(cards[i].texte)}</div>${heart('c' + i)}</div>` : '';
-  const photo = n => `<div class="pcard">${ph('b', n, `Photo de ${f.prenom}`)}${like('p' + n)}</div>`;
+  const photo = (n, cap) => `<div class="pcard${cap ? ' cap' : ''}">${cap ? `<p class="pq">${cap}</p>` : ''}<div class="pimg">${ph('b', n, `Photo de ${f.prenom}`)}${like('p' + n)}</div></div>`;
+  // carte d'infos façon Hinge (IMG_6028, 6032), remplie avec ses vraies habitudes d'écoute plutôt qu'avec un état civil inventé
+  const hb = f.habitudes || {}, per = Object.entries(f.periodes || {}).sort((x, y) => y[1] - x[1])[0]?.[0];
+  const genre = Object.entries(f.genres || {}).sort((x, y) => y[1].part_pct - x[1].part_pct)[0]?.[0];
+  const vit = [[I.note, genre], [I.clock, {morning_pct: 'Le matin', afternoon_pct: 'L\'après-midi', evening_pct: 'Le soir'}[per]],
+    [I.pulse, f.son?.tempo_median_bpm && `${f.son.tempo_median_bpm} BPM`], [I.cal, hb.mois_couverts && `${hb.mois_couverts} mois d'écoute`]].filter(v => v[1]);
+  const rows = [[I.casque, f.top_artistes?.[0] && `Top artiste : ${f.top_artistes[0]}`], [I.heart, hb.fandom_artiste && `Fan de ${hb.fandom_artiste}`],
+    [I.liste, hb.playlists && `${hb.playlists} playlists`]].filter(v => v[1]);
+  const vitals = `<div class="vit"><div class="vrow">${vit.map(([ic, t]) => `<span>${ic}${esc(t)}</span>`).join('')}</div>${rows.map(([ic, t]) => `<p>${ic}${esc(t)}</p>`).join('')}</div>`;
+  const banner = id => `<div class="banner"><button class="bpill"${id ? ` id="${id}"` : ''} data-dz>Relie Deezer</button><p>Relie ton compte Deezer pour voir ce que vos écoutes racontent de vous deux.</p></div>`;
   $('view').innerHTML = `
-    <div class="filters">${I.sliders}<span class="chip">Signals</span><span class="chip on">Âge ${I.chev}</span><span class="chip">Taille ${I.chev}</span><span class="chip">Type de relation ${I.chev}</span></div>
-    <div class="banner"><button class="bpill" id="link-dz">Relie Deezer</button><p>Relie ton compte Deezer pour voir ce que vos écoutes racontent de vous deux.</p></div>
+    <div class="filters">${I.sliders}<span class="chip">Signals</span><span class="chip on">Âge ${I.chev}</span><span class="chip">Taille ${I.chev}</span><span class="chip">Type de relation recherché ${I.chev}</span><span class="chip">Actif·ve aujourd'hui</span><span class="chip">Nouveau membre</span><span class="chip more2">Afficher plus</span></div>
+    ${banner('link-dz')}
     <header class="phead"><h1>${esc(f.prenom)}</h1><span class="new">Nouveau membre</span><span class="undo">${I.undo}</span>
       <details class="more"><summary aria-label="Plus d'options">${I.dots}</summary>
-        <div class="menu"><button id="regen" class="regen">${I.regen}Régénérer les textes</button></div></details></header>
+        <div class="menu"><button id="regen" class="regen">${I.regen}Régénérer les textes</button></div></details></header><i class="sent" aria-hidden="true"></i>
     <p class="pron">${f.pronoms ? `${esc(f.pronoms)} · ` : ''}Actif aujourd'hui</p>
-    ${photo(1)}${answers[0] || ''}${dzc(0)}${photo(2)}${answers[1] || ''}${dzc(1)}${answers[2] || ''}${dzc(2)}${dzc(3)}${dzc(4)}
+    ${photo(1)}${answers[0] || ''}${vitals}${dzc(0)}${photo(2, 'Bande-son de cette photo')}${answers[1] || ''}${dzc(1)}${answers[2] || ''}${dzc(2)}${dzc(3)}${dzc(4)}
     <div class="float"><button class="fb" id="rewind" aria-label="Revenir">${I.rewind}</button><button class="fb" aria-label="Passer">${I.x}</button></div>`;
+  $('view').insertAdjacentHTML('afterbegin', `<div class="topbar xbar"><div><h2>${esc(f.prenom)}</h2><span class="xdots">${I.dots}</span>${banner()}</div></div>`);
   $('regen').onclick = () => load(true);
-  $('link-dz').onclick = () => $('view').querySelector('.dzc')?.scrollIntoView({behavior: smooth(), block: 'start'});
+  $('view').querySelectorAll('[data-dz]').forEach(b => b.onclick = () => $('view').querySelector('.dzc')?.scrollIntoView({behavior: smooth(), block: 'start'}));
   $('rewind').onclick = () => $('view').scrollTo({top: 0, behavior: smooth()});
   $('view').querySelectorAll('[data-song]').forEach(b => b.onclick = () => {
     const p = $('player'), id = b.dataset.song;
