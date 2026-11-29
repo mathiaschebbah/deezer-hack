@@ -45,7 +45,7 @@ chaque carte (chiffres, noms, personnes, longueur) et ne redemande que les secti
 | `echo/cards/` | faits, génération, vérifications et CTA des Data Cards |
 | `echo/listening/` | profil d'écoute lu en base et qualification par situation de vie |
 | `echo/deezer/` | jetons OAuth des deux comptes et actions Deezer |
-| `echo/pipe/` | outillage du dump Pipe : `dump`, `mutations`, `report`, `artifact` |
+| `echo/pipe/` | outillage du dump Pipe : `dump`, `mutations`, `report`, `artifact`, `export` (copie SQLite de la base) |
 | `echo/static/` | la maquette (HTML, CSS et JS, sans build) |
 | `echo/tests/` | tests unitaires |
 | `starter/` | kit officiel du hackathon (MIT) : connexion OAuth PKCE des deux comptes sur `localhost:3000` |
@@ -63,7 +63,8 @@ docker run -d --name echo-pg -p 127.0.0.1:54329:5432 -e POSTGRES_HOST_AUTH_METHO
 
 1. Mettre le `.env` de l'équipe dans `starter/`, avec `OPENROUTER_API_KEY`. Lancer `starter/.venv/bin/python starter/app.py`
    et connecter les comptes A et B sur http://localhost:3000.
-2. Remplir la base : `cd echo && ../starter/.venv/bin/python -m pipe.dump all`.
+2. Remplir la base : `cd echo && ../starter/.venv/bin/python -m pipe.dump all`. Le dump écrit dans Postgres pour
+   paralléliser ; `python -m pipe.export` en fait une copie SQLite complète dans `data/pipe/deezer.sqlite`.
 3. Lancer l'appli : `starter/.venv/bin/python echo/server.py`, puis ouvrir http://localhost:5050. Le menu ⋯ d'Explorer
    régénère tout (environ 75 s et 0,11 $ avec Opus 5.5).
 
