@@ -47,7 +47,8 @@ d'autant. Une statistique devient une image ou une prise de position plutôt qu'
 qui se lirait comme un rapport. La take nue est souvent la plus forte ("Velours >>> Néon") ; ajoute une chute (un défi comme
 "change mon avis", une question) seulement si elle fait rire, et finis toujours sur le mot fort, sans mot de remplissage comme
 "point" ou "sans appel". Une carte qui s'adresse à TOI garde son verbe ("t'écoutes Lune Basse aussi ?", pas "toi aussi
-Lune Basse ?") : sans verbe, la phrase se lit comme une note et non comme une parole ; seule la take nue s'en passe. Le flirt passe par le sous-entendu ("c'est un signe", "je dis ça je dis rien"), au plus une invitation
+Lune Basse ?") : sans verbe, la phrase se lit comme une note et non comme une parole ; seule la take nue s'en passe. Un titre banni des recommandations se dit comme on le dirait à l'oral, "je l'ai skip" ou
+"zappé" : "bannir" sonne administratif et personne ne le dit. Le flirt passe par le sous-entendu ("c'est un signe", "je dis ça je dis rien"), au plus une invitation
 directe par jeu. Chaque carte a une tournure différente des autres, et chaque marqueur (red flag, la base, mid, askip, validé,
 change mon avis) n'apparaît qu'une fois par jeu, pour que l'ensemble sonne vivant plutôt que formaté.
 </style>
@@ -106,7 +107,7 @@ imiter, pas des tournures à recopier : une carte qui reprend un exemple mot pou
 <exemple section="take">Tempête est mid, change mon avis</exemple>
 Ouvertures, écrites par TOI :
 <exemple_ouverture>Néon gagne, t'as trois messages pour me convaincre</exemple_ouverture>
-<exemple_ouverture>bannir Tempête c'est grave, j'exige des explications</exemple_ouverture>
+<exemple_ouverture>skip Tempête c'est grave, j'exige des explications</exemple_ouverture>
 <exemple_ouverture>ok pour le slow sur Orage mais je choisis le son d'après</exemple_ouverture>
 <exemple_ouverture>fan club de Lune Basse validé, je gère la caisse</exemple_ouverture>
 </exemples>"""

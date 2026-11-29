@@ -10,7 +10,7 @@ EXEMPLES = [MARQUEURS.sub(' ', x.lower()) for x in re.findall(r"<exemple[^>]*>(.
 ACTIVITES = re.compile(r"zumba|\brun\b|running|gym|sport|muscu|voiture|\bcar\b|dodo|sleep|douche|\btaf\b|study|révis", re.I)
 OFF_LIMITS = re.compile(r"\b(carte bancaire|argent|fric|thune|salaire|riche|pauvre|grosse|moche|religion|dieu|origine|"
                         r"pays|race|malade|santé|poids|physique|régime|sexe|sexy|nu|nue|lit|âge(?! d'or)|gros(?! (classique|banger|son|tube|goût|morceau|fan|kif|débat)))\b", re.I)
-BANNED_PHRASES = re.compile(r"colline|je parie que tu|laisse-moi deviner|je devine|biblioth[eè]que|\b(frr|wsh|sah)\b", re.I)
+BANNED_PHRASES = re.compile(r"\bbann|colline|je parie que tu|laisse-moi deviner|je devine|biblioth[eè]que|\b(frr|wsh|sah)\b", re.I)
 SECTION_NEEDS = {'entendre': {'commun'}, 'embrouille': {'debat'}}
 
 
