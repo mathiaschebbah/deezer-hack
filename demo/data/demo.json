@@ -501,7 +501,7 @@
     "preuves": [
      "contextes.sport.lufs",
      "contextes.sport.tempo_bpm",
-     "contextes.sport.titres"
+     "moods.motivation_pct"
     ],
     "confiance": "haute"
    },
@@ -510,7 +510,7 @@
     "etiquette": "écoute surtout le soir",
     "preuves": [
      "periodes.evening_pct",
-     "moods.party_pct"
+     "periodes.afternoon_pct"
     ],
     "confiance": "moyenne"
    },
@@ -519,8 +519,7 @@
     "etiquette": "ambianceur ou ambianceuse",
     "preuves": [
      "moods.party_pct",
-     "contextes.autre.lufs",
-     "son.lufs_moyen"
+     "habitudes.minutes_vs_moyenne"
     ],
     "confiance": "moyenne"
    },
@@ -531,7 +530,7 @@
      "habitudes.reecoute_ratio",
      "habitudes.artistes_decouverts_mois"
     ],
-    "confiance": "haute"
+    "confiance": "moyenne"
    },
    {
     "situation": "intensite",
@@ -549,7 +548,7 @@
      "son.annee_mediane",
      "son.part_avant_2015_pct"
     ],
-    "confiance": "moyenne"
+    "confiance": "haute"
    },
    {
     "situation": "humeur",
@@ -566,7 +565,6 @@
     "etiquette": "fan engagé d'un artiste",
     "preuves": [
      "habitudes.fandom_rang",
-     "habitudes.fandom_artiste",
      "top_artistes"
     ],
     "confiance": "moyenne"
@@ -584,7 +582,9 @@
    {
     "situation": "trajet",
     "etiquette": "inconnu",
-    "preuves": [],
+    "preuves": [
+     "contextes.autre.lufs"
+    ],
     "confiance": "basse"
    },
    {
@@ -596,12 +596,14 @@
    {
     "situation": "travail",
     "etiquette": "inconnu",
-    "preuves": [],
+    "preuves": [
+     "moods.motivation_pct"
+    ],
     "confiance": "basse"
    },
    {
     "situation": "dormir",
-    "etiquette": "inconnu",
+    "etiquette": "pas de musique pour dormir",
     "preuves": [],
     "confiance": "basse"
    }
@@ -636,6 +638,15 @@
     ]
    },
    {
+    "name": "Khalid at UOB Live (November 29, 2026)",
+    "cityName": "Bangkok",
+    "startDate": "2026-11-29T00:00:00.000Z",
+    "venue": "UOB Live",
+    "artistes": [
+     "khalid"
+    ]
+   },
+   {
     "name": "Keyshia Cole, Tyrese, Ginuwine, 112, and 1 more… at First Horizon Coliseum (November 28, 2026)",
     "cityName": "Greensboro",
     "startDate": "2026-11-29T01:00:00.000Z",
@@ -662,6 +673,15 @@
     "venue": "Scotiabank Arena",
     "artistes": [
      "a boogie wit da hoodie"
+    ]
+   },
+   {
+    "name": "Charlie Wilson and Jody Watley with Ready for the World at Texas Trust CU Theatre at Grand Prairie (November 28, 2026)",
+    "cityName": "Grand Prairie",
+    "startDate": "2026-11-29T02:00:00.000Z",
+    "venue": "Texas Trust CU Theatre at Grand Prairie",
+    "artistes": [
+     "charlie wilson"
     ]
    },
    {
@@ -748,6 +768,16 @@
     ]
    },
    {
+    "name": "Pitbull with Lil Jon and IAmChino at Žalgirio Arena (November 30, 2026)",
+    "cityName": "Kaunas",
+    "startDate": "2026-11-30T00:00:00.000Z",
+    "venue": "Žalgirio Arena",
+    "artistes": [
+     "lil jon",
+     "pitbull"
+    ]
+   },
+   {
     "name": "Kirk Franklin at The Truth (November 29, 2026)",
     "cityName": "Nashville",
     "startDate": "2026-11-30T02:00:00.000Z",
@@ -783,34 +813,6 @@
     "artistes": [
      "jean"
     ]
-   },
-   {
-    "name": "MC Solaar with Youssoupha at La Grande Seine, La Seine Musicale (November 30, 2026)",
-    "cityName": "Boulogne-Billancourt",
-    "startDate": "2026-11-30T19:00:00.000Z",
-    "venue": "La Grande Seine, La Seine Musicale",
-    "artistes": [
-     "youssoupha"
-    ]
-   },
-   {
-    "name": "Brent Faiyaz at United Center (November 30, 2026)",
-    "cityName": "Chicago",
-    "startDate": "2026-12-01T02:00:00.000Z",
-    "venue": "United Center",
-    "artistes": [
-     "brent faiyaz"
-    ]
-   },
-   {
-    "name": "Bryson Tiller and Majid Jordan at 3Arena (December 1, 2026)",
-    "cityName": "Dublin",
-    "startDate": "2026-12-01T18:30:00.000Z",
-    "venue": "3Arena",
-    "artistes": [
-     "bryson tiller",
-     "majid jordan"
-    ]
    }
   ]
  },
@@ -818,54 +820,54 @@
   "cards_b": [
    {
     "titre": "On est faits pour s'entendre",
-    "texte": "General C'mamane chez toi aussi, je m'excuserai pas de te trouver suspect de bon goût",
+    "texte": "SAIONTHEBEAT chez toi aussi ? on lance un duo de fouineurs",
     "type": "entendre",
-    "reaction": "suspect de bon goût, j'assume totalement"
+    "reaction": "j'accepte, on commence par quel titre de SAIONTHEBEAT ?"
    },
    {
     "titre": "On va s'embrouiller sur",
-    "texte": "red flag si tu préfères l'USHER de 2004 à celui de 2014",
+    "texte": "red flag si tu penses que Justin Bieber a fait mieux qu'en 2015",
     "type": "embrouille",
-    "reaction": "drapeau rouge assumé, 2004 reste le meilleur"
+    "reaction": "j'assume le Justin Bieber récent, tu vas devoir t'y faire"
    },
    {
     "titre": "On va s'embrouiller sur",
-    "texte": "top 1 des fans de Josman, c'est moi, toi tu fais de la figuration",
+    "texte": "IGOR >>> CHROMAKOPIA, vas-y défends ton camp si t'oses",
     "type": "embrouille",
-    "reaction": "figurante peut-être, mais je te dépasse bientôt"
+    "reaction": "CHROMAKOPIA gagne en un titre, je te le prouve quand tu veux"
    },
    {
     "titre": "Mon rêve niche",
-    "texte": "si ma playlist Morning passe dans une cuisine ensoleillée, quelqu'un danse en pyjama avec moi",
+    "texte": "que ma playlist Morning tourne pendant qu'on prépare un café ensemble sans parler",
     "type": "reve",
-    "reaction": "je m'invite avec les croissants, c'est un signe"
+    "reaction": "avec toi aux commandes de la playlist, je dis oui direct"
    },
    {
     "titre": "La take avec laquelle je vais mourir",
-    "texte": "écouter de la musique le matin c'est la base, tu rates ta journée",
+    "texte": "Validée de Booba, je la zappe direct et je m'excuserai pas",
     "type": "take",
-    "reaction": "mon matin est silencieux et je vais très bien"
+    "reaction": "Booba mérite mieux que ça, tu vas devoir t'expliquer"
    }
   ],
   "icebreakers": [
    {
-    "question": "General C'mamane c'est ton secret aussi, tu l'as découvert où ?",
+    "question": "SAIONTHEBEAT, tu l'as trouvé comment ? je veux l'histoire complète",
     "situation": "entendre"
    },
    {
-    "question": "USHER 2004, tu défends vraiment ça sérieusement ?",
+    "question": "Justin Bieber de 2015 ou d'aujourd'hui, je veux ta réponse sans réfléchir",
     "situation": "embrouille"
    },
    {
-    "question": "Josman, ton top 1 c'est quel titre ? je veux voir",
+    "question": "CHROMAKOPIA contre IGOR, tu tiens combien de temps avant de craquer ?",
     "situation": "embrouille"
    },
    {
-    "question": "ta playlist Morning, tu la passes quel jour de la semaine ?",
+    "question": "ta playlist Morning, tu peux me la passer avant demain matin ?",
     "situation": "reve"
    },
    {
-    "question": "musique le matin, tu es vraiment team silence au réveil ?",
+    "question": "Validée de Booba, qu'est-ce qu'elle t'a fait pour mériter ça ?",
     "situation": "take"
    }
   ],
@@ -880,7 +882,7 @@
    },
    {
     "type": "concert",
-    "texte": "Garde ta place pour 112 en concert"
+    "texte": "Retrouve 112 en concert près de chez toi"
    }
   ]
  },
@@ -8261,33 +8263,33 @@
   "insights": [
    {
     "section": "entendre",
-    "fait_utilise": "on a tous les deux General C'mamane, 314 fans sur tout Deezer",
-    "forme": "aveu",
-    "card": "General C'mamane chez toi aussi, je m'excuserai pas de te trouver suspect de bon goût",
-    "reaction": "suspect de bon goût, j'assume totalement",
-    "ouverture": "General C'mamane c'est ton secret aussi, tu l'as découvert où ?",
+    "fait_utilise": "nous avons tous les deux SAIONTHEBEAT, 13 fans sur tout Deezer",
+    "forme": "conditionnel",
+    "card": "SAIONTHEBEAT chez toi aussi ? on lance un duo de fouineurs",
+    "reaction": "j'accepte, on commence par quel titre de SAIONTHEBEAT ?",
+    "ouverture": "SAIONTHEBEAT, tu l'as trouvé comment ? je veux l'histoire complète",
     "faits": [
-     "f6"
+     "f4"
     ],
     "preuves": [],
-    "surprise": 4,
+    "surprise": 5,
     "prompt": "On est faits pour s'entendre",
     "genre": "artiste_rare",
-    "force": 2.25,
+    "force": 2.94,
     "rejet": [],
     "faits_texte": [
-     "on a tous les deux General C'mamane (4 titres chez toi, 3 chez moi), 314 fans sur tout Deezer"
+     "on a tous les deux SAIONTHEBEAT (2 titres chez toi, 1 chez moi), 13 fans sur tout Deezer"
     ]
    },
    {
     "section": "embrouille",
-    "fait_utilise": "même artiste, autre époque : USHER, toi 2004, moi 2014",
+    "fait_utilise": "même artiste, autre époque : Justin Bieber, toi 2025, moi 2015",
     "forme": "ultimatum",
-    "card": "red flag si tu préfères l'USHER de 2004 à celui de 2014",
-    "reaction": "drapeau rouge assumé, 2004 reste le meilleur",
-    "ouverture": "USHER 2004, tu défends vraiment ça sérieusement ?",
+    "card": "red flag si tu penses que Justin Bieber a fait mieux qu'en 2015",
+    "reaction": "j'assume le Justin Bieber récent, tu vas devoir t'y faire",
+    "ouverture": "Justin Bieber de 2015 ou d'aujourd'hui, je veux ta réponse sans réfléchir",
     "faits": [
-     "f14"
+     "f13"
     ],
     "preuves": [],
     "surprise": 3,
@@ -8296,36 +8298,36 @@
     "force": 3.0,
     "rejet": [],
     "faits_texte": [
-     "même artiste, autre époque : USHER, toi tu écoutes surtout ses titres de 2004, moi ceux de 2014"
+     "même artiste, autre époque : Justin Bieber, toi tu écoutes surtout ses titres de 2025, moi ceux de 2015"
     ]
    },
    {
     "section": "embrouille",
-    "fait_utilise": "qui est le plus fan de Josman : moi 42 titres, toi 4",
-    "forme": "classement",
-    "card": "top 1 des fans de Josman, c'est moi, toi tu fais de la figuration",
-    "reaction": "figurante peut-être, mais je te dépasse bientôt",
-    "ouverture": "Josman, ton top 1 c'est quel titre ? je veux voir",
+    "fait_utilise": "team album sur Tyler, The Creator : toi CHROMAKOPIA, moi IGOR",
+    "forme": "comparatif",
+    "card": "IGOR >>> CHROMAKOPIA, vas-y défends ton camp si t'oses",
+    "reaction": "CHROMAKOPIA gagne en un titre, je te le prouve quand tu veux",
+    "ouverture": "CHROMAKOPIA contre IGOR, tu tiens combien de temps avant de craquer ?",
     "faits": [
-     "f10"
+     "f19"
     ],
     "preuves": [],
-    "surprise": 2,
+    "surprise": 3,
     "prompt": "On va s'embrouiller sur",
-    "genre": "plus_fan",
-    "force": 4.5,
+    "genre": "team_album",
+    "force": 2.33,
     "rejet": [],
     "faits_texte": [
-     "qui est le plus fan de Josman : moi j'ai 42 titres de Josman, toi seulement 4"
+     "team album sur Tyler, The Creator : toi c'est CHROMAKOPIA (4 titres), moi c'est IGOR (12 titres)"
     ]
    },
    {
     "section": "reve",
-    "fait_utilise": "j'ai une playlist « Morning » (11 titres)",
-    "forme": "conditionnel",
-    "card": "si ma playlist Morning passe dans une cuisine ensoleillée, quelqu'un danse en pyjama avec moi",
-    "reaction": "je m'invite avec les croissants, c'est un signe",
-    "ouverture": "ta playlist Morning, tu la passes quel jour de la semaine ?",
+    "fait_utilise": "j'ai une playlist Morning (11 titres)",
+    "forme": "hyperbole",
+    "card": "que ma playlist Morning tourne pendant qu'on prépare un café ensemble sans parler",
+    "reaction": "avec toi aux commandes de la playlist, je dis oui direct",
+    "ouverture": "ta playlist Morning, tu peux me la passer avant demain matin ?",
     "faits": [
      "f29"
     ],
@@ -8347,164 +8349,11 @@
    },
    {
     "section": "take",
-    "fait_utilise": "moment d'écoute : moi le matin 33 % de mon temps, toi 3 %",
-    "forme": "classement",
-    "card": "écouter de la musique le matin c'est la base, tu rates ta journée",
-    "reaction": "mon matin est silencieux et je vais très bien",
-    "ouverture": "musique le matin, tu es vraiment team silence au réveil ?",
-    "faits": [
-     "f23"
-    ],
-    "preuves": [],
-    "surprise": 2,
-    "prompt": "La take avec laquelle je vais mourir",
-    "genre": "moment",
-    "force": 3.0,
-    "rejet": [],
-    "faits_texte": [
-     "moment d'écoute : moi j'écoute le matin pour 33 % de mon temps, toi pour 3 %"
-    ]
-   }
-  ],
-  "reserve": [
-   {
-    "section": "embrouille",
-    "fait_utilise": "même artiste, autre époque : Nicki Minaj, toi 2023, moi 2012",
-    "forme": "defi",
-    "card": "la Nicki de 2012 écrase celle de 2023, change mon avis",
-    "reaction": "la Nicki de 2023 te répond, écoute-la",
-    "ouverture": "Nicki de 2012 ou de 2023, je prends ton avis",
-    "faits": [
-     "f12"
-    ],
-    "preuves": [],
-    "surprise": 2,
-    "prompt": "On va s'embrouiller sur",
-    "genre": "epoque",
-    "force": 3.2,
-    "rejet": [],
-    "faits_texte": [
-     "même artiste, autre époque : Nicki Minaj, toi tu écoutes surtout ses titres de 2023, moi ceux de 2012"
-    ]
-   },
-   {
-    "section": "entendre",
-    "fait_utilise": "même son liké par les deux : « PRÉSIDENTIEL » de Yvnnis",
-    "forme": "conditionnel",
-    "card": "si tu as liké PRÉSIDENTIEL de Yvnnis sans qu'on te le passe, on s'entend déjà",
-    "reaction": "trouvé tout seul, je dis ça je dis rien",
-    "ouverture": "PRÉSIDENTIEL de Yvnnis, tu l'as liké quand et pourquoi ?",
-    "faits": [
-     "f2"
-    ],
-    "preuves": [],
-    "surprise": 3,
-    "prompt": "On est faits pour s'entendre",
-    "genre": "meme_like",
-    "force": 3,
-    "rejet": [],
-    "faits_texte": [
-     "même son liké par les deux : « PRÉSIDENTIEL » de Yvnnis (74364 fans sur Deezer)"
-    ]
-   },
-   {
-    "section": "reve",
-    "fait_utilise": "j'ai en favori les podcasts de beatmakers, dont BPM et RapBoss",
+    "fait_utilise": "j'ai banni Validée de Booba de mes recommandations, alors que Booba est chez toi",
     "forme": "aveu",
-    "card": "qu'on me demande mon avis sur un beat dans un studio, j'en rêve",
-    "reaction": "donne-moi ton beat, je te dis ce que j'en pense",
-    "ouverture": "ton podcast de beatmaking préféré, il vaut quoi ?",
-    "faits": [
-     "f39"
-    ],
-    "preuves": [
-     {
-      "kind": "podcast",
-      "personne": "b",
-      "ref": "BPM - Le podcast des beatmakers"
-     },
-     {
-      "kind": "podcast",
-      "personne": "b",
-      "ref": "RapBoss"
-     }
-    ],
-    "surprise": 3,
-    "prompt": "Mon rêve niche",
-    "genre": "podcast",
-    "force": 2.2,
-    "rejet": [],
-    "faits_texte": [
-     "j'ai en favori les podcasts : « OuiHustle », « Dans Le Monde de... : Beatmaking & DJing Talk », « BPM - Le podcast des beatmakers », « De l'autre côté », « RapBoss »"
-    ]
-   },
-   {
-    "section": "reve",
-    "fait_utilise": "j'ai écouté « Ta Encendio » de Oro Solido à 1h un samedi",
-    "forme": "hyperbole",
-    "card": "que quelqu'un lance Ta Encendio à 1h un samedi et que tout le monde hurle",
-    "reaction": "j'arrive, je hurle les paroles avec toi",
-    "ouverture": "Ta Encendio à 1h un samedi, tu veux qu'on l'organise ?",
-    "faits": [
-     "f25"
-    ],
-    "preuves": [],
-    "surprise": 3,
-    "prompt": "Mon rêve niche",
-    "genre": "tard_écoutes",
-    "force": 2.3,
-    "rejet": [],
-    "faits_texte": [
-     "j'ai écouté « Ta Encendio » de Oro Solido à 1h un samedi"
-    ]
-   }
-  ],
-  "rejetes": [
-   {
-    "section": "entendre",
-    "fait_utilise": "on a tous les deux SAIONTHEBEAT, 13 fans sur tout Deezer",
-    "forme": "hyperbole",
-    "card": "SAIONTHEBEAT, 13 fans, on doit être les seuls à se croiser là, c'est un signe",
-    "reaction": "c'est un signe, je prépare le fan club",
-    "ouverture": "SAIONTHEBEAT dans ta musique aussi, on est vraiment 13 sur terre ?",
-    "faits": [
-     "f4"
-    ],
-    "preuves": [],
-    "surprise": 5,
-    "prompt": "On est faits pour s'entendre",
-    "genre": "artiste_rare",
-    "force": 2.94,
-    "rejet": [
-     "trop de virgules"
-    ]
-   },
-   {
-    "section": "embrouille",
-    "fait_utilise": "team album sur Tyler, The Creator : toi CHROMAKOPIA, moi IGOR",
-    "forme": "comparatif",
-    "card": "IGOR >>> CHROMAKOPIA, dis-moi l'inverse en face",
-    "reaction": "CHROMAKOPIA gagne, je te le prouve en face",
-    "ouverture": "IGOR ou CHROMAKOPIA, tranche vite avant qu'on s'embrouille",
-    "faits": [
-     "f19"
-    ],
-    "preuves": [],
-    "surprise": 2,
-    "prompt": "On va s'embrouiller sur",
-    "genre": "team_album",
-    "force": 2.33,
-    "rejet": [
-     "recopie un exemple"
-    ]
-   },
-   {
-    "section": "take",
-    "fait_utilise": "j'ai banni « Validée (Booba) » de mes recos, alors que Booba est dans ta bibliothèque",
-    "forme": "aveu",
-    "card": "Validée de Booba est mid, je l'ai banni de mes recos et je m'excuserai pas",
-    "reaction": "Booba reste Booba, ton avis est mid",
-    "ouverture": "Validée de Booba, pourquoi tu l'as banni vraiment ?",
+    "card": "Validée de Booba, je la zappe direct et je m'excuserai pas",
+    "reaction": "Booba mérite mieux que ça, tu vas devoir t'expliquer",
+    "ouverture": "Validée de Booba, qu'est-ce qu'elle t'a fait pour mériter ça ?",
     "faits": [
      "f36"
     ],
@@ -8519,17 +8368,20 @@
     "prompt": "La take avec laquelle je vais mourir",
     "genre": "banni",
     "force": 3,
-    "rejet": [
-     "recopie un exemple"
+    "rejet": [],
+    "faits_texte": [
+     "j'ai banni de mes recommandations « Validée (Booba) », alors que Booba est dans ta bibliothèque"
     ]
-   },
+   }
+  ],
+  "reserve": [
    {
     "section": "take",
-    "fait_utilise": "j'ai banni « A7 (SCH) » de mes recos, alors que SCH est dans ta bibliothèque",
+    "fait_utilise": "j'ai banni A7 de SCH de mes recommandations, alors que SCH est chez toi",
     "forme": "defi",
-    "card": "A7 de SCH est surcoté, change mon avis, je l'ai banni",
-    "reaction": "A7 est un classique, je te le prouve",
-    "ouverture": "A7 de SCH banni, tu veux vraiment qu'on en parle ?",
+    "card": "A7 de SCH est surcoté, change mon avis si tu peux",
+    "reaction": "A7 de SCH, je te le passe, tu vas changer d'avis",
+    "ouverture": "A7 de SCH surcoté ? je te laisse trois minutes pour t'expliquer",
     "faits": [
      "f38"
     ],
@@ -8544,8 +8396,155 @@
     "prompt": "La take avec laquelle je vais mourir",
     "genre": "banni",
     "force": 3,
+    "rejet": [],
+    "faits_texte": [
+     "j'ai banni de mes recommandations « A7 (SCH) », alors que SCH est dans ta bibliothèque"
+    ]
+   },
+   {
+    "section": "entendre",
+    "fait_utilise": "nous avons tous les deux CampMasters, 259 fans sur tout Deezer",
+    "forme": "hyperbole",
+    "card": "CampMasters dans nos deux écoutes, on est les seuls au monde, c'est un signe",
+    "reaction": "un signe oui, tu me files ta meilleure recommandation CampMasters ?",
+    "ouverture": "CampMasters, c'est toi qui m'as piégé ? je veux savoir comment tu connais",
+    "faits": [
+     "f5"
+    ],
+    "preuves": [],
+    "surprise": 4,
+    "prompt": "On est faits pour s'entendre",
+    "genre": "artiste_rare",
+    "force": 2.29,
+    "rejet": [],
+    "faits_texte": [
+     "on a tous les deux CampMasters (3 titres chez toi, 1 chez moi), 259 fans sur tout Deezer"
+    ]
+   },
+   {
+    "section": "entendre",
+    "fait_utilise": "même son liké par les deux : PRÉSIDENTIEL de Yvnnis",
+    "forme": "defi",
+    "card": "PRÉSIDENTIEL de Yvnnis en like chez nous deux, je dis ça je dis rien",
+    "reaction": "tu dis rien mais tu penses fort, on en parle ?",
+    "ouverture": "PRÉSIDENTIEL de Yvnnis, tu l'écoutes plutôt à quel moment de la journée ?",
+    "faits": [
+     "f2"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "prompt": "On est faits pour s'entendre",
+    "genre": "meme_like",
+    "force": 3,
+    "rejet": [],
+    "faits_texte": [
+     "même son liké par les deux : « PRÉSIDENTIEL » de Yvnnis (74364 fans sur Deezer)"
+    ]
+   },
+   {
+    "section": "embrouille",
+    "fait_utilise": "même artiste, autre époque : USHER, toi 2004, moi 2014",
+    "forme": "defi",
+    "card": "USHER de 2014 passe devant celui de 2004, change mon avis",
+    "reaction": "USHER de 2004 te met KO, je te l'envoie ce soir",
+    "ouverture": "USHER de 2004 ou 2014, ta réponse va décider si on reste ensemble",
+    "faits": [
+     "f14"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "prompt": "On va s'embrouiller sur",
+    "genre": "epoque",
+    "force": 3.0,
+    "rejet": [],
+    "faits_texte": [
+     "même artiste, autre époque : USHER, toi tu écoutes surtout ses titres de 2004, moi ceux de 2014"
+    ]
+   },
+   {
+    "section": "embrouille",
+    "fait_utilise": "qui est le plus fan de Josman : moi 42 titres, toi 4",
+    "forme": "aveu",
+    "card": "Josman, je m'excuserai pas, mon camp est plus fourni que le tien",
+    "reaction": "4 titres bien choisis valent mieux que 42 au hasard, non ?",
+    "ouverture": "Josman, c'est quoi ton top 3 ? je suis curieux de te lire",
+    "faits": [
+     "f10"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "prompt": "On va s'embrouiller sur",
+    "genre": "plus_fan",
+    "force": 4.5,
+    "rejet": [],
+    "faits_texte": [
+     "qui est le plus fan de Josman : moi j'ai 42 titres de Josman, toi seulement 4"
+    ]
+   },
+   {
+    "section": "take",
+    "fait_utilise": "écouter de la musique le matin pour 33 % de mon temps, toi 3 %",
+    "forme": "classement",
+    "card": "top 1 des moments d'écoute : le matin, le reste est mid",
+    "reaction": "l'après-midi gagne, je te le prouve avec une playlist",
+    "ouverture": "écouter le matin, tu fais ça vraiment ou c'est du bluff ?",
+    "faits": [
+     "f23"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "prompt": "La take avec laquelle je vais mourir",
+    "genre": "moment",
+    "force": 3.0,
+    "rejet": [],
+    "faits_texte": [
+     "moment d'écoute : moi j'écoute le matin pour 33 % de mon temps, toi pour 3 %"
+    ]
+   }
+  ],
+  "rejetes": [
+   {
+    "section": "reve",
+    "fait_utilise": "un des derniers sons reconnus avec Song Catcher : Fluid (Gwamz)",
+    "forme": "aveu",
+    "card": "que Song Catcher reconnaisse un son de Gwamz dans un bar et qu'on se regarde",
+    "reaction": "je sors mon téléphone dès qu'un son de Gwamz passe, promis",
+    "ouverture": "Gwamz, tu l'as capté où ? je veux savoir où tu traînes",
+    "faits": [
+     "f41"
+    ],
+    "preuves": [
+     {
+      "kind": "songcatcher",
+      "personne": "b",
+      "ref": "Fluid (Gwamz)"
+     }
+    ],
+    "surprise": 3,
+    "prompt": "Mon rêve niche",
+    "genre": "catcher",
+    "force": 1.6,
     "rejet": [
-     "recopie un exemple"
+     "trop long"
+    ]
+   },
+   {
+    "section": "reve",
+    "fait_utilise": "j'ai écouté Ta Encendio de Oro Solido à 1h un samedi",
+    "forme": "hyperbole",
+    "card": "que Ta Encendio d'Oro Solido passe à 1h un samedi et que tout le monde crie",
+    "reaction": "je crie le premier, on se retrouve à 1h samedi ?",
+    "ouverture": "Ta Encendio d'Oro Solido, tu l'écoutes encore à 1h du matin ?",
+    "faits": [
+     "f25"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "prompt": "Mon rêve niche",
+    "genre": "tard_écoutes",
+    "force": 2.3,
+    "rejet": [
+     "trop long"
     ]
    }
   ],
@@ -8560,7 +8559,7 @@
    },
    {
     "type": "concert",
-    "texte": "Garde ta place pour 112 en concert"
+    "texte": "Retrouve 112 en concert près de chez toi"
    }
   ],
   "nb_proposes": 13,
@@ -8569,12 +8568,12 @@
  "metriques": {
   "modele": "anthropic/claude-haiku-5.5",
   "exploration": {
-   "secondes": 17.7,
-   "cout_usd": 0.046036
+   "secondes": 19.8,
+   "cout_usd": 0.04706
   },
   "infos_profil": {
-   "secondes": 3.5,
-   "cout_usd": 0.000822
+   "secondes": 3.4,
+   "cout_usd": 0.0008335
   }
  }
 }

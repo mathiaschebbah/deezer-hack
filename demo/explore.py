@@ -23,7 +23,7 @@ from prompts import DATA_CARDS, PAR_SECTION, SECTIONS
 FORMES = ['comparatif', 'defi', 'aveu', 'conditionnel', 'classement', 'ultimatum', 'hyperbole']
 # les exemples du prompt : une carte qui en recopie un bout (4 mots d'affilée) est rejetée
 # les marqueurs permis ("change mon avis"...) sont retirés des exemples avant comparaison : les réutiliser est voulu
-MARQUEURS = re.compile(r"change mon avis|je dis ça je dis rien|je m'excuserai pas|red flag|green flag|la base|validé|askip|mid", re.I)
+MARQUEURS = re.compile(r"\b(change mon avis|je dis ça je dis rien|je m'excuserai pas|red flag|green flag|la base|validé|askip|mid|banni de mes recos)\b", re.I)
 EXEMPLES = [MARQUEURS.sub(' ', x.lower()) for x in re.findall(r"<exemple[^>]*>(.*?)</exemple>", DATA_CARDS)]
 
 HISTORY = Path(__file__).parent / 'data' / 'history.json'
@@ -308,7 +308,7 @@ def check(c, facts, raw, names):
         why.append('section sans le bon type de fait')
     if any(n in c['card'].lower() for n in names) or re.search(r"\b(il|elle|lui|ils|elles)\b", c['card'].lower()):
         why.append('troisième personne')
-    if len(c['card'].split()) > 18 or len(c['reaction'].split()) > 16 or len(c['ouverture'].split()) > 20:
+    if len(c['card'].split()) > 14 or len(c['reaction'].split()) > 14 or len(c['ouverture'].split()) > 20:
         why.append('trop long')
     cited = ' '.join(f['fait'] for f in used)
     if any(n not in cited for t in (c['card'], c['reaction'], c['ouverture'])
@@ -341,6 +341,15 @@ def check(c, facts, raw, names):
     return why
 
 
+def markers(c):
+    return {m.group(0).lower() for m in MARQUEURS.finditer(c['card'])} - {'banni de mes recos'}
+
+
+def opening(c):
+    """Les deux premiers mots de la carte, sans les noms : deux cartes qui démarrent pareil se ressemblent."""
+    return ' '.join(re.findall(r"[a-zà-ÿ']+", c['card'].lower())[:2])
+
+
 def key(c):
     return hashlib.sha1('|'.join(sorted(c['faits']) + sorted(p['ref'] for p in c['preuves'])).encode()).hexdigest()[:12]
 
@@ -362,6 +371,9 @@ def explore(pa, pb, concerts):
         header = SECTIONS[c['section']]
         if c['card'].lower().startswith(header.lower()):   # en-tête répété : on le retire plutôt que de jeter la carte
             c['card'] = c['card'][len(header):].lstrip(' :,.-')
+        # pas d'article devant un artiste cité : "USHER", pas "l'USHER"
+        for name in {p['ref'] for i in c['faits'] if i in facts for p in facts[i]['preuves'] if p['kind'] == 'artiste'}:
+            c['card'] = re.sub(r"\b(?:l'|le |la )(?=" + re.escape(name) + r"\b)", '', c['card'], flags=re.I)
         # pas de point : on retire les points de fin de phrase, pas ceux des noms ("Mary J. Blige", "T.O.K")
         c['card'] = re.sub(r"(?<=[a-zà-ÿ0-9)»])\.(?=\s|$)", '', c['card']).strip()
         why = check(c, facts, raw, names)
@@ -377,7 +389,8 @@ def explore(pa, pb, concerts):
         anchors = set(c['faits']) | {p['ref'] for p in c['preuves']}
         same = [p for p in picked if p['section'] == c['section']]
         ok = (len(same) < PAR_SECTION[c['section']] and not anchors & used and all(p['genre'] != c['genre'] for p in same)
-              and all(p['forme'] != c['forme'] for p in picked))   # cinq formes différentes dans un jeu
+              and all(opening(p) != opening(c) for p in picked)   # l'étiquette de forme du LLM n'est pas fiable : on compare les débuts
+              and not markers(c) & {m for p in picked for m in markers(p)})   # chaque marqueur une fois par jeu, sinon il devient un tic
         (picked if ok else reserve).append(c)
         if ok:
             used |= anchors

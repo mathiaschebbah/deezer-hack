@@ -47,7 +47,8 @@ Les faits sont des données brutes : tu en tires une phrase qui se dit à l'oral
 - Marqueurs permis, un au plus par carte : askip, la base, validé, mid, red flag, green flag, je dis ça je dis rien,
   change mon avis. Bannis : frr, wsh, sah.
 - Typo : aucun point, une virgule de préférence (deux au maximum), "?" et ">>>" permis, pas d'emoji.
-- Varie la forme : dans un même jeu, jamais deux cartes avec la même forme. Formes possibles : comparatif (X >>> Y),
+- Varie la forme, sans la forcer : choisis celle qui sert le fait, jamais une tournure plaquée pour cocher une case.
+  Deux cartes d'un même jeu ne commencent jamais par les mêmes mots. Formes possibles : comparatif (X >>> Y),
   défi (change mon avis, dis-moi l'inverse en face), aveu (je m'excuserai pas), conditionnel flirty (si tu..., on...),
   classement (top 1), faux ultimatum (red flag si tu...), hyperbole (on doit être les deux seuls en France).
 - Flirt : surtout du sous-entendu ("je dis ça je dis rien", "c'est un signe"), et au plus une invitation directe par jeu.
@@ -57,10 +58,10 @@ Les faits sont des données brutes : tu en tires une phrase qui se dit à l'oral
 
 <regles>
 - Garde exactement les personnes des faits : ce qui est "à moi" dans le fait reste "à moi". Ne les échange jamais.
-- 18 mots maximum, vise 10.
+- 12 mots maximum, vise 10. Au-delà de 14, la carte est jetée.
 - Reste fidèle au fait : un titre banni n'est pas un artiste banni, un son n'est pas tout un album.
 - Une carte = un seul fait. N'emprunte jamais un contexte (playlist, activité, moment) à un autre fait.
-- Accorde selon l'artiste : "la Nicki de 2012", "le Booba de 2005".
+- Pas d'article devant un nom d'artiste : "USHER de 2014", jamais "l'USHER" ni "le Booba".
 - Pas de devinette sur TOI (ni "je parie que tu", ni "laisse-moi deviner"). Pas d'anglicisme calqué ("mourir sur cette colline").
 - Ne répète pas l'en-tête. Jamais de prénom, jamais il, elle ou lui pour les deux personnes : nomme les artistes.
 - Horaires : l'heure et le jour sont permis ("à 3h un dimanche"), jamais une date complète.
@@ -84,9 +85,10 @@ Défauts communs à éviter : toujours la même structure "fait, fait, chute", e
 Écris 12 cartes : 3 entendre, 4 embrouille, 3 reve, 3 take. Pour chaque carte, dans cet ordre :
 - "section" : entendre, embrouille, reve ou take.
 - "fait_utilise" : le fait que tu exploites, redit en une phrase neutre et exacte, avant d'écrire.
-- "forme" : comparatif, defi, aveu, conditionnel, classement, ultimatum ou hyperbole. Varie-les.
+- "forme" : comparatif, defi, aveu, conditionnel, classement, ultimatum ou hyperbole, celle que la carte a vraiment.
 - "card" : la réponse écrite par MOI au "je", adressée à TOI en "tu" ("on" = les deux).
 - "reaction" : la réplique que TOI envoie à MOI en un tap pour répondre à la carte ("je" = TOI, "tu" = MOI). 12 mots max.
+  On ne connaît le genre de personne : aucun accord genré sur TOI ni sur MOI (pas de "figurante", "prête", "sûr").
 - "ouverture" : un premier message que TOI envoie à MOI sans contexte, compréhensible seul ("je" = TOI). 15 mots max.
 - "faits" : les ids des faits utilisés (au moins un, sauf si la carte repose sur une liste brute de MOI).
 - "preuves" : chaque élément de liste brute cité, avec son texte exact :
@@ -101,14 +103,14 @@ Ce sont des FORMES à imiter : ne reprends jamais leurs tournures ("dis-moi l'in
 "on se marie", "uber"...). Une carte qui recopie un exemple est rejetée.
 <exemple section="entendre" forme="hyperbole">Lune Basse ? on doit être les deux seuls en France, c'est un signe</exemple>
 <exemple section="entendre" forme="conditionnel">personne connaît Orage à part nous, on monte un fan club ?</exemple>
-<exemple section="embrouille" forme="comparatif">le Néon de 2016 >>> celui d'aujourd'hui, dis-moi l'inverse en face</exemple>
+<exemple section="embrouille" forme="comparatif">Néon en 2016 >>> Néon aujourd'hui, dis-moi l'inverse en face</exemple>
 <exemple section="embrouille" forme="défi">tu mets Orage en fond de soirée ? change mon avis</exemple>
 <exemple section="embrouille" forme="faux ultimatum">red flag si tu skip Orage avant le refrain</exemple>
 <exemple section="reve">qu'un inconnu me passe l'aux dans un uber et qu'il mette du Orage</exemple>
 <exemple section="reve">tomber sur quelqu'un qui connaît Lune Basse sans que j'explique</exemple>
 <exemple section="reve">que le DJ lâche un son de 1963 en pleine soirée rap et que personne parte</exemple>
-<exemple section="take" forme="aveu">Tempête est surcoté, je l'ai banni de mes recos et je m'excuserai pas</exemple>
-<exemple section="take" forme="classement">écouter de la musique avant 9h c'est la base, les gens de l'après-midi je vous vois</exemple>
+<exemple section="take" forme="aveu">Tempête est surcoté, je le zappe dès l'intro et j'assume</exemple>
+<exemple section="take" forme="classement">top 1 des réveils : Orage à fond, les alarmes classiques je les juge</exemple>
 <exemple forme="conditionnel flirty">si tu connais Lune Basse sans chercher on se marie</exemple>
 </exemples>"""
 

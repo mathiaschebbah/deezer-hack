@@ -579,6 +579,14 @@ def stage_root(account):
         list(ex.map(lambda c: run(account, chain_name(c), '', c), chains))
 
 
+def settle(job):
+    """Attend une tâche ; une erreur (réseau coupé, DNS) est journalisée au lieu de tuer tout le fil du compte (B, 29/11)."""
+    try:
+        return job.result()
+    except Exception as e:  # noqa: BLE001
+        print(f"[{datetime.now().strftime('%H:%M:%S')}] tâche abandonnée : {type(e).__name__} {str(e)[:120]}", flush=True)
+
+
 def ids(sql, *params):
     with DB_LOCK:
         return [r[0] for r in CON.execute(sql, params).fetchall()]
@@ -610,7 +618,7 @@ def stage_combos(account, other):
     if user_ids:
         jobs.append(pool.submit(one, account, 'usersByIds', 'A+B', {'ids': user_ids}))
     for j in jobs:
-        j.result()
+        settle(j)
     jobs = []
     # playlists de ce compte (les siennes, ses favoris, ses recommandations) : une requête chacune, avec la liste brute des titres
     scope_pl = ("SELECT DISTINCT child_id FROM relations WHERE account=? AND child_type='Playlist' AND (relation LIKE 'PrivateUser.%' "
@@ -620,7 +628,7 @@ def stage_combos(account, other):
     for pid in pls:
         jobs.append(pool.submit(one, account, 'playlist', pid, {'playlistId': pid}, ladder=[(1, 100, True), (0, 100, False)]))
     for j in jobs:
-        j.result()
+        settle(j)
     # contenus intelligents, Flow, mixes
     smart = ['discovery', 'monthly-top', 'yearly-top', 'new-releases', 'family'] + [f'inspired-by-{i}' for i in range(1, 11)]
     smart += q("SELECT DISTINCT id FROM entities WHERE type='SmartTracklist'")
@@ -671,7 +679,7 @@ def stage_combos(account, other):
         jobs.append(pool.submit(one, account, 'search', term, {'query': term}))
         jobs.append(pool.submit(one, account, 'instantSearch', term, {'query': term}))
     for j in jobs:
-        j.result()
+        settle(j)
     jobs = []
     # sections et canaux découverts dans les pages, groupes, files d'écoute, concerts, clubs
     for sid in q("SELECT DISTINCT id FROM entities WHERE type LIKE '%Section'"):
@@ -706,7 +714,7 @@ def stage_combos(account, other):
     for typ, x in sample.items():
         jobs.append(pool.submit(one, account, 'node', typ, {'id': x}, ladder=[(1, 20, True)]))
     for j in jobs:
-        j.result()
+        settle(j)
     # catalogue en lots : titres, albums, artistes, podcasts, épisodes (une fois par identifiant, via le compte qui l'a vu)
     for typ, root, size, ladder in (('Track', 'tracksByIds', 50, [(2, 10, True), (1, 10, False)]),
                                     ('Album', 'albumsByIds', 50, [(1, 10, True), (0, 10, False)]),
@@ -732,7 +740,7 @@ def stage_combos(account, other):
         for chunk in batched(todo, size):
             jobs.append(pool.submit(one, account, root, ','.join(chunk), {'ids': chunk}, ladder=ladder, paginate=False))
         for j in jobs:
-            j.result()
+            settle(j)
         jobs = []
     # pages artistes détaillées : favoris et plus écoutés (top titres, discographie, artistes liés, concerts, playlists)
     deep = q("SELECT DISTINCT child_id FROM relations WHERE account=? AND child_type='Artist' AND "
@@ -741,7 +749,7 @@ def stage_combos(account, other):
         jobs.append(pool.submit(one, account, 'artist', aid, {'artistId': aid}, ladder=[(2, 25, True), (1, 25, False)],
                                 paginate=False, heavy=True))
     for j in jobs:
-        j.result()
+        settle(j)
     pool.shutdown()
 
 
@@ -789,7 +797,7 @@ def stage_deep(account, other):
         for i in range(3):
             jobs.append(pool.submit(one, account, 'flowConfig', f'{fid} tirage {i + 1}', {'flowConfigId': fid}, heavy=True))
     for j in jobs:
-        j.result()
+        settle(j)
     jobs = []
     # titres qui comptent : favoris, plus écoutés, historique récent -> titres liés, recommandations, paroles
     tracks = q("SELECT child_id FROM relations WHERE account=? AND child_type='Track' AND (relation LIKE 'PrivateUser.userFavorites%' "
@@ -800,7 +808,7 @@ def stage_deep(account, other):
         jobs.append(pool.submit(one, account, 'tracksByIds', 'profond ' + ','.join(chunk), {'ids': chunk},
                                 ladder=[(1, 10, True), (0, 10, False)], paginate=False, heavy=True))
     for j in jobs:
-        j.result()
+        settle(j)
     jobs = []
     # artistes : favoris, écoutés, puis les plus présents dans la bibliothèque ; albums favoris ; playlists du compte
     done = set(q("SELECT variant FROM endpoint_status WHERE account=? AND endpoint='artist' AND ok=1", account))
@@ -824,7 +832,7 @@ def stage_deep(account, other):
     for term in list(dict.fromkeys(t for t in terms if t))[:20]:
         jobs.append(pool.submit(one, account, 'search', 'profond ' + term, {'query': term}, ladder=[(2, 50, True), (1, 50, False)]))
     for j in jobs:
-        j.result()
+        settle(j)
     pool.shutdown()
 
 
