@@ -69,6 +69,22 @@ docker run -d --name echo-pg -p 127.0.0.1:54329:5432 -e POSTGRES_HOST_AUTH_METHO
 
 Tests : `cd echo && ../starter/.venv/bin/python -m unittest discover -s tests -t .`
 
+## Évaluer le prompt
+
+`cd echo && ../starter/.venv/bin/python -m evals.cards 4 sortie.json` génère 4 jeux en parallèle sur les vrais profils,
+chacun avec un historique vierge, et les note par le code : cartes acceptées dès le premier appel, appels, coût, longueur,
+raisons de rejet. Mesures du 29/11 avec Opus 5.5 en effort low, 4 jeux par version :
+
+| Version | Acceptées au 1er appel (sur 5) | Appels par jeu | Coût par jeu | Rejets |
+|---|---|---|---|---|
+| Référence | 4,50 | 1,75 | 0,099 $ | trop long, recopie d'exemple, généralisation |
+| Règles positives avec leur raison, longueur cohérente avec le code | 4,75 | 1,25 | 0,079 $ | trop long |
+| Plus une consigne d'ancrage des icebreakers (annulée) | 3,25 | 2,00 | 0,111 $ | trop long ×5 |
+| Version retenue : la 2e sans l'exemple cité, recopié tel quel | 4,25 | 1,75 | 0,097 $ | trop long ×3 |
+
+Les écarts restent dans le bruit à 4 jeux (environ ±0,8 carte) : la version retenue s'aligne sur les recommandations
+d'Anthropic sans régression mesurable, sans gain démontré. Chaque jeu finit à 5 cartes sur 5 grâce à la réécriture ciblée.
+
 ## Déployer sur Nerdit
 
 L'image (`Dockerfile`) sert la maquette et `data/demo.json` ; la régénération, qui lit la base, reste locale.

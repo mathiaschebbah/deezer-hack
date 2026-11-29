@@ -5,6 +5,7 @@ Le code compte, croise, compare et date ; le LLM n'invente ni chiffre ni compara
 Le prompt est dans cards/prompts.py.
 """
 import json
+import re
 import os
 from pathlib import Path
 
@@ -44,11 +45,13 @@ SCHEMA = {
 }
 
 
-def generate(pa, pb, concerts):
+def generate(pa, pb, concerts, history=HISTORY):
     con = db.connect()
     facts, raw = mine(pa, pb, con)
     con.close()
-    history = {'seen': [], 'cartes': [], **(json.loads(HISTORY.read_text()) if HISTORY.is_file() else {})}
+    path, history = Path(history), {'seen': [], 'cartes': []}
+    if path.is_file():
+        history.update(json.loads(path.read_text()))
     base = {'faits': [{'id': i, 'famille': f['famille'], 'fait': f['fait']} for i, f in facts.items()],
             'listes_brutes': {'TOI': raw['a'], 'MOI': raw['b']},
             'concerts_proches': [c['name'] for c in concerts][:8],
@@ -102,6 +105,7 @@ def generate(pa, pb, concerts):
             if c['rejet']:
                 rejected.append(c)
                 continue
+            c['appel'] = attempt
             picked.append(c)
             used |= anchors(c)
     picked.sort(key=lambda c: list(SECTIONS).index(c['section']))
@@ -112,7 +116,7 @@ def generate(pa, pb, concerts):
             c[f] = fix_case(c[f], cited)
         c['faits_texte'] = [facts[i]['fait'] for i in c['faits'] if i in facts]
     seen |= {key(c) for c in picked}
-    HISTORY.write_text(json.dumps({'seen': sorted(seen)[-300:], 'cartes': (history['cartes'] + [c['card'] for c in picked])[-40:]},
+    path.write_text(json.dumps({'seen': sorted(seen)[-300:], 'cartes': (history['cartes'] + [c['card'] for c in picked])[-40:]},
                                   ensure_ascii=False, indent=1), encoding='utf-8')
     metrics = {'secondes': round(sum(m['secondes'] for m in calls), 1), 'cout_usd': round(sum(m['cout_usd'] or 0 for m in calls), 4),
                'appels': len(calls)}

@@ -176,8 +176,8 @@ function plus() {
 }
 
 function bestIce() {
-  const qs = D.texte.icebreakers || [], rank = q => q.situation === 'album' ? 0 : q.situation === 'ouverture' ? 1 : 2;
-  return qs.slice().sort((x, y) => rank(x) - rank(y))[0]?.question || '';
+  const qs = D.texte.icebreakers || [];
+  return (qs.find(q => q.situation === 'embrouille') || qs[0])?.question || '';
 }
 const dzIce = q => `<button type="button" class="dzice" data-ice><span class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">pour lancer la conversation</span></span><span class="iq">${esc(q)}</span></button>`;
 
@@ -203,7 +203,7 @@ const hhmm = () => new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minu
 const say = texte => msgs.push({de: 'a', texte, heure: hhmm()});
 
 function ideas() {
-  const ctas = D.texte.cta || D.exploration?.cta || [], show1 = D.commun.concerts?.[0];
+  const ctas = D.texte.cta || [];
   const card = (kind, label, texte, action = '') => used.has(texte) ? '' :
     `<div class="dzice ice ${kind}" role="button" tabindex="0" data-txt="${esc(texte)}"><span class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">d'après vos écoutes</span><span class="kind">${label}</span></span><span class="iq">${esc(texte)}</span>${action}</div>`;
   const ACT = {mix: ['Mix', 'Créer la playlist'], concert: ['Concert', 'M\'alerter'], album: ['Album', 'Ajouter aux favoris']};

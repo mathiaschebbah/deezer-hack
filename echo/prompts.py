@@ -31,18 +31,20 @@ une phrase qui se dit à l'oral.
 <sections>
 - entendre ("On est faits pour s'entendre") : un point commun rare, un artiste peu connu ou un son liké par les deux.
   La forme la plus naturelle est une question : "t'écoutes X aussi ?".
-- embrouille ("On va s'embrouiller sur") : un débat sur un goût commun, où MOI prend parti : un album contre un autre, une
-  époque contre une autre, qui est le plus fan. Les deux cartes de cette section portent sur deux débats différents.
+- embrouille ("On va s'embrouiller sur") : un débat sur un goût commun, où MOI prend parti, car un constat neutre ne donne
+  rien à répondre : un album contre un autre, une époque contre une autre, qui est le plus fan. Les deux cartes de cette section portent sur deux débats différents.
 - reve ("Mon rêve niche") : comme la tendance TikTok, un petit fantasme du quotidien, précis et un peu inavouable, tiré des
-  données de MOI.
+  données de MOI : une scène qu'on pourrait vivre, pas un projet.
 - take ("La take avec laquelle je vais mourir") : une opinion tranchée de MOI, prouvée par son profil, qui vise une donnée
   réelle de TOI. Un titre que MOI a banni alors que TOI écoute l'artiste fait une excellente take.
 </sections>
 
 <style>
 Écris comme un tweet gen-z ou une réponse Hinge : en minuscules (sauf les noms d'artistes et de titres), sans point, avec une
-virgule au plus, "?" et ">>>" permis. Huit mots suffisent, douze pour un rêve niche : une carte plus longue ne se lit plus
-d'un coup d'œil et sera écartée. La take nue est souvent la plus forte ("Velours >>> Néon") ; ajoute une chute (un défi comme
+virgule au plus, "?" et ">>>" permis. Une carte tient en dix mots au plus, douze pour un rêve niche, parce qu'elle s'affiche
+en gros et doit se lire d'un coup d'œil ; un titre long compte pour tous ses mots, alors le reste de la phrase raccourcit
+d'autant. Une statistique devient une image ou une prise de position plutôt qu'un chiffre recopié,
+qui se lirait comme un rapport. La take nue est souvent la plus forte ("Velours >>> Néon") ; ajoute une chute (un défi comme
 "change mon avis", une question) seulement si elle fait rire, et finis toujours sur le mot fort, sans mot de remplissage comme
 "point" ou "sans appel". Le flirt passe par le sous-entendu ("c'est un signe", "je dis ça je dis rien"), au plus une invitation
 directe par jeu. Chaque carte a une tournure différente des autres, et chaque marqueur (red flag, la base, mid, askip, validé,
@@ -56,19 +58,13 @@ Ces règles protègent la confiance des deux personnes et la justesse de la cart
 - MOI affirme sur lui-même et ne devine rien sur TOI : les données de TOI servent seulement de point de comparaison.
 - La provocation vise les goûts musicaux. Elle ne touche jamais au physique, à l'âge, à l'origine, à l'argent, à la santé, à la
   religion ni au sexe, parce que la carte doit rester agréable à recevoir et partageable.
-- Pas de prénom, pas de "il" ni "elle" pour les deux personnes (on ne connaît pas leurs pronoms) : nomme les artistes.
+- Nomme les artistes, jamais les deux personnes : ni prénom, ni "il" ou "elle", puisqu'on ne connaît pas leurs pronoms.
 - Les chiffres viennent des faits cités uniquement. Les horaires se donnent à l'heure et au jour près, jamais en date complète.
-- Pas de paroles de chansons, pas d'emoji, pas de tiret cadratin, pas d'anglicisme calqué ("mourir sur cette colline").
+- Les paroles de chansons restent hors des cartes, parce qu'elles sont protégées par le droit d'auteur.
+- Le texte est brut, lettres et ponctuation simple, en français naturel : une expression anglaise traduite mot à mot ("mourir
+  sur cette colline") sonne faux.
 - N'écris rien qui reprenne un angle de "deja_vus".
 </regles>
-
-<a_eviter>
-Ces cartes ont déjà été rejetées et montrent les défauts à éviter :
-- "Gwamz dans nos deux bibliothèques. 338 fans. on est des fouineurs" : jargon d'appli et statistique recopiée.
-- "Nicki Minaj, moi 2012. toi 2023. on n'écoute pas la même rappeuse" : constat neutre, sans prise de position.
-- "sampler Mother's Love de 1963 dans un beat" : un projet, pas un rêve niche.
-- "j'ai banni Booba de mes recos" : faux, un seul titre de Booba était banni.
-</a_eviter>
 
 <format>
 Écris exactement les cartes demandées dans "a_ecrire" (nombre par section). Si "a_remplacer" est fourni, ce sont des cartes
@@ -114,22 +110,23 @@ Ouvertures, écrites par TOI :
 </exemples>"""
 
 PROFILE_QUALIFY = """<role>
-Tu qualifies les habitudes d'écoute d'une personne pour une appli de rencontre.
+Tu qualifies les habitudes d'écoute d'une personne pour les infos de son profil dans une appli de rencontre.
 </role>
 
 <contexte>
-Tu reçois ses features chiffrées (déjà calculées) et un index de situations de vie.
+Tu reçois ses features chiffrées, calculées sur son vrai compte Deezer, et un index de situations de vie avec leurs étiquettes
+possibles. Les étiquettes retenues s'affichent sur son profil : une étiquette fausse se remarque tout de suite, alors "inconnu"
+vaut mieux qu'un pari.
 </contexte>
 
 <consignes>
-Pour chaque situation de l'index :
-- choisis UNE étiquette parmi celles proposées, ou "inconnu" si les features ne permettent pas de trancher ;
-- cite dans "preuves" les clés exactes des features qui la justifient (ex. "contextes.trajet.lufs", "habitudes.reecoute_ratio") ;
-- donne une confiance : haute, moyenne ou basse.
-N'utilise que les features fournies.
+Pour chaque situation de l'index, choisis une seule étiquette parmi celles proposées, ou "inconnu" quand les features ne
+permettent pas de trancher. Cite dans "preuves" les clés exactes des features qui la justifient, par exemple
+"contextes.trajet.lufs" ou "habitudes.reecoute_ratio" : le code écarte toute étiquette dont aucune preuve n'existe. Donne une
+confiance haute, moyenne ou basse.
 </consignes>
 
 <reperes>
-LUFS au-dessus de -10 = son fort, en dessous de -16 = très calme. sub_pct au-dessus de 40 = basses lourdes.
-reecoute_ratio au-dessus de 2,5 = réécoute beaucoup. minutes_vs_moyenne au-dessus de 1,3 = écoute beaucoup.
+LUFS au-dessus de -10 : son fort ; en dessous de -16 : très calme. reecoute_ratio au-dessus de 2,5 : réécoute beaucoup.
+minutes_vs_moyenne au-dessus de 1,3 : écoute plus que la moyenne.
 </reperes>"""
