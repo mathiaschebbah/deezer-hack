@@ -489,20 +489,10 @@
     "situation": "matin",
     "etiquette": "réveil énergique",
     "preuves": [
-     "periodes.morning_pct",
-     "contextes.reveil.lufs",
-     "contextes.reveil.tempo_bpm"
+     "contextes.reveil",
+     "periodes.morning_pct"
     ],
     "confiance": "moyenne"
-   },
-   {
-    "situation": "trajet",
-    "etiquette": "son fort dans les transports",
-    "preuves": [
-     "contextes.autre.lufs",
-     "son.lufs_moyen"
-    ],
-    "confiance": "basse"
    },
    {
     "situation": "sport",
@@ -516,11 +506,9 @@
    },
    {
     "situation": "soir",
-    "etiquette": "soirées en musique forte",
+    "etiquette": "écoute surtout le soir",
     "preuves": [
-     "periodes.evening_pct",
-     "son.lufs_moyen",
-     "moods.party_pct"
+     "periodes.evening_pct"
     ],
     "confiance": "moyenne"
    },
@@ -528,8 +516,7 @@
     "situation": "fete",
     "etiquette": "ambianceur ou ambianceuse",
     "preuves": [
-     "moods.party_pct",
-     "genres.Rap & Hip Hop.part_pct"
+     "moods.party_pct"
     ],
     "confiance": "moyenne"
    },
@@ -552,15 +539,6 @@
     "confiance": "haute"
    },
    {
-    "situation": "epoque",
-    "etiquette": "mélange les époques",
-    "preuves": [
-     "son.annee_mediane",
-     "son.part_avant_2015_pct"
-    ],
-    "confiance": "moyenne"
-   },
-   {
     "situation": "humeur",
     "etiquette": "musique pour se motiver",
     "preuves": [
@@ -568,7 +546,7 @@
      "moods.party_pct",
      "moods.happy_pct"
     ],
-    "confiance": "moyenne"
+    "confiance": "basse"
    },
    {
     "situation": "fan",
@@ -590,6 +568,12 @@
   ],
   "rejets": [
    {
+    "situation": "trajet",
+    "etiquette": "inconnu",
+    "preuves": [],
+    "confiance": "basse"
+   },
+   {
     "situation": "voiture",
     "etiquette": "inconnu",
     "preuves": [],
@@ -603,8 +587,16 @@
    },
    {
     "situation": "dormir",
-    "etiquette": "pas de musique pour dormir",
+    "etiquette": "inconnu",
     "preuves": [],
+    "confiance": "basse"
+   },
+   {
+    "situation": "epoque",
+    "etiquette": "inconnu",
+    "preuves": [
+     "son.annee_mediane"
+    ],
     "confiance": "basse"
    }
   ]
@@ -838,87 +830,97 @@
   "cards_b": [
    {
     "titre": "On est faits pour s'entendre",
-    "texte": "SAIONTHEBEAT a treize fans et deux sont ici",
+    "texte": "t'écoutes General C'mamane aussi ? c'est un signe",
     "type": "entendre",
-    "reaction": "les deux plus grands fans de SAIONTHEBEAT se trouvent enfin"
+    "reaction": "un signe clair, je prends"
    },
    {
     "titre": "On va s'embrouiller sur",
-    "texte": "Nicki Minaj c'est 2012 ou rien",
+    "texte": "J.O.$ >>> J.000.$",
     "type": "embrouille",
-    "reaction": "la Nicki Minaj de 2023 te dit bonjour"
+    "reaction": "J.000.$ gagne et je peux le prouver"
    },
    {
     "titre": "On va s'embrouiller sur",
-    "texte": "IGOR >>> CHROMAKOPIA",
+    "texte": "Justin Bieber de 2015 >>> Justin Bieber de 2025",
     "type": "embrouille",
-    "reaction": "CHROMAKOPIA gagne et je vais te le prouver"
+    "reaction": "faux, la vraie période c'est la mienne"
    },
    {
     "titre": "Mon rêve niche",
-    "texte": "que le DJ lance Ta Encendio à 1h samedi",
+    "texte": "faire la vaisselle à deux sur Bday 19-21",
     "type": "reve",
-    "reaction": "je connais le DJ, je peux arranger ça"
+    "reaction": "je lave, tu gères le son"
    },
    {
     "titre": "La take avec laquelle je vais mourir",
-    "texte": "Validée de Booba mérite le bannissement, change mon avis",
+    "texte": "2019 >>> 2023",
     "type": "take",
-    "reaction": "bannir Validée c'est un crime et je vais plaider"
+    "reaction": "faux, 2023 gagne et tu le sais"
    }
   ],
   "icebreakers": [
    {
-    "question": "j'ai deux titres de SAIONTHEBEAT, toi un seul, je préside le fan club",
+    "question": "General C'mamane c'est mon secret, tu l'as découvert comment ?",
     "situation": "entendre"
    },
    {
-    "question": "la Nicki Minaj de 2023 >>> 2012, pari sur un verre ?",
+    "question": "J.000.$ écrase tout, t'as un argument ?",
     "situation": "embrouille"
    },
    {
-    "question": "CHROMAKOPIA écrase IGOR, je te laisse un message pour pleurer",
+    "question": "Justin Bieber de 2025 gagne, je te fais une playlist preuve",
     "situation": "embrouille"
    },
    {
-    "question": "Ta Encendio à 1h ok, mais tu ouvres la piste",
+    "question": "vaisselle sur Bday 19-21 validé mais je fais que sécher, ok ?",
     "situation": "reve"
    },
    {
-    "question": "bannir Validée de Booba, j'exige un procès dès ce soir",
+    "question": "2023 écrase 2019, t'as un argument ?",
     "situation": "take"
    }
   ],
   "cta": [
    {
     "type": "mix",
-    "cible": "General C'mamane",
-    "texte": "notre mix General C'mamane, rien que pour nous",
+    "cible": "Jeune Morty",
+    "texte": "crée notre Shaker, Jeune Morty en premier puis notre mix",
     "track_ids": [
-     "2262033537",
-     "1288471422",
-     "3625818082",
-     "1288471432",
-     "3588549611",
-     "1288471412",
-     "1771641237",
-     "2107282197",
-     "1454589322"
+     "3725080652",
+     "3689480972",
+     "3689480932",
+     "3828265851",
+     "3689480892",
+     "3828265951",
+     "3689481022",
+     "3689480942",
+     "3828265971",
+     "3828265961",
+     "3828266001",
+     "3828266031",
+     "3828265881",
+     "3466611621",
+     "4235900382",
+     "4080440671",
+     "3409625031",
+     "3409624951",
+     "3802459082"
     ],
     "url": null
    },
    {
     "type": "album",
-    "cible": "J.O.$",
-    "texte": "ajoute J.O.$ à tes favoris et on en reparle",
-    "album_id": "221376362",
-    "url": "https://www.deezer.com/album/221376362"
+    "cible": "IGOR",
+    "texte": "ajoute IGOR à tes favoris, tu me remercieras",
+    "album_id": "97140952",
+    "url": "https://www.deezer.com/album/97140952"
    },
    {
     "type": "concert",
-    "cible": "PLK",
-    "texte": "active l'alerte du concert de PLK au Zénith",
-    "live_event_id": "11208741",
+    "cible": "Christophe Maé",
+    "texte": "Christophe Maé en live près de chez nous, c'est un signe",
+    "live_event_id": "11191311",
     "url": null
    }
   ]
@@ -8300,187 +8302,773 @@
   "insights": [
    {
     "section": "entendre",
-    "fait_utilise": "on a tous les deux SAIONTHEBEAT, 13 fans sur tout Deezer",
-    "forme": "hyperbole",
-    "card": "SAIONTHEBEAT a treize fans et deux sont ici",
-    "reaction": "les deux plus grands fans de SAIONTHEBEAT se trouvent enfin",
-    "ouverture": "j'ai deux titres de SAIONTHEBEAT, toi un seul, je préside le fan club",
+    "forme": "comparatif",
     "faits": [
-     "f4"
-    ],
-    "preuves": [],
-    "surprise": 4,
-    "prompt": "On est faits pour s'entendre",
-    "genre": "artiste_rare",
-    "force": 2.94,
-    "rejet": [],
-    "appel": 0,
-    "faits_texte": [
-     "on a tous les deux SAIONTHEBEAT (2 titres chez toi, 1 chez moi), 13 fans sur tout Deezer"
-    ]
-   },
-   {
-    "section": "embrouille",
-    "fait_utilise": "même artiste, autre époque : Nicki Minaj, toi surtout 2023, moi 2012",
-    "forme": "ultimatum",
-    "card": "Nicki Minaj c'est 2012 ou rien",
-    "reaction": "la Nicki Minaj de 2023 te dit bonjour",
-    "ouverture": "la Nicki Minaj de 2023 >>> 2012, pari sur un verre ?",
-    "faits": [
-     "f12"
+     "f6"
     ],
     "preuves": [],
     "surprise": 3,
-    "prompt": "On va s'embrouiller sur",
-    "genre": "epoque",
-    "force": 3.2,
+    "structure": "artiste_rare.entendre.00",
+    "genre": "artiste_rare",
+    "force": 2.25,
+    "prompt": "On est faits pour s'entendre",
+    "card": "t'écoutes General C'mamane aussi ? c'est un signe",
+    "reaction": "un signe clair, je prends",
+    "ouverture": "General C'mamane c'est mon secret, tu l'as découvert comment ?",
     "rejet": [],
-    "appel": 0,
+    "score": 13.433379077360094,
     "faits_texte": [
-     "même artiste, autre époque : Nicki Minaj, toi tu écoutes surtout ses titres de 2023, moi ceux de 2012"
+     "on a tous les deux General C'mamane (4 titres chez toi, 3 chez moi), 314 fans sur tout Deezer"
     ]
    },
    {
     "section": "embrouille",
-    "fait_utilise": "team album sur Tyler, The Creator : toi CHROMAKOPIA, moi IGOR",
     "forme": "comparatif",
-    "card": "IGOR >>> CHROMAKOPIA",
-    "reaction": "CHROMAKOPIA gagne et je vais te le prouver",
-    "ouverture": "CHROMAKOPIA écrase IGOR, je te laisse un message pour pleurer",
     "faits": [
-     "f19"
+     "f21"
     ],
     "preuves": [],
     "surprise": 2,
-    "prompt": "On va s'embrouiller sur",
+    "structure": "team_album.embrouille.00",
     "genre": "team_album",
-    "force": 2.33,
+    "force": 2.0,
+    "prompt": "On va s'embrouiller sur",
+    "card": "J.O.$ >>> J.000.$",
+    "reaction": "J.000.$ gagne et je peux le prouver",
+    "ouverture": "J.000.$ écrase tout, t'as un argument ?",
     "rejet": [],
-    "appel": 0,
+    "score": 13.454043285323811,
     "faits_texte": [
-     "team album sur Tyler, The Creator : toi c'est CHROMAKOPIA (4 titres), moi c'est IGOR (12 titres)"
+     "team album sur Josman : toi c'est J.000.$ (3 titres), moi c'est J.O.$ (12 titres)"
+    ]
+   },
+   {
+    "section": "embrouille",
+    "forme": "comparatif",
+    "faits": [
+     "f13"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "structure": "epoque.embrouille.00",
+    "genre": "epoque",
+    "force": 3.0,
+    "prompt": "On va s'embrouiller sur",
+    "card": "Justin Bieber de 2015 >>> Justin Bieber de 2025",
+    "reaction": "faux, la vraie période c'est la mienne",
+    "ouverture": "Justin Bieber de 2025 gagne, je te fais une playlist preuve",
+    "rejet": [],
+    "score": 11.746685590522917,
+    "faits_texte": [
+     "même artiste, autre époque : Justin Bieber, toi tu écoutes surtout ses titres de 2025, moi ceux de 2015"
     ]
    },
    {
     "section": "reve",
-    "fait_utilise": "MOI a écouté « Ta Encendio » de Oro Solido à 1h un samedi",
     "forme": "aveu",
-    "card": "que le DJ lance Ta Encendio à 1h samedi",
-    "reaction": "je connais le DJ, je peux arranger ça",
-    "ouverture": "Ta Encendio à 1h ok, mais tu ouvres la piste",
     "faits": [
-     "f25"
+     "f31"
     ],
     "preuves": [],
-    "surprise": 4,
+    "surprise": 3,
+    "structure": "playlist.reve.03",
+    "genre": "playlist",
+    "force": 1.5,
     "prompt": "Mon rêve niche",
-    "genre": "tard_écoutes",
-    "force": 2.3,
+    "card": "faire la vaisselle à deux sur Bday 19-21",
+    "reaction": "je lave, tu gères le son",
+    "ouverture": "vaisselle sur Bday 19-21 validé mais je fais que sécher, ok ?",
     "rejet": [],
-    "appel": 1,
+    "score": 11.72930816511414,
     "faits_texte": [
-     "j'ai écouté « Ta Encendio » de Oro Solido à 1h un samedi"
+     "j'ai une playlist « Bday 19-21 » (117 titres)"
     ]
    },
    {
     "section": "take",
-    "fait_utilise": "j'ai banni « Validée » de Booba de mes recos, alors que Booba est dans ta bibliothèque",
-    "forme": "defi",
-    "card": "Validée de Booba mérite le bannissement, change mon avis",
-    "reaction": "bannir Validée c'est un crime et je vais plaider",
-    "ouverture": "bannir Validée de Booba, j'exige un procès dès ce soir",
+    "forme": "comparatif",
     "faits": [
-     "f36"
+     "f34"
     ],
-    "preuves": [
-     {
-      "kind": "banni",
-      "personne": "b",
-      "ref": "Validée (Booba)"
-     }
-    ],
-    "surprise": 3,
+    "preuves": [],
+    "surprise": 2,
+    "structure": "epoque_globale.toi.take.08",
+    "genre": "epoque_globale",
+    "force": 1.5,
     "prompt": "La take avec laquelle je vais mourir",
-    "genre": "banni",
-    "force": 3,
+    "card": "2019 >>> 2023",
+    "reaction": "faux, 2023 gagne et tu le sais",
+    "ouverture": "2023 écrase 2019, t'as un argument ?",
     "rejet": [],
-    "appel": 0,
+    "score": 11.82756582510037,
     "faits_texte": [
-     "j'ai banni de mes recommandations « Validée (Booba) », alors que Booba est dans ta bibliothèque"
+     "époque : la moitié de mes titres sont sortis après 2019, des tiens après 2023"
     ]
    }
   ],
   "rejetes": [
    {
-    "section": "reve",
-    "fait_utilise": "j'ai une playlist « Morning » et j'écoute le matin pour 33 % de mon temps",
-    "forme": "aveu",
-    "card": "qu'on me réveille avec ma playlist Morning et un café déjà prêt",
-    "reaction": "je fais le café, tu gères le son",
-    "ouverture": "ta playlist Morning à 7h, très peu pour moi, je négocie midi",
+    "section": "entendre",
+    "forme": "ultimatum",
     "faits": [
-     "f29",
-     "f23"
+     "f1"
+    ],
+    "preuves": [],
+    "surprise": 4,
+    "structure": "meme_like.entendre.06",
+    "genre": "meme_like",
+    "force": 3,
+    "prompt": "On est faits pour s'entendre",
+    "card": "on a liké Ivoire Feeling tous les deux, tu me dois un date",
+    "reaction": "marché conclu, mais je choisis le bar",
+    "ouverture": "date accepté si Ivoire Feeling passe dans le bar",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 9.277646012920068
+   },
+   {
+    "section": "entendre",
+    "forme": "ultimatum",
+    "faits": [
+     "f2"
+    ],
+    "preuves": [],
+    "surprise": 4,
+    "structure": "meme_like.entendre.06",
+    "genre": "meme_like",
+    "force": 3,
+    "prompt": "On est faits pour s'entendre",
+    "card": "on a liké PRÉSIDENTIEL tous les deux, tu me dois un date",
+    "reaction": "marché conclu, mais je choisis le bar",
+    "ouverture": "date accepté si PRÉSIDENTIEL passe dans le bar",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 8.970937050987157
+   },
+   {
+    "section": "entendre",
+    "forme": "ultimatum",
+    "faits": [
+     "f3"
+    ],
+    "preuves": [],
+    "surprise": 4,
+    "structure": "meme_like.entendre.06",
+    "genre": "meme_like",
+    "force": 3,
+    "prompt": "On est faits pour s'entendre",
+    "card": "on a liké KITLÉ tous les deux, tu me dois un date",
+    "reaction": "marché conclu, mais je choisis le bar",
+    "ouverture": "date accepté si KITLÉ passe dans le bar",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 8.041405883448936
+   },
+   {
+    "section": "embrouille",
+    "forme": "comparatif",
+    "faits": [
+     "f8"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "structure": "epoque.embrouille.00",
+    "genre": "epoque",
+    "force": 5.4,
+    "prompt": "On va s'embrouiller sur",
+    "card": "Mary J. Blige de 2016 >>> Mary J. Blige de 1994",
+    "reaction": "faux, la vraie période c'est la mienne",
+    "ouverture": "Mary J. Blige de 1994 gagne, je te fais une playlist preuve",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 10.168803509898698
+   },
+   {
+    "section": "embrouille",
+    "forme": "classement",
+    "faits": [
+     "f15"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "structure": "meme_son.embrouille.04",
+    "genre": "meme_son",
+    "force": 3,
+    "prompt": "On va s'embrouiller sur",
+    "card": "LAISSE MOI dans radio zumba ? sa place c'est 2606 setlist",
+    "reaction": "radio zumba évidemment, viens débattre",
+    "ouverture": "LAISSE MOI dans radio zumba c'est logique, t'as quoi contre ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 10.833138444567473
+   },
+   {
+    "section": "embrouille",
+    "forme": "classement",
+    "faits": [
+     "f16"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "structure": "meme_son.embrouille.04",
+    "genre": "meme_son",
+    "force": 3,
+    "prompt": "On va s'embrouiller sur",
+    "card": "RR 9.1 dans Urbn Party ? sa place c'est Bday 23-1",
+    "reaction": "Urbn Party évidemment, viens débattre",
+    "ouverture": "RR 9.1 dans Urbn Party c'est logique, t'as quoi contre ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 10.173271130776012
+   },
+   {
+    "section": "embrouille",
+    "forme": "classement",
+    "faits": [
+     "f17"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "structure": "meme_son.embrouille.04",
+    "genre": "meme_son",
+    "force": 3,
+    "prompt": "On va s'embrouiller sur",
+    "card": "D BLOCK AFRIQUE dans Urbn Party ? sa place c'est Bday 19-21",
+    "reaction": "Urbn Party évidemment, viens débattre",
+    "ouverture": "D BLOCK AFRIQUE dans Urbn Party c'est logique, t'as quoi contre ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 10.638335868317652
+   },
+   {
+    "section": "embrouille",
+    "forme": "classement",
+    "faits": [
+     "f18"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "structure": "meme_son.embrouille.04",
+    "genre": "meme_son",
+    "force": 3,
+    "prompt": "On va s'embrouiller sur",
+    "card": "BALENCIAGA dans Fête de l'humanité ? sa place c'est Bday 19-21",
+    "reaction": "Fête de l'humanité évidemment, viens débattre",
+    "ouverture": "BALENCIAGA dans Fête de l'humanité c'est logique, t'as quoi contre ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 8.804197334764886
+   },
+   {
+    "section": "embrouille",
+    "forme": "hyperbole",
+    "faits": [
+     "f20"
     ],
     "preuves": [],
     "surprise": 3,
-    "prompt": "Mon rêve niche",
+    "structure": "team_album.embrouille.02",
+    "genre": "team_album",
+    "force": 2.0,
+    "prompt": "On va s'embrouiller sur",
+    "card": "Wizkid c'est More Love, Less Ego, le reste c'est du bonus",
+    "reaction": "le bonus c'est Morayo et c'est le meilleur",
+    "ouverture": "Morayo c'est le cœur de Wizkid, avoue",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 9.855886098820978
+   },
+   {
+    "section": "reve",
+    "forme": "hyperbole",
+    "faits": [
+     "f23"
+    ],
+    "preuves": [],
+    "surprise": 5,
+    "structure": "moment.moi.reve.07",
     "genre": "moment",
     "force": 3.0,
+    "prompt": "Mon rêve niche",
+    "card": "un dj perso juste pour le matin, je dis ça je dis rien",
+    "reaction": "je mixe gratuit pour toi",
+    "ouverture": "dj pour le matin dispo, mon tarif c'est un verre",
     "rejet": [
-     "chiffre hors des faits"
-    ]
+     "trop long"
+    ],
+    "score": 6.401743903600416
+   },
+   {
+    "section": "take",
+    "forme": "classement",
+    "faits": [
+     "f27"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "structure": "reecoute.toi.take.10",
+    "genre": "reecoute",
+    "force": 2,
+    "prompt": "La take avec laquelle je vais mourir",
+    "card": "1.4 écoutes et je passe à autre chose, c'est la base",
+    "reaction": "tu passes à côté de tout avec ça",
+    "ouverture": "1.4 écoutes c'est un aperçu, pas une vraie écoute",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 9.859293776575285
+   },
+   {
+    "section": "take",
+    "forme": "defi",
+    "faits": [
+     "f27"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "structure": "reecoute.toi.take.12",
+    "genre": "reecoute",
+    "force": 2,
+    "prompt": "La take avec laquelle je vais mourir",
+    "card": "après 1.4 écoutes un son a tout dit, change mon avis",
+    "reaction": "donne-moi un son et je te prouve l'inverse",
+    "ouverture": "après 1.4 écoutes tu rates le meilleur, je te montre ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 8.546474299212335
+   },
+   {
+    "section": "reve",
+    "forme": "hyperbole",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "structure": "playlist.reve.00",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "Mon rêve niche",
+    "card": "que ma playlist Ceci n'est pas le hit de l'été passe en soirée, zéro skip",
+    "reaction": "je promets de pas toucher au téléphone",
+    "ouverture": "Ceci n'est pas le hit de l'été en soirée ok mais je mets un son, deal ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 8.236909563316292
+   },
+   {
+    "section": "reve",
+    "forme": "aveu",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "structure": "playlist.reve.01",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "Mon rêve niche",
+    "card": "un train de nuit et Ceci n'est pas le hit de l'été dans les oreilles",
+    "reaction": "je prends la couchette du haut",
+    "ouverture": "Ceci n'est pas le hit de l'été dans un train de nuit, on part quand ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 9.77016095669703
+   },
+   {
+    "section": "reve",
+    "forme": "conditionnel",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 4,
+    "structure": "playlist.reve.02",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "Mon rêve niche",
+    "card": "qu'un serveur me demande le lien de ma playlist Ceci n'est pas le hit de l'été",
+    "reaction": "je serais ce serveur sans hésiter",
+    "ouverture": "je demande le lien de Ceci n'est pas le hit de l'été avant le serveur, ça compte ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 8.9077268116708
+   },
+   {
+    "section": "reve",
+    "forme": "aveu",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "structure": "playlist.reve.03",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "Mon rêve niche",
+    "card": "faire la vaisselle à deux sur Ceci n'est pas le hit de l'été",
+    "reaction": "je lave, tu gères le son",
+    "ouverture": "vaisselle sur Ceci n'est pas le hit de l'été validé mais je fais que sécher, ok ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 8.75069984570407
+   },
+   {
+    "section": "reve",
+    "forme": "conditionnel",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 4,
+    "structure": "playlist.reve.04",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "Mon rêve niche",
+    "card": "que mon date ajoute un son à Ceci n'est pas le hit de l'été",
+    "reaction": "j'ai déjà le son parfait en tête",
+    "ouverture": "j'ai un son pour Ceci n'est pas le hit de l'été, tu me laisses l'ajouter ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 9.203794796838284
+   },
+   {
+    "section": "reve",
+    "forme": "hyperbole",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "structure": "playlist.reve.05",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "Mon rêve niche",
+    "card": "un road trip avec Ceci n'est pas le hit de l'été en boucle",
+    "reaction": "je conduis si tu gères la playlist",
+    "ouverture": "Ceci n'est pas le hit de l'été en boucle c'est risqué, on tient combien d'heures ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 8.05439310406779
+   },
+   {
+    "section": "reve",
+    "forme": "aveu",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "structure": "playlist.reve.07",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "Mon rêve niche",
+    "card": "un dimanche matin, un café et Ceci n'est pas le hit de l'été en fond",
+    "reaction": "je ramène les croissants, c'est un signe",
+    "ouverture": "un café sur Ceci n'est pas le hit de l'été, je viens quand ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 7.840829766103713
+   },
+   {
+    "section": "take",
+    "forme": "hyperbole",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "structure": "playlist.take.09",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "La take avec laquelle je vais mourir",
+    "card": "22 titres dans Ceci n'est pas le hit de l'été, zéro à skip",
+    "reaction": "je vais trouver le titre à skip",
+    "ouverture": "zéro skip sur 22 titres, je vais vérifier ça moi-même",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 6.826502659998437
+   },
+   {
+    "section": "take",
+    "forme": "classement",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "structure": "playlist.take.10",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "La take avec laquelle je vais mourir",
+    "card": "ma playlist Ceci n'est pas le hit de l'été c'est la base",
+    "reaction": "je veux juger cette base moi-même",
+    "ouverture": "la base selon qui ? envoie le lien que je juge",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 10.372997132121458
+   },
+   {
+    "section": "take",
+    "forme": "defi",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "structure": "playlist.take.11",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "La take avec laquelle je vais mourir",
+    "card": "aucune playlist bat Ceci n'est pas le hit de l'été, change mon avis",
+    "reaction": "j'ai une playlist qui va te faire changer d'avis",
+    "ouverture": "ma playlist bat Ceci n'est pas le hit de l'été sans forcer, on compare ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 8.592206963365436
+   },
+   {
+    "section": "take",
+    "forme": "ultimatum",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 4,
+    "structure": "playlist.take.12",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "La take avec laquelle je vais mourir",
+    "card": "red flag si tu skip un son de Ceci n'est pas le hit de l'été",
+    "reaction": "je skip jamais rien, enfin presque",
+    "ouverture": "et si je skip le premier son, c'est fini entre nous ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 7.1956514559926745
+   },
+   {
+    "section": "take",
+    "forme": "comparatif",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "structure": "playlist.take.13",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "La take avec laquelle je vais mourir",
+    "card": "Ceci n'est pas le hit de l'été >>> n'importe quelle radio",
+    "reaction": "je zappe la radio et j'écoute ça direct",
+    "ouverture": "Ceci n'est pas le hit de l'été contre ma radio préférée, la radio gagne, on parie ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 8.506773269671232
+   },
+   {
+    "section": "take",
+    "forme": "hyperbole",
+    "faits": [
+     "f30"
+    ],
+    "preuves": [],
+    "surprise": 4,
+    "structure": "playlist.take.14",
+    "genre": "playlist",
+    "force": 1.5,
+    "prompt": "La take avec laquelle je vais mourir",
+    "card": "22 titres et pas un mid dans Ceci n'est pas le hit de l'été",
+    "reaction": "je trouverai le titre faible, compte sur moi",
+    "ouverture": "il y a forcément un titre faible dans Ceci n'est pas le hit de l'été, lequel ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 7.792168638161105
+   },
+   {
+    "section": "reve",
+    "forme": "aveu",
+    "faits": [
+     "f35"
+    ],
+    "preuves": [],
+    "surprise": 2,
+    "structure": "banni.reve.00",
+    "genre": "banni",
+    "force": 3,
+    "prompt": "Mon rêve niche",
+    "card": "une soirée entière sans que personne mette Tu vas me manquer (Pilule bleue)",
+    "reaction": "je promets de pas le mettre, enfin pas tout de suite",
+    "ouverture": "je lance Tu vas me manquer (Pilule bleue) au premier date, prépare-toi",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 9.19411417460858
+   },
+   {
+    "section": "reve",
+    "forme": "hyperbole",
+    "faits": [
+     "f35"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "structure": "banni.reve.02",
+    "genre": "banni",
+    "force": 3,
+    "prompt": "Mon rêve niche",
+    "card": "un DJ qui coupe Tu vas me manquer (Pilule bleue) dès l'intro",
+    "reaction": "je lui redemande en douce, je dis ça je dis rien",
+    "ouverture": "je réclame Tu vas me manquer (Pilule bleue) au DJ, tu danses avec moi ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 10.095001893964
+   },
+   {
+    "section": "reve",
+    "forme": "defi",
+    "faits": [
+     "f35"
+    ],
+    "preuves": [],
+    "surprise": 4,
+    "structure": "banni.reve.03",
+    "genre": "banni",
+    "force": 3,
+    "prompt": "Mon rêve niche",
+    "card": "écouter tout GIMS en shuffle et jamais tomber sur Tu vas me manquer (Pilule bleue)",
+    "reaction": "le shuffle te trahira, je dis ça je dis rien",
+    "ouverture": "le shuffle tombera sur Tu vas me manquer (Pilule bleue), je parie un café",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 5.873907656085597
+   },
+   {
+    "section": "reve",
+    "forme": "ultimatum",
+    "faits": [
+     "f35"
+    ],
+    "preuves": [],
+    "surprise": 4,
+    "structure": "banni.reve.05",
+    "genre": "banni",
+    "force": 3,
+    "prompt": "Mon rêve niche",
+    "card": "un karaoké où je cache Tu vas me manquer (Pilule bleue) du catalogue",
+    "reaction": "je le retrouverai quand même, je préviens",
+    "ouverture": "je chante Tu vas me manquer (Pilule bleue) au karaoké, tu fuis ?",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 4.391386968988712
+   },
+   {
+    "section": "take",
+    "forme": "classement",
+    "faits": [
+     "f35"
+    ],
+    "preuves": [],
+    "surprise": 3,
+    "structure": "banni.take.08",
+    "genre": "banni",
+    "force": 3,
+    "prompt": "La take avec laquelle je vais mourir",
+    "card": "Tu vas me manquer (Pilule bleue) est mid, GIMS mérite mieux",
+    "reaction": "mid ? tu viens de perdre des points",
+    "ouverture": "pour moi Tu vas me manquer (Pilule bleue) est le meilleur de GIMS",
+    "rejet": [
+     "trop long"
+    ],
+    "score": 8.540537480192183
    }
   ],
   "cta": [
    {
     "type": "mix",
-    "cible": "General C'mamane",
-    "texte": "notre mix General C'mamane, rien que pour nous",
+    "cible": "Jeune Morty",
+    "texte": "crée notre Shaker, Jeune Morty en premier puis notre mix",
     "track_ids": [
-     "2262033537",
-     "1288471422",
-     "3625818082",
-     "1288471432",
-     "3588549611",
-     "1288471412",
-     "1771641237",
-     "2107282197",
-     "1454589322"
+     "3725080652",
+     "3689480972",
+     "3689480932",
+     "3828265851",
+     "3689480892",
+     "3828265951",
+     "3689481022",
+     "3689480942",
+     "3828265971",
+     "3828265961",
+     "3828266001",
+     "3828266031",
+     "3828265881",
+     "3466611621",
+     "4235900382",
+     "4080440671",
+     "3409625031",
+     "3409624951",
+     "3802459082"
     ],
     "url": null
    },
    {
     "type": "album",
-    "cible": "J.O.$",
-    "texte": "ajoute J.O.$ à tes favoris et on en reparle",
-    "album_id": "221376362",
-    "url": "https://www.deezer.com/album/221376362"
+    "cible": "IGOR",
+    "texte": "ajoute IGOR à tes favoris, tu me remercieras",
+    "album_id": "97140952",
+    "url": "https://www.deezer.com/album/97140952"
    },
    {
     "type": "concert",
-    "cible": "PLK",
-    "texte": "active l'alerte du concert de PLK au Zénith",
-    "live_event_id": "11208741",
+    "cible": "Christophe Maé",
+    "texte": "Christophe Maé en live près de chez nous, c'est un signe",
+    "live_event_id": "11191311",
     "url": null
    }
   ],
-  "nb_proposes": 6,
+  "nb_proposes": 265,
   "nb_faits": 42
  },
  "metriques": {
   "modeles": {
-   "cartes": "anthropic/claude-opus-5.5",
+   "cartes": "gabarits 8929369c",
    "infos_profil": "anthropic/claude-haiku-5.5"
   },
   "cartes": {
-   "secondes": 25.4,
-   "cout_usd": 0.1153,
-   "appels": 2
+   "secondes": 0,
+   "cout_usd": 0,
+   "appels": 0,
+   "millisecondes": 54.4,
+   "bibliotheque": "8929369c"
   },
   "infos_profil": {
-   "secondes": 4.0,
-   "cout_usd": 0.0008461
+   "secondes": 3.5,
+   "cout_usd": 0.0007886
   }
  }
 }
