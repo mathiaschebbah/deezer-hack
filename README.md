@@ -5,7 +5,7 @@
 Écho est une couche Deezer dans une appli de rencontre (maquette fidèle de Hinge). Sur le profil d'une personne, des
 **Data Cards** la présentent par ses vraies écoutes et confrontent la personne qui lit à ses propres goûts. Après le
 match, des **icebreakers** prennent parti sur un goût commun, et des **call to action** agissent pour de vrai sur
-Deezer : playlist commune, album en favori, alerte concert.
+Deezer : Shaker à deux, album en favori, alerte concert.
 
 Tout vient de deux vrais comptes Deezer (Nawilo lit, Kiddy est le profil), lus par l'API GraphQL Pipe.
 
@@ -26,9 +26,9 @@ Pipe (GraphQL Deezer) ──► pipe/dump.py ──► Postgres
                               │
                     build.py ──► data/demo.json ──► server.py ──► static/ (maquette)
                                                         │
-                                              deezer/actions.py   mutations Pipe au clic : createPlaylist,
-                                                                  addTracksToPlaylist, addAlbumToFavorite,
-                                                                  subscribeToLiveEventNotification
+                                              deezer/actions.py   mutations Pipe au clic : musicTogetherCreateGroup,
+                                                                  musicTogetherJoinGroup, addTracksToPlaylist,
+                                                                  addAlbumToFavorite, subscribeToLiveEventNotification
 ```
 
 Le LLM ne calcule ni ne compare rien : il choisit un angle parmi des faits déjà vérifiés et l'écrit. Le code revérifie
@@ -100,7 +100,8 @@ L'image sert la maquette et `data/demo.json`. Deux limites, à lever ensemble :
   soit lancer `nerdit deploy` depuis un poste du même réseau, soit exporter un instantané réduit aux tables que lit
   l'appli. Sans base, la régénération répond 503 en prod et reste locale.
 - **CTA en prod.** Ils agissent au nom du compte A et ont besoin de son jeton :
-  `nerdit secrets set echo --prompt DEEZER_SLOT_A_REFRESH_TOKEN`, puis `restart_service`. L'app recopie les jetons
+  `nerdit secrets set echo --prompt DEEZER_SLOT_A_REFRESH_TOKEN`, puis `restart_service`. Le Shaker a aussi besoin de
+  `DEEZER_SLOT_B_REFRESH_TOKEN` ; sans lui, le CTA mix crée une playlist. L'app recopie les jetons
   renouvelés dans `/data/deezer.env`. Deezer fait tourner le jeton de renouvellement : ne pas utiliser le même en
   local et en prod au même moment. Sans jeton, le bouton affiche « Réessayer » et la raison.
 
@@ -114,6 +115,10 @@ L'image sert la maquette et `data/demo.json`. Deux limites, à lever ensemble :
   marchent dessus.
 - **Pipe.** Limite de complexité de 25 000 par requête : le dump réduit profondeur et taille de page jusqu'à passer.
   `subscribeToLiveEventNotification` répond `status: false` pour un concert déjà commencé, d'où le filtre à l'heure près.
+- **Shaker.** Le CTA mix crée le Shaker de TOI (`musicTogetherCreateGroup`, « Music Together » dans l'API), y fait
+  entrer MOI avec son propre jeton, puis remplit la playlist du groupe : les titres de l'artiste commun d'abord, le mix
+  que Deezer calcule pour le groupe ensuite. Un groupe ne se supprime pas : un second clic réutilise celui qui porte le
+  même nom. Sans jeton du compte B, ou si Deezer refuse, le CTA retombe sur une playlist collaborative classique.
 - **Vie privée.** Le dump (`echo/data/pipe/`), les photos, les polices et logos de marque restent hors git. L'appli
   n'affiche ni date complète, ni recherche, ni e-mail : l'heure et le jour seulement.
 

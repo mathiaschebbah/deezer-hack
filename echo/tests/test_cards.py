@@ -57,12 +57,41 @@ class Cta(unittest.TestCase):
             with self.assertRaises(actions.Refused):
                 actions.run({'type': 'concert', 'live_event_id': '1'})
 
-    def test_playlist_is_created_then_filled(self):
-        calls = iter([{'data': {'createPlaylist': {'playlist': {'id': '42'}}}},
-                      {'data': {'addTracksToPlaylist': {'addedTrackIds': ['2', '3']}}}])
-        with mock.patch('deezer.accounts.pipe', side_effect=lambda *a: next(calls)):
-            out = actions.run({'type': 'mix', 'cible': 'Josman', 'texte': 'duel', 'track_ids': ['2', '3']})
+    MIX = {'type': 'mix', 'cible': 'Josman', 'texte': 'duel', 'track_ids': ['2', '3']}
+
+    @staticmethod
+    def fake_pipe(create, added):
+        group = {'id': 'g1', 'name': 'Nawilo & Kiddy', 'curatedTracklist': {'id': '77', 'estimatedTracksCount': 0}}
+
+        def pipe(slot, query, variables=None):
+            if 'musicTogetherGroups' in query:
+                return {'data': {'me': {'musicTogetherGroups': {'edges': []}}}}
+            if 'musicTogetherCreateGroup' in query:
+                return {'data': {'musicTogetherCreateGroup': {'group': group} if create else {'hasReachedGroupsLimit': True}}}
+            if 'musicTogetherJoinGroup' in query:
+                return {'data': {'musicTogetherJoinGroup': {'group': {'id': 'g1'}}}}
+            if 'musicTogetherGroup(' in query:
+                return {'data': {'musicTogetherGroup': {'suggestedTracklist': {'isRefreshing': False, 'tracklist': {
+                    'mediaList': [{'id': '3', 'type': 'TRACK'}, {'id': '9', 'type': 'TRACK'}, {'id': 'e', 'type': 'EPISODE'}]}}}}}
+            if 'createPlaylist' in query:
+                return {'data': {'createPlaylist': {'playlist': {'id': '42'}}}}
+            added.append((variables['in']['playlistId'], variables['in']['trackIds']))
+            return {'data': {'addTracksToPlaylist': {'addedTrackIds': variables['in']['trackIds']}}}
+        return pipe
+
+    def test_shaker_is_created_joined_then_filled_with_deezer_mix(self):
+        added = []
+        with mock.patch('deezer.accounts.pipe', side_effect=self.fake_pipe(True, added)):
+            out = actions.run(self.MIX, ('Nawilo', 'Kiddy'))
+        self.assertEqual(out['url'], 'https://www.deezer.com/playlist/77')
+        self.assertEqual(added, [('77', ['2', '3', '9'])])
+
+    def test_refused_shaker_falls_back_to_a_playlist(self):
+        added = []
+        with mock.patch('deezer.accounts.pipe', side_effect=self.fake_pipe(False, added)):
+            out = actions.run(self.MIX, ('Nawilo', 'Kiddy'))
         self.assertEqual(out['url'], 'https://www.deezer.com/playlist/42')
+        self.assertEqual(added, [('42', ['2', '3'])])
 
 
 if __name__ == '__main__':

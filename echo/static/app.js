@@ -206,7 +206,7 @@ function ideas() {
   const ctas = D.texte.cta || [];
   const card = (kind, label, texte, action = '') => used.has(texte) ? '' :
     `<div class="dzice ice ${kind}" role="button" tabindex="0" data-txt="${esc(texte)}"><span class="dzh"><span class="dzword" role="img" aria-label="Deezer"></span><span class="dzs">d'après vos écoutes</span><span class="kind">${label}</span></span><span class="iq">${esc(texte)}</span>${action}</div>`;
-  const ACT = {mix: ['Mix', 'Créer la playlist'], concert: ['Concert', 'M\'alerter'], album: ['Album', 'Ajouter aux favoris']};
+  const ACT = {mix: ['Shaker', 'Créer notre Shaker'], concert: ['Concert', 'M\'alerter'], album: ['Album', 'Ajouter aux favoris']};
   return [...(D.texte.icebreakers || []).map(q => card('hook', 'Accroche', q.question)),
     card('flow', 'Invite dans ton Flow', 'Je t\'invite dans mon Flow, dis-moi ce que t\'en penses', '<span class="flowdot">Flow</span>'),
     ...ctas.map((c, i) => ACT[c.type] ? card('cta', ACT[c.type][0], c.texte, `<button class="act" data-cta="${i}">${ACT[c.type][1]}</button>`) : '')].join('');

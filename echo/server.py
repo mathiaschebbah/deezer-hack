@@ -40,13 +40,14 @@ def demo():
 
 @app.post('/api/cta/<int:i>')
 def cta(i):
-    ctas = json.loads(CACHE.read_text(encoding='utf-8'))['texte']['cta'] if CACHE.is_file() else []
+    data = json.loads(CACHE.read_text(encoding='utf-8')) if CACHE.is_file() else {'texte': {'cta': []}}
+    ctas = data['texte']['cta']
     if not 0 <= i < len(ctas):
         return jsonify(error='call to action inconnu'), 404
     key = json.dumps(ctas[i], sort_keys=True)
     if key not in DONE:
         try:
-            DONE[key] = actions.run(ctas[i])
+            DONE[key] = actions.run(ctas[i], tuple(data[k]['features'].get('prenom') or k.upper() for k in 'ab'))
         except actions.Refused as e:
             return jsonify(error=str(e)), 502
         except (RuntimeError, OSError) as e:

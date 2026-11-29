@@ -88,7 +88,8 @@ Pour chaque carte, dans cet ordre :
 Ajoute 3 call to action vers Deezer, de trois types différents. Le clic agit vraiment sur le compte Deezer de TOI, donc le
 texte annonce exactement cette action, dans le style des cartes et en dix mots au plus, et "cible" reprend à l'identique un nom
 présent dans les faits :
-- mix : crée sur Deezer une playlist des titres de l'artiste que vous écoutez tous les deux ; cible = l'artiste.
+- mix : crée votre Shaker Deezer, le groupe d'écoute à deux, dont la playlist s'ouvre sur l'artiste que vous écoutez
+  tous les deux puis enchaîne sur le mix que Deezer calcule pour vous deux ; cible = l'artiste.
 - album : ajoute l'album aux favoris Deezer ; cible = le titre de l'album.
 - concert : active l'alerte Deezer du concert ; cible = l'artiste à l'affiche d'un concert de "concerts_proches".
 </format>
