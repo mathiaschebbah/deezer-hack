@@ -2543,7 +2543,11 @@
   "team_album|take": -0.19,
   "moment.toi|reve": -0.18,
   "moment.moi|take": -0.3,
-  "moment.toi|take": -0.18
+  "moment.toi|take": -0.18,
+  "epoque_globale.toi|take": -5,
+  "epoque_globale.toi|reve": -5,
+  "epoque_globale.moi|take": -5,
+  "epoque_globale.moi|reve": -5
  },
  "notation": {
   "retirees": 40,
