@@ -37,4 +37,5 @@ frontend/public/fonts
 frontend/public/brand
 
 # Assets du pitch : marque Deezer et illustrations du hackathon, jamais redistribués
-frontend/public/pitch/assets
+frontend/public/pitch/assets/*
+!frontend/public/pitch/assets/archi.png
