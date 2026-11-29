@@ -33,7 +33,6 @@ src/data/pipe
 frontend/node_modules/
 frontend/dist/
 frontend/public/photos
-frontend/public/fonts
 frontend/public/brand
 
 # Assets du pitch : marque Deezer et illustrations du hackathon, jamais redistribués
