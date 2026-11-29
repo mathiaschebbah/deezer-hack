@@ -8030,9 +8030,9 @@
     "reaction": "skip A7 c'est un crime, je porte plainte"
    },
    {
-    "type": "entendre",
-    "texte": "t'écoutes SAIONTHEBEAT aussi ? c'est un signe",
-    "titre": "On est faits pour s'entendre",
+    "type": "decouvre",
+    "texte": "Le R&B des années 2000.",
+    "titre": "Découvre avec moi",
     "reaction": "un signe clair, je prends"
    }
   ],
@@ -9012,7 +9012,7 @@
     "fait_utilise": "j'ai banni de mes recommandations le titre « A7 » de SCH, alors que SCH est dans ta bibliothèque"
    },
    {
-    "card": "t'écoutes SAIONTHEBEAT aussi ? c'est un signe",
+    "card": "Le R&B des années 2000.",
     "faits": [
      "f4"
     ],
@@ -9021,7 +9021,7 @@
     "genre": "artiste_rare",
     "rejet": [],
     "score": 13.376155223866036,
-    "prompt": "On est faits pour s'entendre",
+    "prompt": "Découvre avec moi",
     "preuves": [],
     "section": "entendre",
     "reaction": "un signe clair, je prends",

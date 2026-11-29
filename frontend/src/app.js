@@ -3,7 +3,6 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 let D, view = 'explorer', liked = null, msgs = [], used = new Set(), iceOpen = false, duoClosed = false, mix = [], playing = null, why = '', likeables = {}, ptab = 'mon';
 const me = () => D.a.features.prenom, them = () => D.b.features.prenom;
-const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 const WAVE = [6,11,17,9,14,20,12,7,16,22,13,8,18,11,6,15,20,10,14,8,12,17,9,5].map(h => `<i style="height:${h}px"></i>`).join('');
 const svg = (d, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -19,7 +18,6 @@ const I = {
   undo: svg('M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11'),
   dots: svg('M5 12h.01M12 12h.01M19 12h.01'),
   heart: svg('M12 20.2s-7.4-4.6-7.4-10.3A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.4 2.7c0 5.7-7.4 10.3-7.4 10.3z'),
-  rewind: svg('M20 12a8 8 0 1 1-2.5-5.8M20 4.5v4h-4M12 8v4.5l3 1.8'),
   x: svg('M6 6l12 12M18 6L6 18', 'x'),
   info: svg('M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18zM12 11v5.5M12 7.6h.01', 'info'),
   rose: svg('M6.5 6.5c0 4 2.4 6.5 5.5 6.5s5.5-2.5 5.5-6.5M6.5 6.5c1.6-.2 3-1 3.8-2.6.6.8 1.1 1.1 1.7 1.1s1.1-.3 1.7-1.1c.8 1.6 2.2 2.4 3.8 2.6M12 5c-1.6.4-2.4 2-1.6 3.1s2.9.8 3-.7M12 13v8M12 17.5c-.4-1.9-2-3.1-4.2-3.1.2 2 1.9 3.3 4.2 3.1z'),
@@ -83,10 +81,8 @@ function explorer() {
     <header class="phead"><h1>${esc(f.prenom)}</h1><span class="new">Nouveau membre</span><span class="undo">${I.undo}</span>
       <details class="more"><summary aria-label="Plus d'options">${I.dots}</summary></details></header><i class="sent" aria-hidden="true"></i>
     <p class="pron">${f.pronoms ? `${esc(f.pronoms)} · ` : ''}Actif aujourd'hui</p>
-    ${photo(1)}${answers[0] || ''}${vitals}${dzc(0)}${photo(2, 'Bande-son de cette photo')}${answers[1] || ''}${dzc(1)}${answers[2] || ''}${dzc(2)}${dzc(3)}${dzc(4)}
-    <div class="float"><button class="fb" id="rewind" aria-label="Revenir">${I.rewind}</button><button class="fb" aria-label="Passer">${I.x}</button></div>`;
+    ${photo(1)}${answers[0] || ''}${vitals}${dzc(0)}${photo(2, 'Bande-son de cette photo')}${answers[1] || ''}${dzc(1)}${answers[2] || ''}${dzc(2)}${dzc(3)}${dzc(4)}`;
   $('view').insertAdjacentHTML('afterbegin', `<div class="topbar xbar"><div><h2>${esc(f.prenom)}</h2><span class="xdots">${I.dots}</span></div></div>`);
-  $('rewind').onclick = () => $('view').scrollTo({top: 0, behavior: smooth()});
   $('view').querySelectorAll('[data-song]').forEach(b => b.onclick = () => {
     const p = $('player'), id = b.dataset.song;
     if (playing === id) { p.pause(); playing = null; } else { p.src = '/api/preview/' + id; p.play().catch(() => {}); playing = id; }
