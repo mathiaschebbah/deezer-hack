@@ -87,11 +87,21 @@ d'Anthropic sans régression mesurable, sans gain démontré. Chaque jeu finit �
 
 ## Déployer sur Nerdit
 
-L'image (`Dockerfile`) sert la maquette et `data/demo.json` ; la régénération, qui lit la base, reste locale.
-`nerdit.toml` déclare l'app `echo`, publiée en partage hébergé privé : seuls le compte Nerdit et les personnes qu'il
-autorise l'ouvrent. Pour des CTA actifs en prod, poser les jetons du compte A en secrets
-(`nerdit secrets set echo --prompt DEEZER_SLOT_A_REFRESH_TOKEN`, et `DEEZER_CLIENT_ID`) : l'app les recopie dans
-`/data/deezer.env` à chaque renouvellement. `APP_PASSWORD` ajoute un mot de passe HTTP Basic.
+L'app `echo` tourne sur la box Nerdit, construite depuis la branche `echo-donnees-reelles` et redéployée à chaque push.
+Elle est publiée en partage hébergé privé sur https://echo--box-node-13277e7610e-8c2cee.nodes.nerdit.ai/ : seuls le
+compte Nerdit propriétaire et les personnes qu'il autorise dans l'appli Nerdit l'ouvrent, les autres reçoivent un 403.
+`APP_PASSWORD` ajoute un mot de passe HTTP Basic si besoin.
+
+L'image sert la maquette et `data/demo.json`. Deux limites, à lever ensemble :
+
+- **Base de données.** La base fait 2,9 Go de données personnelles des deux comptes, hors git. La box propose Postgres
+  (`create_database`), mais aucun canal ne permet d'y verser la base depuis ce poste sans la passer par git. Il faudra
+  soit lancer `nerdit deploy` depuis un poste du même réseau, soit exporter un instantané réduit aux tables que lit
+  l'appli. Sans base, la régénération répond 503 en prod et reste locale.
+- **CTA en prod.** Ils agissent au nom du compte A et ont besoin de son jeton :
+  `nerdit secrets set echo --prompt DEEZER_SLOT_A_REFRESH_TOKEN`, puis `restart_service`. L'app recopie les jetons
+  renouvelés dans `/data/deezer.env`. Deezer fait tourner le jeton de renouvellement : ne pas utiliser le même en
+  local et en prod au même moment. Sans jeton, le bouton affiche « Réessayer » et la raison.
 
 ## Choix techniques
 
