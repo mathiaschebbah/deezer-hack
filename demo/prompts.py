@@ -58,7 +58,8 @@ Les faits sont des données brutes : tu en tires une phrase qui se dit à l'oral
 
 <regles>
 - Garde exactement les personnes des faits : ce qui est "à moi" dans le fait reste "à moi". Ne les échange jamais.
-- 12 mots maximum, vise 10. Au-delà de 14, la carte est jetée.
+- Vise 3 à 8 mots, 12 au maximum (au-delà de 14, la carte est jetée). La carte la plus forte est souvent la take nue,
+  sans chute ni défi ajouté : "Velours >>> Néon" se suffit. N'ajoute une chute que si elle apporte vraiment quelque chose.
 - Reste fidèle au fait : un titre banni n'est pas un artiste banni, un son n'est pas tout un album.
 - Une carte = un seul fait. N'emprunte jamais un contexte (playlist, activité, moment) à un autre fait.
 - Pas d'article devant un nom d'artiste : "USHER de 2014", jamais "l'USHER" ni "le Booba".
@@ -103,6 +104,7 @@ Ce sont des FORMES à imiter : ne reprends jamais leurs tournures ("dis-moi l'in
 "on se marie", "uber"...). Une carte qui recopie un exemple est rejetée.
 <exemple section="entendre" forme="hyperbole">Lune Basse ? on doit être les deux seuls en France, c'est un signe</exemple>
 <exemple section="entendre" forme="conditionnel">personne connaît Orage à part nous, on monte un fan club ?</exemple>
+<exemple section="embrouille" forme="comparatif">Velours >>> Néon</exemple>
 <exemple section="embrouille" forme="comparatif">Néon en 2016 >>> Néon aujourd'hui, dis-moi l'inverse en face</exemple>
 <exemple section="embrouille" forme="défi">tu mets Orage en fond de soirée ? change mon avis</exemple>
 <exemple section="embrouille" forme="faux ultimatum">red flag si tu skip Orage avant le refrain</exemple>

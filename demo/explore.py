@@ -383,7 +383,7 @@ def explore(pa, pb, concerts):
     # classement : surprise du LLM + force du fait, cartes courtes devant ; nombre fixé par section ; jamais deux cartes sur le
     # même fait ; les deux "embrouille" portent sur deux genres de débat différents
     seen = set(history['seen'])
-    score = lambda c: c['surprise'] + min(c['force'], 3) - (3 if key(c) in seen else 0) - max(0, len(c['card'].split()) - 10) / 3  # noqa: E731
+    score = lambda c: c['surprise'] + min(c['force'], 3) - (3 if key(c) in seen else 0) - max(0, len(c['card'].split()) - 8) / 2  # noqa: E731   (court = mieux : la take nue est souvent la meilleure)
     picked, reserve, used = [], [], set()
     for c in sorted(valid, key=score, reverse=True):
         anchors = set(c['faits']) | {p['ref'] for p in c['preuves']}
