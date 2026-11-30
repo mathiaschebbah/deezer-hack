@@ -58,7 +58,7 @@ function explorer() {
   cards.forEach((c, i) => likeables['c' + i] = {titre: c.titre, texte: c.texte, reaction: c.reaction});
   const answers = [['Mon album de chevet', f.albums_favoris?.[0]],
     ['Mes talents cachés', 'j\'en ai pas'],
-    ['Mon guilty pleasure musical', f.top_artistes?.includes('Justin Bieber') && 'Justin Bieber']]
+    ['Mon dimanche idéal', 'brunch, balade, puis rien du tout']]
     .filter(a => a[1]).map(([titre, texte], i) => {
       likeables['r' + i] = {titre, texte};
       return `<div class="ans"><p class="q">${esc(titre)}</p><p class="a">${esc(texte)} <i class="sp"></i></p>${like('r' + i)}</div>`;
